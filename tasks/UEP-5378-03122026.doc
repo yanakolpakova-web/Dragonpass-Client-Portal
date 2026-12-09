@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>[#UEP-5378] 「Client Portal」Free &amp; Paid Capabilities Design</title>
+    <meta http-equiv="Content-Type" Content="application/vnd.ms-word; charset=UTF-8">
+        <style type="text/css">
+
+.tableBorder, .grid
+{
+    background-color: #fff;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableBorder td, .grid td
+{
+    vertical-align: top;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+.noPadding
+{
+    padding: 0 !important;
+}
+
+h3 .subText
+{
+    font-size: 60%;
+    font-weight: normal;
+}
+
+.tabLabel
+{
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-bottom:none;
+    padding: 2px;
+    display: inline;
+}
+
+td.blank
+{
+    padding: 0;
+    margin: 0;
+}
+
+.blank td
+{
+    border: none;
+}
+
+#descriptionArea
+{
+    margin: 0;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+hr
+{
+    border-top:1px solid #aaa;
+}
+
+hr.fullcontent
+{
+  height: 15px;
+  padding: 10px 0;
+  background: #fff url('https://dragonpass.atlassian.net/images/icons/hr.gif') no-repeat scroll center;
+}
+
+</style>
+
+</head>
+<body>
+
+<table class="tableBorder" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" width="100%" colspan="2" valign="top">
+                            <b><a id="parent_issue_summary" href="https://dragonpass.atlassian.net/browse/UEP-4495">Experience / Tec optimizatioon</a></b>
+                <span style="font-size: 9px">(<a id="parent_issue_key" href="https://dragonpass.atlassian.net/browse/UEP-4495">UEP-4495</a>)</span>
+                <h3 class="formtitle"><img src="https://dragonpass.atlassian.net/images/icons/link_out_bot.gif" width="16" height="16" />
+                        [UEP-5378]&nbsp;<a href="https://dragonpass.atlassian.net/browse/UEP-5378">「Client Portal」Free &amp; Paid Capabilities Design</a>
+            <span class="subText">
+               Created: 25/Nov/26                   &nbsp;Updated: 02/Dec/26
+
+                                            </span>
+            </h3>
+        </td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Status:</b></td>
+        <td width="80%">To Do</td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Project:</b></td>
+        <td width="80%"><a href="https://dragonpass.atlassian.net/secure/BrowseProject.jspa?id=10228">Platform - User Engagement</a></td>
+    </tr>
+
+        <tr>
+            <td><b>Components:</b></td>
+            <td>
+                            None
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Affects versions:</b></td>
+            <td>
+                            None
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Fix versions:</b></td>
+            <td>
+                            None
+                </td>
+    </tr>
+    
+    
+            <td width="20%"><b>Parent:</b></td>
+        <td width="80%"><a href="https://dragonpass.atlassian.net/browse/UEP-4495">Experience / Tec optimizatioon</a></td>
+    </table>
+
+<br />
+<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" valign="top" width="20%">
+            <b>Type:</b>
+        </td>
+        <td bgcolor="#ffffff" valign="top"  width="30%" >
+            Story
+        </td>
+
+                    <td bgcolor="#f0f0f0">
+                <b>Priority:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap>
+                P1
+            </td>
+            </tr>
+    <tr>
+                        <td bgcolor="#f0f0f0" valign="top" width="20%">
+                <b>Reporter:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top"  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="712020:9728a7d0-3871-4b17-bcdf-13eda40f1fd8"
+                id="word_reporter_712020:9728a7d0-3871-4b17-bcdf-13eda40f1fd8"
+                href="https://dragonpass.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3A9728a7d0-3871-4b17-bcdf-13eda40f1fd8">
+                    Yasin
+                </a>
+
+                            </td>
+        
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Assignee:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="712020:9728a7d0-3871-4b17-bcdf-13eda40f1fd8"
+                id="word_assignee_712020:9728a7d0-3871-4b17-bcdf-13eda40f1fd8"
+                href="https://dragonpass.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3A9728a7d0-3871-4b17-bcdf-13eda40f1fd8">
+                    Yasin
+                </a>
+
+                            </td>
+            </tr>
+    	<tr>
+		<td bgcolor="#f0f0f0" width="20%">
+			<b>Resolution:</b>
+		</td>
+		<td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+            				Unresolved
+                    </td>
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Votes:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+                0
+            </td>
+        
+    </tr>
+    
+        <tr>
+        <td bgcolor="#f0f0f0" width="20%">
+            <b>Labels:</b>
+        </td>
+        <td id="labels-352914-value" class="value" bgcolor="#ffffff" valign="top" colspan="3" nowrap>
+                            None
+                    </td>
+    </tr>
+    
+    	<tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Σ Remaining Estimate:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap>
+                            Not Specified
+                    </td>
+        		<td bgcolor="#f0f0f0" width="20%"><b>Remaining Estimate:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap>
+                            Not Specified
+            		</td>
+    </tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Σ Time Spent:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap>
+                            Not Specified
+                    </td>
+                <td bgcolor="#f0f0f0" width="20%"><b>Time Spent:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap>
+                            Not Specified
+            		</td>
+	</tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Σ Original Estimate:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap>
+                            Not Specified
+                    </td>
+                <td bgcolor="#f0f0f0" width="20%"><b>Original estimate:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap>
+                            Not Specified
+            		</td>
+    </tr>
+    
+    </table>
+
+
+
+    <br />
+
+    	<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+            
+
+                <tr>
+            <td bgcolor="#f0f0f0" width=20% valign=top>
+                <b>Attachments:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top">
+                                    <img src="https://dragonpass.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="PNG File">
+                    image-20261127-071136.png &nbsp;&nbsp;&nbsp;
+                                    <img src="https://dragonpass.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="PNG File">
+                    image-20261127-074611.png &nbsp;&nbsp;&nbsp;
+                            </td>
+        </tr>
+        
+    
+
+
+            <tr><td bgcolor="#f0f0f0" width="20%" valign="top"><b>Sub-tasks:</b></td>
+    <td bgcolor="#ffffff" valign="top">
+        <table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+            <tr bgcolor="#f0f0f0">
+                <td>
+                    <b>Key</b><br/>
+                </td>
+                <td>
+                    <b>Summary</b><br/>
+                </td>
+                <td>
+                    <b>Type</b><br/>
+                </td>
+                <td>
+                    <b>Status</b><br/>
+                </td>
+                <td>
+                    <b>Assignee</b><br/>
+                </td>
+            </tr>
+                            <tr>
+                    <td>
+                        <a href="https://dragonpass.atlassian.net/browse/UEP-5431">UEP-5431</a>
+                    </td>
+                    <td valign="top" width="25%">
+                        <a href="https://dragonpass.atlassian.net/browse/UEP-5431">开发-2d</a>
+                    </td>
+                    <td>
+                        Sub-task
+                    </td>
+                    <td>
+                        In Progress
+                    </td>
+                    <td>
+                                                     陈国荣  &nbsp;
+                                            </td>
+                </tr>
+                            <tr>
+                    <td>
+                        <a href="https://dragonpass.atlassian.net/browse/UEP-5454">UEP-5454</a>
+                    </td>
+                    <td valign="top" width="25%">
+                        <a href="https://dragonpass.atlassian.net/browse/UEP-5454">前端-2d</a>
+                    </td>
+                    <td>
+                        Sub-task
+                    </td>
+                    <td>
+                        To Do
+                    </td>
+                    <td>
+                                                     彭鑫伟  &nbsp;
+                                            </td>
+                </tr>
+                            <tr>
+                    <td>
+                        <a href="https://dragonpass.atlassian.net/browse/UEP-5468">UEP-5468</a>
+                    </td>
+                    <td valign="top" width="25%">
+                        <a href="https://dragonpass.atlassian.net/browse/UEP-5468">「Design」Free &amp; Paid Capabilities_Clie...</a>
+                    </td>
+                    <td>
+                        Sub-task
+                    </td>
+                    <td>
+                        To Do
+                    </td>
+                    <td>
+                                                     Yana Kolpakova  &nbsp;
+                                            </td>
+                </tr>
+                    </table>
+    </td>
+</tr>
+    
+                        <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Sprint:</b></td>
+                <td id="customfield_10020-352914-value" class="value" bgcolor="#ffffff" width="80%">26Q4S5</td>
+            </tr>
+            </table>
+
+    <br/>
+
+    <table cellpadding="2" cellspacing="0" border="0" width="100%" align="center">
+    <tr>
+        <td bgcolor="#bbbbbb" width="1%" nowrap align="center">
+            &nbsp;<font color="#ffffff"><b>Description</b></font>&nbsp;
+        </td>
+        <td>&nbsp;</td>
+    </tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td id="descriptionArea">
+            <div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<td class='confluenceTd'><b>Version</b></td>
+<td class='confluenceTd'><b>Revision Notes</b></td>
+<td class='confluenceTd'><b>Reviser</b></td>
+<td class='confluenceTd'><b>Revision Date</b></td>
+</tr>
+<tr>
+<td class='confluenceTd'>V 1.00</td>
+<td class='confluenceTd'>Design brief for marking free vs paid capabilities: current paid actions, trial and purchase journey without an online payment gateway, reusable pattern for future modules</td>
+<td class='confluenceTd'>@Yasin Xiong</td>
+<td class='confluenceTd'>2026/11/19</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<h1><a name="1.Background%26objectives"></a>1.Background &amp; objectives</h1>
+
+<h2><a name="1.1Background"></a>1.1 Background</h2>
+
+<p>Client Portal today gives every tenant the same capabilities: Analytics, Order Management, Benefits Usage, Benefits Activation and Settings are all open, and none of them carries a commercial status. The portal has no online payment capability either, so a paid plan still has to be contracted outside the product, even though the trial itself no longer needs a person.</p>
+
+<p>The Roadmap sets three commercialization levels, Free, Subscription and Premium Add-On, but most of the modules it lists do not exist yet. Only a small part of the paid scope can ship now: the download icon on every Analytics card, the two header icons for page download and share, the Export button in Order Management, and the Export Management module that holds the asynchronous order jobs. Metric exports are small and synchronous, so they never queue.</p>
+
+<p>Product prototype for the current screens: <a href="https://www.figma.com/make/598rC3PPWLh54zd3zYe4K2/Client-Portal?fullscreen=1&amp;t=pzWnW2qWTfoh0YKC-1&amp;code-node-id=0-9" class="external-link" rel="nofollow noreferrer">Client Portal on Figma Make</a>. The client elements in section 5 were checked against the three current screens supplied by product, the Analytics dashboard, Order Management and Export Management; the admin elements in section 7 against the Project Management and Tenant Management screens. If a Figma file differs from this document, treat it as drift in the file.</p>
+
+<h2><a name="1.2Objectives"></a>1.2 Objectives</h2>
+
+<ol>
+	<li>A free tenant keeps using every existing capability without interruption and without upsell noise;</li>
+	<li>A paid capability is marked, never hidden and never disabled, so it stays discoverable and clickable in one step;</li>
+	<li>A tenant can start one trial of 90 days, with the length configurable by business, and it begins only when the tenant confirms it, never on sign-in;</li>
+	<li>Grant and revoke are automatic: confirmation sets the validity period, expiry removes it, and no one has to remember a date;</li>
+	<li>Because no payment gateway exists, a purchase still ends in a contract with the Account Manager, while the tenant can see the request and its status;</li>
+	<li>The admin console can set, extend and revoke the entitlement, and the portal reflects every change without a manual step;</li>
+	<li>Once marking pattern is defined, so every Roadmap module that ships later reuses it instead of inventing its own.</li>
+</ol>
+
+
+<h1><a name="2Scope%3Athreetracks%2Conepattern"></a>2 Scope: three tracks, one pattern</h1>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'><b>Track</b></th>
+<th class='confluenceTh'><b>What it covers</b></th>
+<th class='confluenceTh'><b>What design delivers</b></th>
+</tr>
+<tr>
+<td class='confluenceTd'><b>A. Client portal, design now</b></td>
+<td class='confluenceTd'>The five paid entry points on three screens that exist today, the trial a tenant starts from one of them, and the states around it.</td>
+<td class='confluenceTd'>Component set, the four states per entry, the paywall modal, the locked page, banner states, one click-through prototype.</td>
+</tr>
+<tr>
+<td class='confluenceTd'><b>B. Admin console, design now</b></td>
+<td class='confluenceTd'>Tenant Management plan and expiry controls, the automatic grant and revoke that make the trial possible, and the request queue the Account Manager works from.</td>
+<td class='confluenceTd'>Tenant list states, plan and trial date controls, feature tree tags, request inbox, audit trail.</td>
+</tr>
+<tr>
+<td class='confluenceTd'><b>C. Prepare now, apply later</b></td>
+<td class='confluenceTd'>Roadmap capabilities that are not built yet, such as custom dashboards, settlement, AI data queries, advanced metrics, campaign sending and cross-tenant rollups.</td>
+<td class='confluenceTd'>A pattern page: which mark to use, where it sits, which states every new screen must include, and the copy slots that must be filled.</td>
+</tr>
+<tr>
+<td class='confluenceTd'><b>Out of scope</b></td>
+<td class='confluenceTd'>Card checkout, invoices, tax, seat-based billing, and any change to what free tenants can already do today.</td>
+<td class='confluenceTd'>Nothing. These are not built in this release.</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<h1><a name="3Thecommercialmodel"></a>3 The commercial model</h1>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'><b>Level</b></th>
+<th class='confluenceTh'><b>What the tenant sees</b></th>
+<th class='confluenceTh'><b>Trial</b></th>
+</tr>
+<tr>
+<td class='confluenceTd'><b>Free</b></td>
+<td class='confluenceTd'>No mark on anything. All current dashboards, orders, benefits and settings work exactly as they do now.</td>
+<td class='confluenceTd'>Not applicable</td>
+</tr>
+<tr>
+<td class='confluenceTd'><div class="preformatted panel" style="border-width: 1px;"><div class="preformattedContent panelContent">
+<pre>PRO
+(Subscription)</pre>
+</div></div></td>
+<td class='confluenceTd'>Paid entries carry a PRO badge while unentitled, a lock once the trial has ended, and no mark while active.</td>
+<td class='confluenceTd'>Included. 90 days by default, configurable per tenant.</td>
+</tr>
+<tr>
+<td class='confluenceTd'><div class="preformatted panel" style="border-width: 1px;"><div class="preformattedContent panelContent">
+<pre>Add-on
+(Premium Add-On)</pre>
+</div></div></td>
+<td class='confluenceTd'>Entries carry an outlined ADD-ON badge, a different shape from PRO so the two categories never blur.</td>
+<td class='confluenceTd'>Excluded. Sold per contract, never covered by the trial.</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<p>The admin console already names its plans Free, Subscription and Enterprise, and its feature tree already tags individual rows as Subscription. The client portal does not expose plan names to the tenant except through the PRO badge: PRO means the subscription level in the client's language. Enterprise inherits everything in Subscription and needs no separate mark; an add-on is never part of either.</p>
+
+<p>Trial rules that design must reflect:</p>
+
+<ul>
+	<li>Length is 90 days by default and configured per tenant in the admin console; the interface never hard-codes "three months", it renders the stored dates; （Note:The admin backend does not require design; the product and engineering teams will define and develop configuration capabilities directly.）</li>
+	<li>No clock runs on signup or on sign-in. A tenant can use free capabilities for as long as it likes; the trial begins only when an admin confirms it from the paywall modal;</li>
+	<li>The modal states the whole subscription scope, not only the entry the user clicked, together with the start and end date, before anything is confirmed;</li>
+	<li>One trial per tenant account; the modal says so, and after expiry the trial action is replaced by the Account Manager route;</li>
+	<li>During the trial every PRO capability behaves as bought, with no badge, no counter and no per-feature allowance;</li>
+	<li>Grant and revoke are automatic: confirmation writes plan, trial start and trial end, and a scheduled job removes the paid flags at the end date without anyone touching the console;</li>
+	<li>When the trial ends, paid operations stop that day, data stays readable, and files generated during the trial stop being downloadable, so the tenant must retrieve them before the end date;</li>
+	<li>Add-ons never become available during the trial, and their badge never changes to TRIAL.</li>
+</ul>
+
+
+<h1><a name="4Whattheusersees%3Athemarkinglanguage"></a>4 What the user sees: the marking language</h1>
+
+<p>Five marks carry every commercial difference in the product: PRO badge, ADD-ON badge, TRIAL badge, lock icon and the upgrade call to action. They are built once and reused; no module invents its own.</p>
+
+<p>Five marks, nothing else: the whole paid/free visual language</p>
+
+<p>Everything below is built once as a component set and reused in every module. No new colour, no new badge shape, no per-module variants.</p>
+
+<p><span class="image-wrap" style=""><img src="https://dragonpass.atlassian.net/rest/api/3/attachment/content/243918" alt="image-20261127-071136.png" width="741" style="border: 0px solid black" /></span></p>
+
+<h2><a name="4.1Placementrules"></a>4.1 Placement rules</h2>
+
+<ol>
+	<li>A paid entry sits in its normal position, at normal weight, and stays clickable; the badge is an annotation, not a replacement;</li>
+	<li>The PRO or ADD-ON badge goes to the right of the label, in the smallest slot that still reads: button label, menu item, card title;</li>
+	<li>One badge per element. If a page contains five paid actions, each action carries its own badge and the page header carries none;</li>
+	<li>The lock appears only after expiry, in the slot the badge occupied. It belongs next to the paid control; the single exception is the Export Management nav row, which carries the lock because the whole module locks;</li>
+	<li>The banner exists at most once on the screen and always carries one action; a second commercial message anywhere on the page is a defect.</li>
+</ol>
+
+
+<h2><a name="4.2Rulesthatmustnotbebroken"></a>4.2 Rules that must not be broken</h2>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'><b>Allowed</b></th>
+<th class='confluenceTh'><b>Not allowed</b></th>
+</tr>
+<tr>
+<td class='confluenceTd'>Badge next to the label, control fully enabled</td>
+<td class='confluenceTd'>Disabled state, opacity reduction, or a hidden control for free tenants</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Click opens the paywall modal, then the modal returns the user to the same screen</td>
+<td class='confluenceTd'>Redirect to a settings page, or a blank "upgrade required" page</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Free tenants see real numbers and real charts, only the action is gated</td>
+<td class='confluenceTd'>Blurred, cropped or sample-only data to force an upgrade</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Trial state removes the badge and shows days remaining in the header</td>
+<td class='confluenceTd'>Countdown on every card, or a modal that reappears on each visit</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Expired state keeps Analytics and Orders readable and names the exact lock; Export Management is the one page that locks as a whole, with its own explanation</td>
+<td class='confluenceTd'>Locking Analytics or Orders, clearing filters, or losing the user's current view</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<h1><a name="5Wherethepaidactionssitintoday%27sportal"></a>5 Where the paid actions sit in today's portal</h1>
+
+<p>Three screens carry the first paid release: the Analytics dashboard, the Order Management list, and Export Management under Settings. Every location below was checked against the three current screens, so labels and positions match what the tenant sees today.</p>
+
+<h2><a name="5.1Paidentryinventory"></a>5.1 Paid entry inventory</h2>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'><b>Screen</b></th>
+<th class='confluenceTh'><b>Element today</b></th>
+<th class='confluenceTh'><b>Paid scope</b></th>
+<th class='confluenceTh'><b>Mark</b></th>
+</tr>
+<tr>
+<td class='confluenceTd'>Analytics dashboard</td>
+<td class='confluenceTd'>Download icon at the top-right corner of every analysis card in the current channel; the cards visible today are examples, not a fixed list</td>
+<td class='confluenceTd'>Subscription</td>
+<td class='confluenceTd'>PRO badge beside the icon, same corner</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Analytics dashboard</td>
+<td class='confluenceTd'>Page header, right side: the two icon buttons, download and share, side by side above the tabs</td>
+<td class='confluenceTd'>Subscription, both icons</td>
+<td class='confluenceTd'>PRO badge attached to each icon button, not to the pair</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Order Management</td>
+<td class='confluenceTd'>Page header, right side: "Export" button with a download glyph, above "Hide filters"</td>
+<td class='confluenceTd'>Subscription</td>
+<td class='confluenceTd'>PRO badge inside the button, after the label</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Settings navigation</td>
+<td class='confluenceTd'>Left navigation item "Export Management", inside the Settings group</td>
+<td class='confluenceTd'>Subscription</td>
+<td class='confluenceTd'>PRO badge inside the nav row; the Settings group carries a dot when collapsed</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Export Management</td>
+<td class='confluenceTd'>Whole page: task name search with Query / Reset, then the table of Task name, Export status, File size, Submission time, Completion time, Operator, Operate, with a Download link per row</td>
+<td class='confluenceTd'>Subscription, whole module</td>
+<td class='confluenceTd'>Page-level locked state when unentitled or expired</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<p>The card set is not fixed. Each channel renders its own set of analysis cards, so the entitlement is defined per card type, never per card name: any card that exposes a download icon is a paid entry, and a card without that icon is not marked. A card added to a channel later inherits the same badge and the same states without a new decision.</p>
+
+<h2><a name="5.2Whateachexportactuallyreturns"></a>5.2 What each export actually returns</h2>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'><b>Entry</b></th>
+<th class='confluenceTh'><b>Output</b></th>
+<th class='confluenceTh'><b>Path</b></th>
+<th class='confluenceTh'><b>Appears in Export Management</b></th>
+</tr>
+<tr>
+<td class='confluenceTd'>Card download</td>
+<td class='confluenceTd'>The full underlying dataset behind that card, limited to the date range selected in the page header</td>
+<td class='confluenceTd'>Synchronous, generated on the request</td>
+<td class='confluenceTd'>No</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Page header download</td>
+<td class='confluenceTd'>The whole Analytics view for the selected channel and the same date range</td>
+<td class='confluenceTd'>Synchronous</td>
+<td class='confluenceTd'>No</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Page header share</td>
+<td class='confluenceTd'>A read-only snapshot link of the current view and date range</td>
+<td class='confluenceTd'>Synchronous</td>
+<td class='confluenceTd'>No</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Orders Export</td>
+<td class='confluenceTd'>All orders matching the current filters and tab, up to the full result set</td>
+<td class='confluenceTd'>Asynchronous job</td>
+<td class='confluenceTd'>Yes, one row per job</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Export Management download</td>
+<td class='confluenceTd'>The file produced by an order export</td>
+<td class='confluenceTd'>File retrieval</td>
+<td class='confluenceTd'>It is the module</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<p>Metric exports are small by definition, so Analytics never queues a job and never routes through Export Management. Only order export is asynchronous, because it can return tens of thousands of rows. The module has no action that creates a job; the Orders Export button is the only trigger, and the job it creates appears in the list with status Success, Processing or Failed, plus file size, operator and both timestamps.</p>
+
+<h2><a name="5.3Statebehaviorperentry"></a>5.3 State behavior per entry</h2>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'><b>Entry</b></th>
+<th class='confluenceTh'><b>Free · unentitled</b></th>
+<th class='confluenceTh'><b>Trial</b></th>
+<th class='confluenceTh'><b>Expired</b></th>
+<th class='confluenceTh'><b>PRO</b></th>
+</tr>
+<tr>
+<td class='confluenceTd'>Card download icons</td>
+<td class='confluenceTd'>Icon keeps its corner, PRO badge beside it, click opens the paywall modal</td>
+<td class='confluenceTd'>No badge, direct download</td>
+<td class='confluenceTd'>Lock + PRO, click opens the paywall modal</td>
+<td class='confluenceTd'>Icon only</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Page header download and share</td>
+<td class='confluenceTd'>Both icon buttons keep place with PRO badge, click opens the modal</td>
+<td class='confluenceTd'>No badge, both active</td>
+<td class='confluenceTd'>Lock + PRO on both, click opens the modal</td>
+<td class='confluenceTd'>Two icons, no mark</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Orders Export button</td>
+<td class='confluenceTd'>Button at normal weight with PRO badge, click opens the modal</td>
+<td class='confluenceTd'>No badge, export allowed, job lands in the list</td>
+<td class='confluenceTd'>Lock + PRO, click opens the modal</td>
+<td class='confluenceTd'>Button only</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Export Management module</td>
+<td class='confluenceTd'>Nav row visible with PRO badge; the page opens the locked state instead of the list</td>
+<td class='confluenceTd'>Full list, no badge on the nav row</td>
+<td class='confluenceTd'>Full lock: nav row shows lock, page shows the locked state, no list and no file retrieval</td>
+<td class='confluenceTd'>Nav and page unmarked</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<h2><a name="5.4Lockedpage%3AExportManagement"></a>5.4 Locked page: Export Management</h2>
+
+<p>Export Management needs a page-level state rather than a modal, because it is entered from navigation and has no single action to attach a modal to. The same component serves two causes, and the copy tells them apart.</p>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'><b>Part</b></th>
+<th class='confluenceTh'><b>Free tenant</b></th>
+<th class='confluenceTh'><b>Expired tenant</b></th>
+</tr>
+<tr>
+<td class='confluenceTd'>Page title and subtitle</td>
+<td class='confluenceTd'>Kept as today, so the page still reads as a real destination</td>
+<td class='confluenceTd'>Kept as today</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Body</td>
+<td class='confluenceTd'>Lock panel: what export history is, that files are produced by Orders export, and what PRO adds</td>
+<td class='confluenceTd'>Lock panel: trial ended on the exact date, files created during the trial are no longer downloadable, and the date they will be deleted</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Search and table</td>
+<td class='confluenceTd'>Removed. One ghosted sample row may sit behind the panel for context</td>
+<td class='confluenceTd'>Removed entirely: no list, no statuses, no Download column</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Primary action</td>
+<td class='confluenceTd'>Start free trial</td>
+<td class='confluenceTd'>Contact your Account Manager</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Secondary action</td>
+<td class='confluenceTd'>Talk to your Account Manager</td>
+<td class='confluenceTd'>Back to Orders</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<p>Two consequences for copy. A free tenant is invited to start a trial, because the trial is still available to them. An expired tenant is never invited to start a second trial: the only route is the Account Manager, and the panel states that files from the trial period must have been retrieved before the end date.</p>
+
+<h2><a name="5.5Navigationtreatment"></a>5.5 Navigation treatment</h2>
+
+<ul>
+	<li>The badge sits on the Export Management row itself, never on the Settings parent; the collapsed desktop rail shows a single dot on the group instead of a stretched badge;</li>
+	<li>The row is never hidden from free tenants, because a tenant who cannot see the entry also cannot tell whether export history exists;</li>
+	<li>An expired tenant sees a lock instead of the PRO badge in the same slot, so the row width does not jump between states;</li>
+	<li>In the narrow layout the long label truncates and the mark stays on the same line, right of the truncated text.</li>
+</ul>
+
+
+<h2><a name="5.6Whatdoesnotchange"></a>5.6 What does not change</h2>
+
+<p>Filters, tabs, pagination, Hide filters, date range, Search and Reset stay exactly as they are today, and free tenants keep full read access to Analytics and Order Management. Only the entries above are gated; no card, column, tab or filter is removed to make room for the commercial layer.</p>
+
+<h1><a name="6Trial%2Cgrantandrenewal%2Cwithoutacheckout"></a>6 Trial, grant and renewal, without a checkout</h1>
+
+<p>This release has no online payment, but it also has no manual trial. The confirmation writes the entitlement in the same request, and the Account Manager appears only when the tenant decides to buy or renew.</p>
+
+<p><span class="image-wrap" style=""><img src="https://dragonpass.atlassian.net/rest/api/3/attachment/content/243919" alt="image-20261127-074611.png" width="741" style="border: 0px solid black" /></span></p>
+
+<h2><a name="6.1Paywallmodal%3Arequiredcontent"></a>6.1 Paywall modal: required content</h2>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'><b>Field</b></th>
+<th class='confluenceTh'><b>Content</b></th>
+<th class='confluenceTh'><b>Notes</b></th>
+</tr>
+<tr>
+<td class='confluenceTd'>Title</td>
+<td class='confluenceTd'>Names the blocked action, e.g. "Download this metric", "Export orders", "Open export history"</td>
+<td class='confluenceTd'>Never a generic "Upgrade required"</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Scope list</td>
+<td class='confluenceTd'>Every subscription feature, grouped by screen: Analytics exports (card download, page download, share), Order export, Export Management</td>
+<td class='confluenceTd'>Three short lines, not a comparison table; the tenant sees what the whole trial covers</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Trial length</td>
+<td class='confluenceTd'>"90 days free", rendered from the configured value</td>
+<td class='confluenceTd'>Never hard-code "3 months"</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Dates</td>
+<td class='confluenceTd'>Start date, which is the confirmation date, and the exact end date</td>
+<td class='confluenceTd'>The only place dates appear in the modal</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Rules</td>
+<td class='confluenceTd'>No card required; one trial per tenant; the action you clicked runs as soon as the trial starts</td>
+<td class='confluenceTd'>Sets the expectation that the click completes by itself</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Primary action</td>
+<td class='confluenceTd'>Start free trial</td>
+<td class='confluenceTd'>Single button, no plan dropdown, no seat stepper</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Secondary action</td>
+<td class='confluenceTd'>Talk to your Account Manager</td>
+<td class='confluenceTd'>For tenants that will buy instead of trial</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Closing line</td>
+<td class='confluenceTd'>What stops at the end date, including that export files must be downloaded before it</td>
+<td class='confluenceTd'>One sentence; no pricing, no currency</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<h2><a name="6.2Reminderschedule"></a>6.2 Reminder schedule</h2>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'><b>When</b></th>
+<th class='confluenceTh'><b>Channel</b></th>
+<th class='confluenceTh'><b>Message</b></th>
+<th class='confluenceTh'><b>Dismissible</b></th>
+</tr>
+<tr>
+<td class='confluenceTd'>30 days left</td>
+<td class='confluenceTd'>Banner, email to admins</td>
+<td class='confluenceTd'>Trial ends on the date; what stays available after</td>
+<td class='confluenceTd'>Yes</td>
+</tr>
+<tr>
+<td class='confluenceTd'>7 days left</td>
+<td class='confluenceTd'>Banner, email to admins</td>
+<td class='confluenceTd'>Trial ends on the date; download any export files you need before then</td>
+<td class='confluenceTd'>Yes</td>
+</tr>
+<tr>
+<td class='confluenceTd'>1 day left</td>
+<td class='confluenceTd'>Banner, email to admins</td>
+<td class='confluenceTd'>Exact end date and the list of actions that stop, including export downloads</td>
+<td class='confluenceTd'>No</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Day of expiry</td>
+<td class='confluenceTd'>Banner, email to admins</td>
+<td class='confluenceTd'>Trial ended today; data is still readable; export history and files are locked</td>
+<td class='confluenceTd'>No</td>
+</tr>
+<tr>
+<td class='confluenceTd'>7 days after</td>
+<td class='confluenceTd'>Email to admins</td>
+<td class='confluenceTd'>Summary of what was locked, the files no longer retrievable, and the Account Manager contact</td>
+<td class='confluenceTd'>Not applicable</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<p>Reminder days are configuration values, not fixed copy. Design must lay out the banner so that a two-digit and a one-digit day count both fit without reflow, and every reminder carries one route, the Account Manager.</p>
+
+<h2><a name="6.3Statusmodelshowntothetenant"></a>6.3 Status model shown to the tenant</h2>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'><b>Status</b></th>
+<th class='confluenceTh'><b>Shown as</b></th>
+<th class='confluenceTh'><b>What the tenant can do</b></th>
+</tr>
+<tr>
+<td class='confluenceTd'>Free</td>
+<td class='confluenceTd'>Free</td>
+<td class='confluenceTd'>Use every free capability, start a trial from any paid entry</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Trial</td>
+<td class='confluenceTd'>Trial · ends on date</td>
+<td class='confluenceTd'>Use every PRO capability, request an upgrade at any time</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Trial ending</td>
+<td class='confluenceTd'>Trial · N days left</td>
+<td class='confluenceTd'>Same as trial, with a persistent reminder and the file deadline</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Expired</td>
+<td class='confluenceTd'>Free · trial ended on date</td>
+<td class='confluenceTd'>Read all data, no export download, no export history, request an upgrade</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Requested</td>
+<td class='confluenceTd'>Free · upgrade requested</td>
+<td class='confluenceTd'>Same as expired; the request status is visible and cannot be resubmitted</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Active</td>
+<td class='confluenceTd'>PRO</td>
+<td class='confluenceTd'>Everything, no mark, no banner, expiry date visible in Settings</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<h2><a name="6.4Whathappensbehindtheconfirmclick"></a>6.4 What happens behind the confirm click</h2>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'><b>Step</b></th>
+<th class='confluenceTh'><b>Client</b></th>
+<th class='confluenceTh'><b>Service</b></th>
+<th class='confluenceTh'><b>Admin console records</b></th>
+</tr>
+<tr>
+<td class='confluenceTd'>1</td>
+<td class='confluenceTd'>Admin confirms the modal</td>
+<td class='confluenceTd'>Receives the trial request with tenant, plan and requested length</td>
+<td class='confluenceTd'>Nothing yet</td>
+</tr>
+<tr>
+<td class='confluenceTd'>2</td>
+<td class='confluenceTd'>Waits; the modal stays open with a spinner on the primary button</td>
+<td class='confluenceTd'>Validates: no earlier trial, plan is Free, not expired, add-on ineligible</td>
+<td class='confluenceTd'>Rejected requests are not written</td>
+</tr>
+<tr>
+<td class='confluenceTd'>3</td>
+<td class='confluenceTd'>Receives the entitlement change in the same response</td>
+<td class='confluenceTd'>Writes plan Subscription, trial start, trial end, and enables the paid flags in one transaction</td>
+<td class='confluenceTd'>Tenant row shows Trial and the expiry date; audit entry written</td>
+</tr>
+<tr>
+<td class='confluenceTd'>4</td>
+<td class='confluenceTd'>Refreshes, removes the badges, and runs the action the tenant originally clicked</td>
+<td class='confluenceTd'>Returns updated entitlements with the effective dates</td>
+<td class='confluenceTd'>No manual step</td>
+</tr>
+<tr>
+<td class='confluenceTd'>5</td>
+<td class='confluenceTd'>On failure: modal states the setup failed and offers Retry only</td>
+<td class='confluenceTd'>Rolls back completely; no partial grant, no consumed trial</td>
+<td class='confluenceTd'>Failed attempt logged, no plan change</td>
+</tr>
+<tr>
+<td class='confluenceTd'>6</td>
+<td class='confluenceTd'>At the end date the portal shows the expired state and the locked page</td>
+<td class='confluenceTd'>Schedule job flips the flags off at 00:00 in the portal timezone</td>
+<td class='confluenceTd'>Status becomes Expired, with a reason and timestamp</td>
+</tr>
+<tr>
+<td class='confluenceTd'>7</td>
+<td class='confluenceTd'>After the contract, the tenant sees no badge and the paid expiry date in Settings</td>
+<td class='confluenceTd'>Same grant path runs, this time with a paid end date instead of a trial end date</td>
+<td class='confluenceTd'>Plan changed, expiry date set, audit entry written</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<p>Three guarantees the front end depends on: the entitlement record is the only source of truth, so no screen keeps its own feature list; the grant is all-or-nothing, so a failure never leaves a tenant half entitled; and every write is idempotent, so a retried confirmation cannot restart or extend a trial.</p>
+
+<h1><a name="7Wheretheentitlementlives%3Atheadminconsole"></a>7 Where the entitlement lives: the admin console</h1>
+
+<p>The client portal can only show a mark if the console can set it. Two existing admin screens carry the model, Project Management and Tenant Management, reached through the Switch View control at the bottom of the sidebar that toggles between client view and admin backend view. Design has to extend these two before the portal is wired to them.</p>
+
+<h2><a name="7.1Whatexiststoday%2Candwhatchanges"></a>7.1 What exists today, and what changes</h2>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'><b>Screen</b></th>
+<th class='confluenceTh'><b>Today</b></th>
+<th class='confluenceTh'><b>What this release adds</b></th>
+</tr>
+<tr>
+<td class='confluenceTd'>Switch View</td>
+<td class='confluenceTd'>Two rows, Client view and Admin backend view, with the active one marked</td>
+<td class='confluenceTd'>No change. This is the only navigation the tenant never sees</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Project Management</td>
+<td class='confluenceTd'>Project list with code, name, channel, top client codes, DPGO project, remarks and update time; operations Edit, Sync from SaaS, Delete; KPI Total Projects and DPGO Projects</td>
+<td class='confluenceTd'>No commercial fields. One addition only: a link from a project row to its tenant record, because the tenant is what holds the entitlement</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Tenant Management</td>
+<td class='confluenceTd'>Tenant list with name, tenant code, expiry date and status ENABLE or DISABLE; operations Edit, Disable, Delete; KPI Total Tenants and Total Users</td>
+<td class='confluenceTd'>Plan, trial and expiry become real columns with state chips, and row actions gain Extend trial, Revoke now and Grant access</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Add / Edit tenant</td>
+<td class='confluenceTd'>Four steps, Basic Info, Menu Permissions, Default Roles, Project Permission; a toggle to apply the same permissions to all projects; per-project tabs; a Plan control with Free, Subscription and Enterprise; a feature tree with Subscription tags and an X of Y selected counter</td>
+<td class='confluenceTd'>The Plan control stops being a preset and starts writing the entitlement: it sets the plan, the trial window and the paid validity date, and the feature tree stays the override layer</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<h2><a name="7.2Tenantrowstates"></a>7.2 Tenant row states</h2>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'><b>Chip</b></th>
+<th class='confluenceTh'><b>What the row shows</b></th>
+<th class='confluenceTh'><b>Row actions</b></th>
+</tr>
+<tr>
+<td class='confluenceTd'>Free</td>
+<td class='confluenceTd'>Plan Free, expiry empty, no trial</td>
+<td class='confluenceTd'>Edit, Disable, Delete</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Trial</td>
+<td class='confluenceTd'>"Trial ends 18 Feb 2027 · 78 days left"</td>
+<td class='confluenceTd'>Edit, Extend trial, Revoke now</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Trial ending</td>
+<td class='confluenceTd'>Same cell, warning tone, appears at the configured reminder day</td>
+<td class='confluenceTd'>Edit, Extend trial, Revoke now</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Expired</td>
+<td class='confluenceTd'>"Trial ended 18 Nov 2026", muted</td>
+<td class='confluenceTd'>Edit, Grant access, Delete</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Active</td>
+<td class='confluenceTd'>Paid expiry date, no trial wording</td>
+<td class='confluenceTd'>Edit, Extend expiry, Disable</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Disabled</td>
+<td class='confluenceTd'>Status DISABLE, unchanged from today</td>
+<td class='confluenceTd'>Enable, Delete</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<p>The expiry date column exists today but is a manually typed date. After this release it reads from the entitlement record and is edited only through the Plan block, so there is one date per tenant rather than two competing ones.</p>
+
+<h2><a name="7.3Planblock%3Athecontrolsthatmatter"></a>7.3 Plan block: the controls that matter</h2>
+
+<ul>
+	<li><b>Plan</b> stays a segmented control, Free, Subscription, Enterprise. Choosing a plan selects all of its features, which is the behaviour the modal already describes in its helper text;</li>
+	<li><b>Trial</b>: start is read-only and set by the tenant's confirmation, end is a date field defaulting to the configured length, and Grant now and Revoke now both require a confirmation dialog with a reason;</li>
+	<li><b>Paid validity</b>: contract start and expiry date. An empty expiry means the contract has not been entered, and the tenant is treated as Free;</li>
+	<li><b>Enterprise</b> uses the same controls and adds enterprise-only rows; it is never offered a trial unless the tenant has never held a paid plan;</li>
+	<li><b>Validation</b>: trial end after trial start, paid expiry after trial end, and no overlapping trial on top of a paid plan;</li>
+	<li><b>Audit</b>: every save writes actor, before and after values, and reason, and the log is reachable from the tenant row.</li>
+</ul>
+
+
+<h2><a name="7.4Featuretreetoclientmarks"></a>7.4 Feature tree to client marks</h2>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'><b>Admin tree row</b></th>
+<th class='confluenceTh'><b>Tag</b></th>
+<th class='confluenceTh'><b>Client surface</b></th>
+<th class='confluenceTh'><b>Client mark</b></th>
+</tr>
+<tr>
+<td class='confluenceTd'>Export Analytics</td>
+<td class='confluenceTd'>Subscription</td>
+<td class='confluenceTd'>Every card download icon, the page download and the share icon</td>
+<td class='confluenceTd'>PRO badge on each of the three surfaces</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Export Orders</td>
+<td class='confluenceTd'>Subscription</td>
+<td class='confluenceTd'>Orders Export button, and the whole Export Management module</td>
+<td class='confluenceTd'>PRO badge in the button and on the nav row</td>
+</tr>
+<tr>
+<td class='confluenceTd'>View Analytics</td>
+<td class='confluenceTd'>None</td>
+<td class='confluenceTd'>Analytics dashboard itself</td>
+<td class='confluenceTd'>No mark, free for every tenant</td>
+</tr>
+<tr>
+<td class='confluenceTd'>View Orders</td>
+<td class='confluenceTd'>None</td>
+<td class='confluenceTd'>Order Management list itself</td>
+<td class='confluenceTd'>No mark, free for every tenant</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<p>Two tree rows therefore drive five client surfaces, and the mapping is configuration rather than code. A new tree row tagged Subscription reaches the client only after its surface mapping is added, which keeps the two sides from drifting apart when the Roadmap module ships.</p>
+
+<h2><a name="7.5Upgraderequestqueue"></a>7.5 Upgrade request queue</h2>
+
+<ul>
+	<li>A request list beside Tenant Management, with tenant, requester, requested plan, note, date and status New, In progress or Closed;</li>
+	<li>Converting a request opens the Plan block prefilled with plan, contract start and expiry; saving runs the same grant path as a trial, so the client unlocks without a second email;</li>
+	<li>Closing a request without converting requires a reason, and both outcomes are visible to the tenant as "request received" and "request closed";</li>
+	<li>Requests never travel by email alone: the portal status is what the tenant sees, the queue is what the Account Manager works from.</li>
+</ul>
+
+
+<h2><a name="7.6Consistencyrules"></a>7.6 Consistency rules</h2>
+
+<ul>
+	<li>One record, two surfaces: every client state must be reproducible from the tenant row, with no client-side exceptions;</li>
+	<li>A save is reflected on the client within one page load, so the designer never has to design a "refresh to see it" instruction;</li>
+	<li>The trial end date shown in the client header, the reminders and the admin row is the same field;</li>
+	<li>The client keeps no feature list of its own, and no plan names beyond the PRO label.</li>
+</ul>
+
+
+<h1><a name="8Patternformodulesthatdonotexistyet"></a>8 Pattern for modules that do not exist yet</h1>
+
+<p>Most Roadmap capabilities are not built, so the design value of this release is the pattern, not the five screens. When a new module ships, it must inherit the marks above and fill six slots; nothing else is decided per module.</p>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'><b>Slot</b></th>
+<th class='confluenceTh'><b>Decided by</b></th>
+<th class='confluenceTh'><b>What the screen must contain</b></th>
+</tr>
+<tr>
+<td class='confluenceTd'><ol>
+	<li>Level</li>
+</ol>
+</td>
+<td class='confluenceTd'>Roadmap commercialization column</td>
+<td class='confluenceTd'>Free, PRO or Add-on. A capability that is blank in the Roadmap ships as Free and gets no mark.</td>
+</tr>
+<tr>
+<td class='confluenceTd'><ol>
+	<li>Entry</li>
+</ol>
+</td>
+<td class='confluenceTd'>Product</td>
+<td class='confluenceTd'>The primary action that is gated, named exactly as the user would say it.</td>
+</tr>
+<tr>
+<td class='confluenceTd'><ol>
+	<li>Mark</li>
+</ol>
+</td>
+<td class='confluenceTd'>Design</td>
+<td class='confluenceTd'>PRO or ADD-ON badge in the slot defined above; lock only after expiry.</td>
+</tr>
+<tr>
+<td class='confluenceTd'><ol>
+	<li>Free-state value</li>
+</ol>
+</td>
+<td class='confluenceTd'>Design + product</td>
+<td class='confluenceTd'>The tenant still sees real data around the gated action, plus one line explaining what the action adds.</td>
+</tr>
+<tr>
+<td class='confluenceTd'><ol>
+	<li>Copy</li>
+</ol>
+</td>
+<td class='confluenceTd'>Design</td>
+<td class='confluenceTd'>Modal title, one-line benefit, trial terms, closing line, and the expired variant.</td>
+</tr>
+<tr>
+<td class='confluenceTd'><ol>
+	<li>States</li>
+</ol>
+</td>
+<td class='confluenceTd'>Design</td>
+<td class='confluenceTd'>Four required: free unentitled, trial, expired, PRO. A module without all four is not ready for review.</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<p>Which mark a future module will use follows the Roadmap level, not the module name. Custom dashboards, custom date ranges, settlement views and AI data queries are PRO. Advanced metrics, AI optimisation, campaign self-sending, Visa and Mastercard onboarding and cross-tenant rollups are Add-on. Team management, roles, member details, benefit program details and bulk activation stay Free, so no mark is drawn on them at all.</p>
+
+<h1><a name="9Copydeck"></a>9 Copy deck</h1>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'><b>Key</b></th>
+<th class='confluenceTh'><b>English string</b></th>
+<th class='confluenceTh'><b>Used in</b></th>
+</tr>
+<tr>
+<td class='confluenceTd'><a href="http://badge.pro" title="smart-link" class="external-link" rel="nofollow noreferrer">http://badge.pro</a></td>
+<td class='confluenceTd'>PRO</td>
+<td class='confluenceTd'>Every gated entry</td>
+</tr>
+<tr>
+<td class='confluenceTd'>badge.addon</td>
+<td class='confluenceTd'>ADD-ON</td>
+<td class='confluenceTd'>Add-on entries</td>
+</tr>
+<tr>
+<td class='confluenceTd'>header.trial</td>
+<td class='confluenceTd'>PRO trial · 
+{n} days left|Header during trial; Settings shows the end date|<br/>
+|modal.title.metric|Download this metric|Metric card|<br/>
+|modal.title.export|Export this page|Analytics header|<br/>
+|modal.title.share|Share this page|Analytics header|<br/>
+|modal.title.order|Export orders|Order Management|<br/>
+|modal.title.history|Open export history|Export Management nav row|<br/>
+|modal.body|Included in PRO. Start a {days}-day free trial, no card required; the action you clicked runs as soon as it starts. One trial per account.|All modals|<br/>
+|modal.dates|Trial runs {start} to {end}. Files you export during the trial must be downloaded before the end date.|Confirmation step|<br/>
+|cta.trial|Start free trial|Primary|<br/>
+|cta.contact|Talk to your Account Manager|Secondary|<br/>
+|banner.trial|PRO trial · ends {date} · {n}
+<p> days left</p></td>
+<td class='confluenceTd'>Trial and trial ending</td>
+</tr>
+<tr>
+<td class='confluenceTd'>banner.expired</td>
+<td class='confluenceTd'>Your trial has ended. Downloads, sharing and Export Management are locked.</td>
+<td class='confluenceTd'>Expired</td>
+</tr>
+<tr>
+<td class='confluenceTd'>locked.title</td>
+<td class='confluenceTd'>Export history is locked</td>
+<td class='confluenceTd'>Export Management locked page</td>
+</tr>
+<tr>
+<td class='confluenceTd'>locked.body.free</td>
+<td class='confluenceTd'>Export history keeps every file produced by an order export, with status, size, operator and timestamps. Included in PRO and in the free trial.</td>
+<td class='confluenceTd'>Free tenant</td>
+</tr>
+<tr>
+<td class='confluenceTd'>locked.body.expired</td>
+<td class='confluenceTd'>Your trial ended on 
+{date}. Files exported during the trial are no longer downloadable, and the records will be deleted on {delete_date}.|Expired tenant|<br/>
+|request.confirm|Request sent on {date}
+<p>. Your Account Manager will contact you within 1 business day.</p></td>
+<td class='confluenceTd'>After the request</td>
+</tr>
+<tr>
+<td class='confluenceTd'>plan.status</td>
+<td class='confluenceTd'>Free · trial ended 
+{date}</td>
+<td class='confluenceTd'>Settings, Plan block</td>
+</tr>
+<tr>
+<td class='confluenceTd'>admin.plan.label</td>
+<td class='confluenceTd'>Free / Subscription / Enterprise</td>
+<td class='confluenceTd'>Admin console only, never shown to the tenant</td>
+</tr>
+</tbody></table>
+</div>
+
+            <br/>
+        </td>
+    </tr>
+    </table>
+
+Generated at Thu Dec 03 09:26:50 UTC 2026 by Yana Kolpakova using Jira 1001.0.0-SNAPSHOT#100297-rev:3c0019dd421e649e2d743aacbe4dc79bff47e62e.
+
+</body>
+</html>
