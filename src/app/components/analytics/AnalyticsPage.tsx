@@ -10,7 +10,7 @@ interface AnalyticsPageProps {
 export function AnalyticsPage({ activeView, onNavigate }: AnalyticsPageProps) {
   return (
     <PageShell activeView={activeView} onNavigate={onNavigate}>
-      <div className="px-8 py-5 shrink-0">
+      <div className="px-6 py-5 shrink-0">
         <div className="flex items-center gap-3">
           <h1 className="font-['Cabin',sans-serif] font-bold text-[22px] text-[#0a2333]">Analytics</h1>
           <TestModeBadge />

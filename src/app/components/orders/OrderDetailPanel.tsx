@@ -1,6 +1,7 @@
 import { X, Plane, Building2, Car, Sofa, Smartphone, Ticket, Zap, Heart, Info, Calendar, User, CreditCard, MapPin } from 'lucide-react';
 import type { Order, OrderType } from './orderData';
 import { PanelSection, PanelSectionHeader, DetailRow } from '../shared/PanelSection';
+import { Badge } from '../shared/Badge';
 
 interface OrderDetailPanelProps {
   order: Order;
@@ -29,6 +30,12 @@ const typeIcons: Record<OrderType, React.ElementType> = {
   'health-wellness': Heart,
 };
 
+const STATUS_VARIANTS: Record<Order['status'], 'confirmed' | 'pending' | 'cancelled'> = {
+  CONFIRMED: 'confirmed',
+  PENDING: 'pending',
+  CANCELLED: 'cancelled',
+};
+
 export function OrderDetailPanel({ order, onClose }: OrderDetailPanelProps) {
   const TypeIcon = typeIcons[order.type];
   const typeLabel = typeLabels[order.type];
@@ -53,9 +60,9 @@ export function OrderDetailPanel({ order, onClose }: OrderDetailPanelProps) {
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold font-['Cabin',sans-serif] bg-[#dcfce7] text-[#166534]">
+              <Badge variant={STATUS_VARIANTS[order.status]} className="text-[11px]">
                 {order.status}
-              </span>
+              </Badge>
               <button
                 onClick={onClose}
                 className="cursor-pointer w-7 h-7 flex items-center justify-center rounded-md hover:bg-gray-100 transition-colors"
@@ -93,9 +100,9 @@ export function OrderDetailPanel({ order, onClose }: OrderDetailPanelProps) {
             <DetailRow label="Order ID" value={order.orderRef} />
             <DetailRow label="Type" value={typeLabel} />
             <DetailRow label="Status" value={
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold font-['Cabin',sans-serif] bg-[#dcfce7] text-[#166534]">
+              <Badge variant={STATUS_VARIANTS[order.status]} className="text-[11px]">
                 {order.status}
-              </span>
+              </Badge>
             } />
             <DetailRow label="Service Date" value={order.serviceDate} />
             <DetailRow label="Total Price" value={fmt(order.total)} />

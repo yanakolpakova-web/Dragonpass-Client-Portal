@@ -7,16 +7,25 @@ interface GettingStartedCardProps {
   onNavigate: (view: string) => void;
 }
 
+// Real implementation: a user who dismisses the checklist never sees it again,
+// so the flag belongs in localStorage. The prototype keeps dismissal to the
+// current visit instead, so the card can be reviewed and demoed repeatedly —
+// nothing in the UI reopens it, and a stored flag would hide it for good.
+// Set this to true when building the production version.
+const PERSIST_DISMISSAL = false;
+
+const DISMISSED_KEY = 'dp_checklist_dismissed';
+
+function isDismissed(): boolean {
+  return PERSIST_DISMISSAL && localStorage.getItem(DISMISSED_KEY) === 'true';
+}
+
 function getCompletedSteps(): string[] {
   try {
     return JSON.parse(localStorage.getItem('dp_checklist_steps') || '[]');
   } catch {
     return [];
   }
-}
-
-function isDismissed(): boolean {
-  return localStorage.getItem('dp_checklist_dismissed') === 'true';
 }
 
 export function GettingStartedCard({ onNavigate }: GettingStartedCardProps) {
@@ -26,7 +35,7 @@ export function GettingStartedCard({ onNavigate }: GettingStartedCardProps) {
 
   const handleDismiss = useCallback(() => {
     setDismissed(true);
-    localStorage.setItem('dp_checklist_dismissed', 'true');
+    if (PERSIST_DISMISSAL) localStorage.setItem(DISMISSED_KEY, 'true');
   }, []);
 
   if (!isTestMode || dismissed) return null;

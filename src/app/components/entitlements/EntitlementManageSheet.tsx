@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { TrendingUp } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '../ui/sheet';
 import { MOCK_ENTITLEMENTS } from './mockEntitlements';
+import { FIELD_BASE } from '../shared/fieldStyles';
 
 function formatGBP(amount: number) {
   return `£${amount.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
@@ -118,7 +119,7 @@ export function EntitlementManageSheet({ entitlementId, onClose, onTopUp }: Enti
                       <input
                         type="number"
                         defaultValue={entitlement.cap || ''}
-                        className="w-full h-9 px-3 rounded-lg border border-[#e5e7eb] text-[13px] font-['Cabin',sans-serif] text-[#0a2333] focus:outline-none focus:border-[#0a2333]"
+                        className={`${FIELD_BASE} w-full h-9 px-3 rounded-lg text-[13px]`}
                       />
                     </div>
                   )}
@@ -153,7 +154,7 @@ export function EntitlementManageSheet({ entitlementId, onClose, onTopUp }: Enti
                     <input
                       type="text"
                       defaultValue={entitlement.alertThresholds.recipients.join(', ')}
-                      className="w-full h-9 px-3 rounded-lg border border-[#e5e7eb] text-[13px] font-['Cabin',sans-serif] text-[#0a2333] focus:outline-none focus:border-[#0a2333]"
+                      className={`${FIELD_BASE} w-full h-9 px-3 rounded-lg text-[13px]`}
                     />
                   </div>
                   <button className="w-full h-9 rounded-lg bg-[#0a2333] text-white font-['Cabin',sans-serif] font-medium text-[13px] hover:bg-[#152c3c] transition-colors">

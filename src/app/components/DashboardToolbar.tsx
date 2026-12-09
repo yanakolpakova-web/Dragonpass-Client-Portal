@@ -1,29 +1,24 @@
-import { Calendar, ChevronDown, Download, Save, Plus, Loader2, Edit2, Share2, MoreVertical, X } from 'lucide-react';
-import { useState, useRef, useEffect } from 'react';
+import { Download, Save, Plus, Loader2, Edit2, Share2, MoreVertical, X } from 'lucide-react';
 import { useApp } from '../store';
-import { DATE_RANGES } from '../data';
+import { DateRangeSelector } from './shared/DateRangeSelector';
+import { PageHeader } from './shared/PageHeader';
+import { CONTROL_BASE, FIELD_BASE } from './shared/fieldStyles';
 
-export function DashboardToolbar() {
+interface DashboardToolbarProps {
+  /** Called with the saved dashboard's id, so the host can go show it. */
+  onSaved?: (dashboardId: string) => void;
+}
+
+export function DashboardToolbar({ onSaved }: DashboardToolbarProps = {}) {
   const { state, dispatch, activeDashboard } = useApp();
-  const [showDateDropdown, setShowDateDropdown] = useState(false);
-  const dateRef = useRef<HTMLDivElement>(null);
-
-  // Close dropdown on outside click
-  useEffect(() => {
-    function handleClick(e: MouseEvent) {
-      if (dateRef.current && !dateRef.current.contains(e.target as Node)) {
-        setShowDateDropdown(false);
-      }
-    }
-    document.addEventListener('mousedown', handleClick);
-    return () => document.removeEventListener('mousedown', handleClick);
-  }, []);
 
   const handleSave = () => {
+    const savedId = activeDashboard?.id;
     dispatch({ type: 'SAVE_DASHBOARD' });
     setTimeout(() => {
       dispatch({ type: 'SAVE_COMPLETE' });
-      dispatch({ type: 'EXIT_EDIT_MODE' });
+      dispatch({ type: 'EXIT_EDITOR' });
+      if (savedId) onSaved?.(savedId);
     }, 800);
   };
 
@@ -34,69 +29,65 @@ export function DashboardToolbar() {
 
   // ── VIEW MODE TOOLBAR ─────────────────────────────────────
   if (!state.isEditMode) {
+    // With nothing selected there is nothing to title or act on, so the header
+    // does not appear at all — the canvas's empty state carries the page.
+    if (!activeDashboard) return null;
+
     return (
-      <div className="flex items-start justify-between px-6 py-4 shrink-0">
-        {/* Dashboard Title & Description */}
-        <div className="flex flex-col gap-1">
-          <h1 className="font-['Cabin',sans-serif] font-bold text-[24px] text-[#0f172b] leading-8">
-            {activeDashboard?.name ?? 'Analytics'}
-          </h1>
-          {activeDashboard?.description && (
-            <p className="font-['Cabin',sans-serif] text-[14px] text-[#62748e]">
-              {activeDashboard.description}
-            </p>
-          )}
-        </div>
+      /* Same header as every other page, so the title and description match. */
+      <PageHeader
+        title={activeDashboard.name}
+        description={activeDashboard.description}
+        actions={
+          <div className="flex items-center gap-3">
+            {/* Edit Dashboard */}
+            <button
+              onClick={() => {
+                if (!activeDashboard.isSystem) dispatch({ type: 'ENTER_EDIT_MODE' });
+              }}
+              disabled={activeDashboard.isSystem}
+              className="cursor-pointer flex items-center gap-2 h-9 rounded-lg border border-[#d1d5dc] px-4 bg-white hover:bg-[#f9fafb] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              title={activeDashboard?.isSystem ? 'System dashboards cannot be edited' : 'Edit Dashboard'}
+            >
+              <Edit2 size={14} className="text-[#0a0a0a]" />
+              <span className="font-['Cabin',sans-serif] font-medium text-[14px] text-[#0a0a0a]">Edit Dashboard</span>
+            </button>
 
-        {/* Action Buttons */}
-        <div className="flex items-center gap-3 shrink-0 mt-1">
-          {/* Edit Dashboard */}
-          <button
-            onClick={() => {
-              if (activeDashboard && !activeDashboard.isSystem) dispatch({ type: 'ENTER_EDIT_MODE' });
-            }}
-            disabled={!activeDashboard || activeDashboard.isSystem}
-            className="cursor-pointer flex items-center gap-2 h-9 rounded-lg border border-[#d1d5dc] px-4 bg-white hover:bg-[#f9fafb] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-            title={activeDashboard?.isSystem ? 'System dashboards cannot be edited' : 'Edit Dashboard'}
-          >
-            <Edit2 size={14} className="text-[#0a0a0a]" />
-            <span className="font-['Cabin',sans-serif] font-medium text-[14px] text-[#0a0a0a]">Edit Dashboard</span>
-          </button>
+            {/* Share */}
+            <button className="cursor-pointer flex items-center gap-2 h-9 rounded-lg border border-[#d1d5dc] px-4 bg-white hover:bg-[#f9fafb] transition-colors">
+              <Share2 size={14} className="text-[#0a0a0a]" />
+              <span className="font-['Cabin',sans-serif] font-medium text-[14px] text-[#0a0a0a]">Share</span>
+            </button>
 
-          {/* Share */}
-          <button
-            className="cursor-pointer flex items-center gap-2 h-9 rounded-lg border border-[#d1d5dc] px-4 bg-white hover:bg-[#f9fafb] transition-colors"
-          >
-            <Share2 size={14} className="text-[#0a0a0a]" />
-            <span className="font-['Cabin',sans-serif] font-medium text-[14px] text-[#0a0a0a]">Share</span>
-          </button>
+            {/* Export */}
+            <button
+              onClick={handleExport}
+              disabled={state.isExporting}
+              className="cursor-pointer flex items-center gap-2 h-9 rounded-lg border border-[#d1d5dc] px-4 bg-white hover:bg-[#f9fafb] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            >
+              {state.isExporting
+                ? <Loader2 size={14} className="text-[#0a0a0a] animate-spin" />
+                : <Download size={14} className="text-[#0a0a0a]" />}
+              <span className="font-['Cabin',sans-serif] font-medium text-[14px] text-[#0a0a0a]">Export</span>
+            </button>
 
-          {/* Export */}
-          <button
-            onClick={handleExport}
-            disabled={state.isExporting || !activeDashboard}
-            className="cursor-pointer flex items-center gap-2 h-9 rounded-lg border border-[#d1d5dc] px-4 bg-white hover:bg-[#f9fafb] disabled:opacity-50 transition-colors"
-          >
-            {state.isExporting
-              ? <Loader2 size={14} className="text-[#0a0a0a] animate-spin" />
-              : <Download size={14} className="text-[#0a0a0a]" />}
-            <span className="font-['Cabin',sans-serif] font-medium text-[14px] text-[#0a0a0a]">Export</span>
-          </button>
-
-          {/* More */}
-          <button className="cursor-pointer w-9 h-9 rounded-lg border border-[#d1d5dc] bg-white flex items-center justify-center hover:bg-[#f9fafb] transition-colors">
-            <MoreVertical size={16} className="text-[#62748e]" />
-          </button>
-        </div>
-      </div>
+            {/* More */}
+            <button className="cursor-pointer w-9 h-9 rounded-lg border border-[#d1d5dc] bg-white flex items-center justify-center hover:bg-[#f9fafb] transition-colors">
+              <MoreVertical size={16} className="text-[#62748e]" />
+            </button>
+          </div>
+        }
+      />
     );
   }
 
   // ── EDIT MODE TOOLBAR ─────────────────────────────────────
+  const isEmpty = (activeDashboard?.widgets.length ?? 0) === 0;
+
   return (
     <div className="flex items-center gap-4 px-6 py-3 shrink-0 border-b border-[#e2e8f0]">
       {/* Dashboard Name + Description */}
-      <div className="flex flex-1 gap-3 items-center">
+      <div className="flex flex-1 min-w-0 gap-3 items-center">
         <input
           type="text"
           value={activeDashboard?.name ?? 'New Dashboard'}
@@ -105,7 +96,7 @@ export function DashboardToolbar() {
               dispatch({ type: 'UPDATE_DASHBOARD_NAME', payload: { id: activeDashboard.id, name: e.target.value } });
             }
           }}
-          className="h-9 w-[203px] rounded-lg border border-[#d1d5dc] px-3 text-[14px] font-['Cabin',sans-serif] font-bold text-[#0a0a0a] focus:outline-none focus:border-[#0a2333] bg-white"
+          className={`${FIELD_BASE} h-9 w-[203px] min-w-0 rounded-lg px-3 text-[14px] font-bold`}
           placeholder="Dashboard name"
           maxLength={50}
         />
@@ -117,7 +108,7 @@ export function DashboardToolbar() {
               dispatch({ type: 'UPDATE_DASHBOARD_DESCRIPTION', payload: { id: activeDashboard.id, description: e.target.value } });
             }
           }}
-          className="h-9 flex-1 rounded-lg border border-[#d1d5dc] px-3 text-[14px] font-['Cabin',sans-serif] text-[#0a0a0a] focus:outline-none focus:border-[#0a2333] bg-white"
+          className={`${FIELD_BASE} h-9 flex-1 min-w-0 rounded-lg px-3 text-[14px]`}
           placeholder="Dashboard description"
           maxLength={200}
         />
@@ -125,46 +116,28 @@ export function DashboardToolbar() {
 
       {/* Actions */}
       <div className="flex gap-3 items-center shrink-0">
-        {/* Date Range Selector */}
-        <div ref={dateRef} className="relative">
-          <button
-            onClick={() => setShowDateDropdown(!showDateDropdown)}
-            className="cursor-pointer flex items-center gap-2 h-9 rounded-lg border border-[#d1d5dc] px-3 bg-white hover:bg-[#f9fafb] transition-colors"
-          >
-            <Calendar size={14} className="text-[#62748e]" />
-            <span className="font-['Cabin',sans-serif] text-[14px] text-[#0a2333]">
-              {state.dateRange.label}
-            </span>
-            <ChevronDown size={14} className="text-[#62748e]" />
-          </button>
-          {showDateDropdown && (
-            <div className="absolute right-0 top-full mt-1 bg-white rounded-lg border border-[#e5e7eb] shadow-lg py-1 z-50 min-w-[180px]">
-              {DATE_RANGES.map(dr => (
-                <button
-                  key={dr.value}
-                  onClick={() => {
-                    dispatch({ type: 'SET_DATE_RANGE', payload: dr });
-                    setShowDateDropdown(false);
-                  }}
-                  className={`cursor-pointer w-full text-left px-3 py-2 text-[14px] font-['Cabin',sans-serif] hover:bg-[#f9fafb] transition-colors ${
-                    state.dateRange.value === dr.value ? 'text-[#0a2333] font-medium bg-[#f1f5f9]' : 'text-[#62748e]'
-                  }`}
-                >
-                  {dr.label}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+        {/* Same selector the dashboards use, so custom ranges work here too */}
+        <DateRangeSelector />
 
-        {/* Save */}
+        {/* Save — an empty dashboard is nothing to save, and it would reach the
+            Analytics tabs with no content to show. */}
         <button
           onClick={handleSave}
-          disabled={state.isSaving || !activeDashboard}
-          className="cursor-pointer flex items-center gap-2 h-9 rounded-lg bg-[#0a2333] px-4 hover:bg-[#152c3c] disabled:opacity-50 transition-colors"
+          disabled={state.isSaving || !activeDashboard || isEmpty}
+          title={isEmpty ? 'Add at least one widget to save this dashboard' : undefined}
+          className="cursor-pointer flex items-center gap-2 h-9 rounded-lg bg-[#0a2333] px-4 hover:bg-[#152c3c] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           {state.isSaving ? <Loader2 size={16} className="text-white animate-spin" /> : <Save size={16} className="text-white" />}
           <span className="font-['Cabin',sans-serif] font-medium text-[14px] text-white">Save</span>
+        </button>
+
+        {/* Close the builder — asks what to do with unsaved changes */}
+        <button
+          onClick={() => dispatch({ type: 'REQUEST_CLOSE_EDITOR' })}
+          className={`${CONTROL_BASE} cursor-pointer w-9 h-9 rounded-lg flex items-center justify-center`}
+          title="Close"
+        >
+          <X size={16} className="text-[#45556c]" />
         </button>
       </div>
     </div>

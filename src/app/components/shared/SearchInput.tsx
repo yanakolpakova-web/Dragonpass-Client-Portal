@@ -1,4 +1,5 @@
 import { Search, X } from 'lucide-react';
+import { FIELD_BASE } from './fieldStyles';
 
 interface SearchInputProps {
   value: string;
@@ -16,7 +17,7 @@ export function SearchInput({ value, onChange, placeholder = 'Search…', classN
         placeholder={placeholder}
         value={value}
         onChange={e => onChange(e.target.value)}
-        className="w-full h-9 pl-9 pr-3 rounded-lg border border-[#e5e7eb] text-[13px] font-['Cabin',sans-serif] text-[#0a2333] placeholder:text-[#9ca3af] focus:outline-none focus:border-[#0a2333] bg-[#f9fafb]"
+        className={`${FIELD_BASE} w-full h-9 pl-9 pr-3 rounded-lg text-[13px]`}
       />
       {value && (
         <button

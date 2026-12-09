@@ -3,7 +3,8 @@
 // ============================================================
 
 import React, { createContext, useContext, useReducer, useCallback, ReactNode } from 'react';
-import { AppState, Dashboard, DateRange } from './types';
+import { AppState, Dashboard, DateRange, Grain } from './types';
+import { DEFAULT_GRAIN } from './timeSeries';
 import {
   SYSTEM_DASHBOARDS,
   SAVED_DASHBOARDS,
@@ -29,12 +30,16 @@ type Action =
   | { type: 'UPDATE_DASHBOARD_DESCRIPTION'; payload: { id: string; description: string } }
   | { type: 'TOGGLE_WIDGET_SELECTION'; payload: string }
   | { type: 'ADD_WIDGETS_TO_DASHBOARD' }
+  | { type: 'ADD_WIDGET_TO_DASHBOARD'; payload: { id: string; index?: number } }
   | { type: 'REMOVE_WIDGET_FROM_DASHBOARD'; payload: { dashboardId: string; widgetId: string } }
   | { type: 'SET_PREVIEW_WIDGET'; payload: string | null }
+  | { type: 'SET_DRAGGING_WIDGET'; payload: string | null }
   | { type: 'SET_WIDGET_SEARCH'; payload: string }
   | { type: 'SET_DASHBOARD_SEARCH'; payload: string }
   | { type: 'SET_GLOBAL_SEARCH'; payload: string }
   | { type: 'SET_DATE_RANGE'; payload: DateRange }
+  | { type: 'SET_GRAIN'; payload: Grain }
+  | { type: 'SET_FILTER_SCOPE'; payload: string | null }
   | { type: 'TOGGLE_CATEGORY'; payload: string }
   | { type: 'SAVE_DASHBOARD' }
   | { type: 'SAVE_COMPLETE' }
@@ -44,25 +49,61 @@ type Action =
   | { type: 'SHOW_UNSAVED_WARNING'; payload: boolean }
   | { type: 'SET_PENDING_NAVIGATION'; payload: string | null }
   | { type: 'DISCARD_CHANGES_AND_NAVIGATE' }
+  | { type: 'REQUEST_CLOSE_EDITOR' }
+  | { type: 'EXIT_EDITOR' }
   | { type: 'SET_TOAST'; payload: { message: string; type: 'success' | 'error' | 'info' } | null }
   | { type: 'APPLY_TEMPLATE'; payload: string }
   | { type: 'CLEAR_WIDGET_SELECTIONS' };
 
 // ── Initial State ───────────────────────────────────────────
 
+// Dashboards opens on the first dashboard in the panel, which now lists custom
+// dashboards only — the system ones are tabs on Home.
+// Leaving the builder: land on `targetId`, drop the edit flags and the snapshot.
+function closeEditor(state: AppState, targetId: string | null): AppState {
+  const dashboard = state.dashboards.find(d => d.id === targetId) ?? null;
+  return {
+    ...state,
+    activeDashboardId: dashboard?.id ?? null,
+    selectedWidgetIds: dashboard ? [...dashboard.widgets] : [],
+    hasUnsavedChanges: false,
+    showUnsavedWarning: false,
+    pendingNavigationId: null,
+    isEditMode: false,
+    widgetLibraryOpen: false,
+    sidebarView: 'navigation',
+    editSnapshot: null,
+  };
+}
+
+/** An empty dashboard can never be saved — there would be nothing on it. */
+function isEmptyDashboard(state: AppState): boolean {
+  const editing = state.dashboards.find(d => d.id === state.activeDashboardId);
+  return (editing?.widgets.length ?? 0) === 0;
+}
+
+export function firstListedDashboardId(dashboards: Dashboard[]): string | null {
+  return dashboards.find(d => !d.isSystem)?.id ?? null;
+}
+
 const initialState: AppState = {
   sidebarView: 'navigation',
-  activeDashboardId: null,
+  activeDashboardId: firstListedDashboardId([...SYSTEM_DASHBOARDS, ...SAVED_DASHBOARDS]),
   isEditMode: false,
   dashboards: [...SYSTEM_DASHBOARDS, ...SAVED_DASHBOARDS],
   widgetLibraryOpen: false,
   widgetCategories: INITIAL_CATEGORIES,
   selectedWidgetIds: [],
   previewWidgetId: null,
+  draggingWidgetId: null,
   widgetSearchQuery: '',
   dashboardSearchQuery: '',
   globalSearchQuery: '',
   dateRange: DEFAULT_DATE_RANGE,
+  grain: DEFAULT_GRAIN,
+  dateRanges: {},
+  grains: {},
+  filterScope: null,
   isLoading: false,
   isSaving: false,
   isExporting: false,
@@ -70,6 +111,7 @@ const initialState: AppState = {
   showDeleteConfirm: null,
   showUnsavedWarning: false,
   pendingNavigationId: null,
+  editSnapshot: null,
   toastMessage: null,
   toastType: 'info',
 };
@@ -109,6 +151,9 @@ function appReducer(state: AppState, action: Action): AppState {
         isEditMode: true,
         sidebarView: 'widget-library',
         widgetLibraryOpen: true,
+        previewWidgetId: null,
+        // Kept so Discard can put the dashboard back as it was.
+        editSnapshot: state.dashboards.find(d => d.id === state.activeDashboardId) ?? null,
       };
 
     case 'EXIT_EDIT_MODE':
@@ -151,6 +196,13 @@ function appReducer(state: AppState, action: Action): AppState {
         activeDashboardId: newId,
         selectedWidgetIds: [],
         hasUnsavedChanges: true,
+        // A new dashboard is empty, so it opens straight in the builder.
+        isEditMode: true,
+        sidebarView: 'widget-library',
+        widgetLibraryOpen: true,
+        previewWidgetId: null,
+        // Nothing to go back to: discarding drops the dashboard again.
+        editSnapshot: null,
       };
     }
 
@@ -209,6 +261,25 @@ function appReducer(state: AppState, action: Action): AppState {
       };
     }
 
+    // Dropping a widget from the library onto the canvas. Adding is idempotent:
+    // a widget sits on a dashboard at most once.
+    case 'ADD_WIDGET_TO_DASHBOARD': {
+      const { id, index } = action.payload;
+      if (state.selectedWidgetIds.includes(id)) return state;
+      const newSelected = [...state.selectedWidgetIds];
+      newSelected.splice(index ?? newSelected.length, 0, id);
+      return {
+        ...state,
+        selectedWidgetIds: newSelected,
+        dashboards: state.activeDashboardId
+          ? state.dashboards.map(d =>
+              d.id === state.activeDashboardId ? { ...d, widgets: newSelected, isDirty: true } : d
+            )
+          : state.dashboards,
+        hasUnsavedChanges: true,
+      };
+    }
+
     case 'ADD_WIDGETS_TO_DASHBOARD': {
       if (!state.activeDashboardId) return state;
       return {
@@ -236,6 +307,9 @@ function appReducer(state: AppState, action: Action): AppState {
     case 'SET_PREVIEW_WIDGET':
       return { ...state, previewWidgetId: action.payload };
 
+    case 'SET_DRAGGING_WIDGET':
+      return { ...state, draggingWidgetId: action.payload };
+
     case 'SET_WIDGET_SEARCH':
       return { ...state, widgetSearchQuery: action.payload };
 
@@ -245,8 +319,34 @@ function appReducer(state: AppState, action: Action): AppState {
     case 'SET_GLOBAL_SEARCH':
       return { ...state, globalSearchQuery: action.payload };
 
+    // The range and grain belong to the dashboard on screen, so they are filed
+    // under that dashboard rather than shared across all of them.
     case 'SET_DATE_RANGE':
-      return { ...state, dateRange: action.payload };
+      return {
+        ...state,
+        dateRange: action.payload,
+        dateRanges: state.filterScope
+          ? { ...state.dateRanges, [state.filterScope]: action.payload }
+          : state.dateRanges,
+      };
+
+    case 'SET_GRAIN':
+      return {
+        ...state,
+        grain: action.payload,
+        grains: state.filterScope
+          ? { ...state.grains, [state.filterScope]: action.payload }
+          : state.grains,
+      };
+
+    // Opening a dashboard brings back the range and grain it was last read at.
+    case 'SET_FILTER_SCOPE':
+      return {
+        ...state,
+        filterScope: action.payload,
+        dateRange: (action.payload && state.dateRanges[action.payload]) || DEFAULT_DATE_RANGE,
+        grain: (action.payload && state.grains[action.payload]) || DEFAULT_GRAIN,
+      };
 
     case 'TOGGLE_CATEGORY':
       return {
@@ -256,10 +356,14 @@ function appReducer(state: AppState, action: Action): AppState {
         ),
       };
 
+    // Both halves of a save refuse an empty dashboard, wherever the save came
+    // from — the Save button is disabled for it, and this is the backstop.
     case 'SAVE_DASHBOARD':
+      if (isEmptyDashboard(state)) return state;
       return { ...state, isSaving: true };
 
     case 'SAVE_COMPLETE':
+      if (isEmptyDashboard(state)) return state;
       return {
         ...state,
         isSaving: false,
@@ -291,19 +395,31 @@ function appReducer(state: AppState, action: Action): AppState {
     case 'SET_PENDING_NAVIGATION':
       return { ...state, pendingNavigationId: action.payload };
 
+    case 'REQUEST_CLOSE_EDITOR':
+      // Nothing on the dashboard means nothing to save, so the save-or-discard
+      // dialog has no question to ask: leave the way Discard would, dropping a
+      // dashboard that was never saved.
+      if (isEmptyDashboard(state)) return appReducer(state, { type: 'DISCARD_CHANGES_AND_NAVIGATE' });
+      // Unsaved work gets the save-or-discard dialog; otherwise just leave.
+      return state.hasUnsavedChanges
+        ? { ...state, showUnsavedWarning: true }
+        : closeEditor(state, state.activeDashboardId);
+
+    case 'EXIT_EDITOR':
+      // Leaves the builder keeping whatever is on the dashboard — used after a save.
+      return closeEditor(state, state.pendingNavigationId ?? state.activeDashboardId);
+
     case 'DISCARD_CHANGES_AND_NAVIGATE': {
-      const targetId = state.pendingNavigationId;
-      const dashboard = state.dashboards.find(d => d.id === targetId);
-      return {
-        ...state,
-        activeDashboardId: targetId,
-        selectedWidgetIds: dashboard ? [...dashboard.widgets] : [],
-        hasUnsavedChanges: false,
-        showUnsavedWarning: false,
-        pendingNavigationId: null,
-        widgetLibraryOpen: false,
-        sidebarView: 'navigation',
-      };
+      // Roll the dashboard back to the snapshot taken when editing started. A
+      // dashboard created in this session has no snapshot, so it goes away.
+      const snapshot = state.editSnapshot;
+      const editedId = state.activeDashboardId;
+      const dashboards = snapshot
+        ? state.dashboards.map(d => (d.id === snapshot.id ? snapshot : d))
+        : state.dashboards.filter(d => d.id !== editedId);
+      const targetId =
+        state.pendingNavigationId ?? (snapshot ? editedId : firstListedDashboardId(dashboards));
+      return closeEditor({ ...state, dashboards }, targetId);
     }
 
     case 'SET_TOAST':
@@ -351,8 +467,23 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType | null>(null);
 
-export function AppProvider({ children }: { children: ReactNode }) {
-  const [state, dispatch] = useReducer(appReducer, initialState);
+// `extraDashboards` seeds custom dashboards that a fresh account would not
+// have. Nothing in the product passes it — the usability-test build does, so a
+// participant lands on a dashboard that can be edited and deleted as well as
+// shared and exported.
+export function AppProvider({
+  children,
+  extraDashboards = [],
+}: { children: ReactNode; extraDashboards?: Dashboard[] }) {
+  const [state, dispatch] = useReducer(appReducer, extraDashboards, extra =>
+    extra.length
+      ? {
+          ...initialState,
+          dashboards: [...initialState.dashboards, ...extra],
+          activeDashboardId: firstListedDashboardId([...initialState.dashboards, ...extra]),
+        }
+      : initialState,
+  );
 
   const activeDashboard = state.dashboards.find(d => d.id === state.activeDashboardId) ?? null;
   const systemDashboards = state.dashboards.filter(d => d.isSystem);
@@ -360,7 +491,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const filteredDashboards = {
     system: systemDashboards.filter(d =>
-      d.name.toLowerCase().includes(state.dashboardSearchQuery.toLowerCase())
+      !d.hidden && d.name.toLowerCase().includes(state.dashboardSearchQuery.toLowerCase())
     ),
     saved: savedDashboards.filter(d =>
       d.name.toLowerCase().includes(state.dashboardSearchQuery.toLowerCase())

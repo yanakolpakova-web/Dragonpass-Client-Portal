@@ -2,7 +2,7 @@ import { Plane, Building2, Sofa, Car, UtensilsCrossed, Zap, Smartphone, Ticket, 
 import type { Entitlement, Product } from '../../types/portalTypes';
 import { Badge } from '../shared/Badge';
 import { IconBox } from '../shared/IconBox';
-import { benefitStatus, usageRingColor } from './benefitStatus';
+import { benefitTags, usageRingColor } from './benefitStatus';
 
 const iconMap: Record<string, React.ElementType> = {
   Plane, Building2, Sofa, Car, UtensilsCrossed, Zap, Smartphone, Ticket, Heart, Shuffle,
@@ -91,7 +91,7 @@ export function EntitlementCard({ entitlement, onClick }: EntitlementCardProps) 
   const Icon = iconMap[entitlement.productIcon] || Smartphone;
   const hasCap = entitlement.cap !== null && entitlement.cap !== undefined;
   const pct = hasCap ? Math.min(100, (entitlement.used / entitlement.cap!) * 100) : 0;
-  const status = benefitStatus(entitlement);
+  const tags = benefitTags(entitlement);
 
   return (
     <button
@@ -109,7 +109,9 @@ export function EntitlementCard({ entitlement, onClick }: EntitlementCardProps) 
               <h3 className="font-['Cabin',sans-serif] font-bold text-[15px] text-[#0a2333] leading-tight truncate">
                 {entitlement.productName}
               </h3>
-              <Badge variant={status.variant}>{status.label}</Badge>
+              {tags.map(t => (
+                <Badge key={t.label} variant={t.variant}>{t.label}</Badge>
+              ))}
             </div>
             <p className="font-['Cabin',sans-serif] font-normal text-[12px] text-[#6a7282] mt-0.5 truncate">
               {entitlement.description}
@@ -125,7 +127,7 @@ export function EntitlementCard({ entitlement, onClick }: EntitlementCardProps) 
       <div className="flex items-center gap-4 pt-6">
         {hasCap ? <DonutArc pct={pct} /> : <DonutArc pct={0} unlimited />}
         <div className="min-w-0">
-          <div className="font-['Cabin',sans-serif] font-bold text-[28px] leading-none text-[#0a2333] tracking-tight">
+          <div className="font-['Cabin',sans-serif] font-bold text-[22px] leading-none text-[#0a2333] tracking-tight">
             {entitlement.used.toLocaleString()}
           </div>
           <div className="font-['Cabin',sans-serif] font-normal text-[13px] text-[#6a7282] mt-2">

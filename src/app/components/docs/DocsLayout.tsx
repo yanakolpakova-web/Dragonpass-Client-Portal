@@ -1,22 +1,25 @@
 import { useState } from 'react';
-import { ArrowLeft, Package, Key, ToggleLeft, LayoutDashboard } from 'lucide-react';
+import { ArrowLeft, Package, Key, ToggleLeft, LayoutDashboard, Tag } from 'lucide-react';
 import type { FlowTab } from './types';
 import { FlowViewer } from './FlowViewer';
+import { CONTROL_BASE } from '../shared/fieldStyles';
 import { benefitsFrames } from './flows/BenefitsFlow';
 import { apiKeysFrames } from './flows/ApiKeysFlow';
 import { environmentFrames } from './flows/EnvironmentFlow';
 import { dashboardFrames } from './flows/DashboardFlow';
+import { paidMarksFrames } from './flows/PaidMarksFlow';
 
-const tabs: FlowTab[] = [
+export const docTabs: FlowTab[] = [
   { id: 'benefits', label: 'Benefits', icon: Package, frames: benefitsFrames },
   { id: 'api-keys', label: 'API Keys', icon: Key, frames: apiKeysFrames },
   { id: 'environment', label: 'Environment', icon: ToggleLeft, frames: environmentFrames },
   { id: 'dashboard', label: 'Dashboard Builder', icon: LayoutDashboard, frames: dashboardFrames },
+  { id: 'paid-marks', label: 'Paid & Free', icon: Tag, frames: paidMarksFrames },
 ];
 
 export function DocsLayout({ onBack }: { onBack: () => void }) {
   const [activeTabId, setActiveTabId] = useState('benefits');
-  const activeTab = tabs.find(t => t.id === activeTabId) ?? tabs[0];
+  const activeTab = docTabs.find(t => t.id === activeTabId) ?? docTabs[0];
 
   return (
     <div className="flex flex-col h-screen w-screen overflow-hidden bg-[#f9fafb]">
@@ -25,7 +28,7 @@ export function DocsLayout({ onBack }: { onBack: () => void }) {
         <div className="px-6 py-4 flex items-center gap-4">
           <button
             onClick={onBack}
-            className="cursor-pointer w-8 h-8 flex items-center justify-center rounded-lg border border-[#e5e7eb] hover:bg-[#f9fafb] transition-colors"
+            className={`${CONTROL_BASE} cursor-pointer w-8 h-8 flex items-center justify-center rounded-lg`}
           >
             <ArrowLeft size={14} className="text-[#0a2333]" />
           </button>
@@ -41,7 +44,7 @@ export function DocsLayout({ onBack }: { onBack: () => void }) {
 
         {/* Tabs */}
         <div className="px-6 flex gap-0">
-          {tabs.map(tab => {
+          {docTabs.map(tab => {
             const Icon = tab.icon;
             const isActive = tab.id === activeTabId;
             return (

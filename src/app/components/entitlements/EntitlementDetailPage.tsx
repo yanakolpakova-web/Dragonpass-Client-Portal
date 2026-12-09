@@ -3,20 +3,28 @@
 // series (last 14 days), per-order activity (reference, date, customer, order ref,
 // status). Any field not available needs to be hidden or replaced before Q2 ship.
 import { useState, useEffect, useRef } from 'react';
-import { ArrowLeft, Plane, Building2, Sofa, Car, UtensilsCrossed, Zap, Smartphone, Ticket, Heart, Shuffle, Layers, AlertTriangle, ChevronRight, SlidersHorizontal, ChevronDown, Check, CalendarDays, Plus, X, Download } from 'lucide-react';
+import { ArrowLeft, Plane, Building2, Sofa, Car, UtensilsCrossed, Zap, Smartphone, Ticket, Heart, Shuffle, Layers, AlertTriangle, ChevronRight, ChevronDown, Check, CalendarDays, Plus, X } from 'lucide-react';
+import { ExportIcon } from '../shared/actionIcons';
+import { PaidControl } from '../shared/PaidMark';
+import { usePaid } from '../../contexts/PaidContext';
+import { useExports } from '../../contexts/ExportsContext';
 import type { Entitlement } from '../../types/portalTypes';
 import { Badge } from '../shared/Badge';
 import { IconBox } from '../shared/IconBox';
 import { PageShell } from '../shared/PageShell';
 import { SearchInput } from '../shared/SearchInput';
+import { DateRangeFilter, EMPTY_RANGE, isRangeSet } from '../shared/DateRangeFilter';
+import type { DateRange } from '../shared/DateRangeFilter';
 import { Button } from '../shared/Button';
 import { OrderDetailPanel } from '../orders/OrderDetailPanel';
 import type { Order } from '../orders/orderData';
 import { CATALOG_PRODUCTS } from './catalogData';
 import { SWAPPABLE_MEMBERSHIPS } from './mockEntitlements';
 import { UsageComboChart } from '../charts/ChartPrimitives';
-import { benefitStatus } from './benefitStatus';
+import { CONTROL_BASE } from '../shared/fieldStyles';
+import { benefitTags } from './benefitStatus';
 import { useApp } from '../../store';
+import { FIELD_BASE } from '../shared/fieldStyles';
 
 const iconMap: Record<string, React.ElementType> = {
   Plane, Building2, Sofa, Car, UtensilsCrossed, Zap, Smartphone, Ticket, Heart, Shuffle, Layers,
@@ -33,7 +41,7 @@ function ThresholdInput({ value, onChange }: { value: number; onChange: (v: numb
         const n = Number(e.target.value);
         if (!Number.isNaN(n)) onChange(Math.min(100, Math.max(1, n)));
       }}
-      className="w-16 h-7 px-2 rounded-md border border-[#e5e7eb] bg-[#f9fafb] text-center text-[13px] font-['Cabin',sans-serif] font-semibold text-[#0a2333] focus:outline-none focus:border-[#0a2333]"
+      className={`${FIELD_BASE} w-16 h-7 px-2 rounded-md text-center text-[13px] font-semibold`}
     />
   );
 }
@@ -62,11 +70,11 @@ function FilterDropdown({
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen(v => !v)}
-        className="cursor-pointer flex items-center gap-1 h-8 px-3 rounded-lg border border-[#e5e7eb] bg-white font-['Cabin',sans-serif] text-[13px] text-[#45556c] hover:bg-[#f9fafb] transition-colors"
+        className={`${CONTROL_BASE} cursor-pointer flex items-center gap-1 h-8 px-3 rounded-lg text-[13px] text-[#45556c]`}
       >
         {label}
         {value !== 'all' && <span className="text-[#0a2333] font-medium">: {value}</span>}
-        <ChevronDown size={12} className="text-[#9ca3af]" />
+        <ChevronDown size={12} className={`text-[#9ca3af] transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
         <div className="absolute left-0 top-9 z-20 min-w-[160px] bg-white border border-[#e5e7eb] rounded-xl shadow-lg py-1">
@@ -74,7 +82,9 @@ function FilterDropdown({
             <button
               key={opt}
               onClick={() => { onChange(opt); setOpen(false); }}
-              className="cursor-pointer w-full flex items-center justify-between gap-4 px-3 py-2 font-['Cabin',sans-serif] text-[13px] text-[#0a2333] hover:bg-[#f9fafb] transition-colors"
+              className={`cursor-pointer w-full flex items-center justify-between gap-4 px-3 py-2 font-['Cabin',sans-serif] text-[13px] hover:bg-[#f9fafb] transition-colors ${
+                opt === value ? 'text-[#0a2333] font-medium' : 'text-[#62748e]'
+              }`}
             >
               {opt === 'all' ? `All ${label.toLowerCase()}` : opt}
               {opt === value && <Check size={12} className="text-[#0a2333]" />}
@@ -112,18 +122,18 @@ function RangeDropdown({
   }, [open]);
 
   const label = value === 'custom'
-    ? (from && to ? `${from} – ${to}` : 'Custom range')
+    ? (from && to ? `${from} – ${to}` : 'Custom Range')
     : options.find(o => o.value === value)?.label ?? '';
 
   return (
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen(v => !v)}
-        className="cursor-pointer flex items-center gap-1.5 h-9 px-3 rounded-lg border border-[#e5e7eb] bg-white font-['Cabin',sans-serif] text-[13px] text-[#45556c] hover:bg-[#f9fafb] transition-colors"
+        className={`${CONTROL_BASE} cursor-pointer flex items-center gap-1.5 h-9 px-3 rounded-lg text-[13px] text-[#45556c]`}
       >
         <CalendarDays size={13} />
         <span className="text-[#0a2333] font-medium">{label}</span>
-        <ChevronDown size={12} className="text-[#9ca3af]" />
+        <ChevronDown size={12} className={`text-[#9ca3af] transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
         <div className="absolute right-0 top-10 z-20 w-56 bg-white border border-[#e5e7eb] rounded-xl shadow-lg py-1">
@@ -131,7 +141,9 @@ function RangeDropdown({
             <button
               key={o.value}
               onClick={() => { onChange(o.value); setOpen(false); }}
-              className="cursor-pointer w-full flex items-center justify-between px-3 py-2 font-['Cabin',sans-serif] text-[13px] text-[#0a2333] hover:bg-[#f9fafb] transition-colors"
+              className={`cursor-pointer w-full flex items-center justify-between px-3 py-2 font-['Cabin',sans-serif] text-[13px] hover:bg-[#f9fafb] transition-colors ${
+                value === o.value ? 'text-[#0a2333] font-medium' : 'text-[#62748e]'
+              }`}
             >
               {o.label}
               {value === o.value && <Check size={12} className="text-[#0a2333]" />}
@@ -139,9 +151,11 @@ function RangeDropdown({
           ))}
           <button
             onClick={() => onChange('custom')}
-            className="cursor-pointer w-full flex items-center justify-between px-3 py-2 font-['Cabin',sans-serif] text-[13px] text-[#0a2333] hover:bg-[#f9fafb] transition-colors"
+            className={`cursor-pointer w-full flex items-center justify-between px-3 py-2 font-['Cabin',sans-serif] text-[13px] hover:bg-[#f9fafb] transition-colors ${
+              value === 'custom' ? 'text-[#0a2333] font-medium' : 'text-[#62748e]'
+            }`}
           >
-            Custom range
+            Custom Range
             {value === 'custom' && <Check size={12} className="text-[#0a2333]" />}
           </button>
           {value === 'custom' && (
@@ -152,7 +166,7 @@ function RangeDropdown({
                   type="date"
                   value={from}
                   onChange={e => onFrom(e.target.value)}
-                  className="h-8 px-2 rounded-lg border border-[#e5e7eb] bg-[#f9fafb] text-[13px] font-['Cabin',sans-serif] text-[#0a2333] focus:outline-none focus:border-[#0a2333]"
+                  className={`${FIELD_BASE} h-8 px-2 rounded-lg text-[13px]`}
                 />
               </label>
               <label className="flex flex-col gap-1 font-['Cabin',sans-serif] text-[12px] text-[#6a7282]">
@@ -161,7 +175,7 @@ function RangeDropdown({
                   type="date"
                   value={to}
                   onChange={e => onTo(e.target.value)}
-                  className="h-8 px-2 rounded-lg border border-[#e5e7eb] bg-[#f9fafb] text-[13px] font-['Cabin',sans-serif] text-[#0a2333] focus:outline-none focus:border-[#0a2333]"
+                  className={`${FIELD_BASE} h-8 px-2 rounded-lg text-[13px]`}
                 />
               </label>
             </div>
@@ -180,7 +194,7 @@ function VolumeInput({ value, onChange }: { value: string; onChange: (v: string)
       value={value}
       placeholder="—"
       onChange={e => onChange(e.target.value)}
-      className="w-20 h-7 px-2 rounded-md border border-[#e5e7eb] bg-[#f9fafb] text-center text-[13px] font-['Cabin',sans-serif] font-semibold text-[#0a2333] placeholder:font-normal placeholder:text-[#9ca3af] focus:outline-none focus:border-[#0a2333]"
+      className={`${FIELD_BASE} w-20 h-7 px-2 rounded-md text-center text-[13px] font-semibold placeholder:font-normal`}
     />
   );
 }
@@ -288,11 +302,18 @@ interface EntitlementDetailPageProps {
 }
 
 export function EntitlementDetailPage({ entitlement, categoryState, usageRate, activeView, onNavigate, onBack, swappableCategories, activityModules }: EntitlementDetailPageProps) {
+  const { state: paidState, runPaid } = usePaid();
   const { dispatch } = useApp();
+  const { requestExport } = useExports();
   const isPayg = categoryState === 'payg';
   // No pool of points behind this category, so there are no figures to show.
   const noPool = categoryState !== undefined;
-  const status = benefitStatus(entitlement);
+  const headerTags: { variant: 'active' | 'unlimited' | 'payg' | 'inactive'; label: string }[] =
+    categoryState === 'inactive'
+      ? [{ variant: 'inactive', label: 'Inactive' }]
+      : isPayg
+        ? [{ variant: 'active', label: 'Active' }, { variant: 'payg', label: 'Pay as you go' }]
+        : benefitTags(entitlement);
   const hasCap = entitlement.cap !== null && entitlement.cap !== undefined;
   const capValue = entitlement.cap || 0;
   const [alert80, setAlert80] = useState(entitlement.alertThresholds.thresholds.includes(80));
@@ -310,10 +331,10 @@ export function EntitlementDetailPage({ entitlement, categoryState, usageRate, a
   const [chartFrom, setChartFrom] = useState('');
   const [chartTo, setChartTo] = useState('');
   const [activitySearch, setActivitySearch] = useState('');
-  const [showFilters, setShowFilters] = useState(false);
-  const [filterFrom, setFilterFrom] = useState('');
-  const [filterTo, setFilterTo] = useState('');
-  const [activePeriod, setActivePeriod] = useState<'today' | 'last7' | 'custom' | 'all'>('all');
+  // The two moments a transaction has, filtered separately — the same pair the
+  // order list offers on booking and service date.
+  const [createdRange, setCreatedRange] = useState<DateRange>(EMPTY_RANGE);
+  const [redeemedRange, setRedeemedRange] = useState<DateRange>(EMPTY_RANGE);
   const [statusFilter, setStatusFilter] = useState('all');
   const [customerFilter, setCustomerFilter] = useState('all');
   const [categoryFilter, setCategoryFilter] = useState('all');
@@ -365,20 +386,13 @@ export function EntitlementDetailPage({ entitlement, categoryState, usageRate, a
   const EM_DASH = '—';
   const showWarning = hasCap && pct >= 80;
 
-  const inPeriod = (d: Date) => {
-    if (activePeriod === 'all') return true;
-    if (activePeriod === 'today') {
-      const today = new Date();
-      return d.toDateString() === today.toDateString();
-    }
-    if (activePeriod === 'last7') {
-      const cutoff = new Date();
-      cutoff.setDate(cutoff.getDate() - 7);
-      return d >= cutoff;
-    }
-    // Custom range: an open end stays open.
-    if (filterFrom && d < new Date(`${filterFrom}T00:00`)) return false;
-    if (filterTo && d > new Date(`${filterTo}T23:59`)) return false;
+  // Either end of a range can stand alone. A row with no moment at all — never
+  // redeemed — falls outside any window that has been set.
+  const inRange = (d: Date | null, range: DateRange) => {
+    if (!isRangeSet(range)) return true;
+    if (!d) return false;
+    if (range.from && d < new Date(`${range.from}T00:00`)) return false;
+    if (range.to && d > new Date(`${range.to}T23:59`)) return false;
     return true;
   };
 
@@ -409,16 +423,9 @@ export function EntitlementDetailPage({ entitlement, categoryState, usageRate, a
     (statusFilter === 'all' || r.status === statusFilter) &&
     (customerFilter === 'all' || r.customer === customerFilter) &&
     (categoryFilter === 'all' || r.module === categoryFilter) &&
-    inPeriod(r.created)
+    inRange(r.created, createdRange) &&
+    inRange(r.redeemed, redeemedRange)
   );
-
-  const countInPeriod = (period: 'today' | 'last7') =>
-    activityRows.filter(r => {
-      if (period === 'today') return r.created.toDateString() === new Date().toDateString();
-      const cutoff = new Date();
-      cutoff.setDate(cutoff.getDate() - 7);
-      return r.created >= cutoff;
-    }).length;
 
   const customers = [...new Set(activityRows.map(r => r.customer))];
   // Only a swappable benefit spans more than one category, so the filter is
@@ -426,49 +433,29 @@ export function EntitlementDetailPage({ entitlement, categoryState, usageRate, a
   const categories = [...new Set(activityRows.map(r => r.module))];
   const hasHistory = !noPool && activityRows.length > 0;
 
-  const exportCsv = () => {
-    const header = ['Order ID', 'Benefit Module', 'Customer', 'Status', 'Created Time', 'Redemption Time'];
-    const body = filtered.map(r => [
-      r.orderId, r.module, r.customer, r.status, formatMoment(r.created), formatMoment(r.redeemed),
-    ]);
-    const csv = [header, ...body]
-      .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
-      .join('\n');
-    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${entitlement.productSlug}-activity.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-    dispatch({ type: 'SET_TOAST', payload: { message: `Exported ${filtered.length} transactions`, type: 'success' } });
-  };
-  const exportMemberships = () => {
-    const header = ['Membership Code', 'Swappable Entitlements', 'Eligible Products'];
-    const body = memberships.map(m => [
-      m.code,
-      String(m.entitlements),
-      m.eligible.map(productName).join('; '),
-    ]);
-    const csv = [header, ...body]
-      .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
-      .join('\n');
-    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'swappable-products-detail.csv';
-    a.click();
-    URL.revokeObjectURL(url);
-    dispatch({ type: 'SET_TOAST', payload: { message: `Exported ${memberships.length} membership templates`, type: 'success' } });
-  };
+  // Both create a task in Export Management rather than handing the browser a
+  // file: that is what Export means here, and Download is the other verb.
+  const exportActivity = () =>
+    requestExport({
+      title: `Export ${entitlement.productName} activity`,
+      taskLabel: `${entitlement.productName} Activity`,
+    });
+  const exportMemberships = () =>
+    requestExport({
+      title: `Export ${entitlement.productName} memberships`,
+      taskLabel: `${entitlement.productName} Memberships`,
+    });
 
-  const hasActiveFilters = Boolean(q) || statusFilter !== 'all' || customerFilter !== 'all' || categoryFilter !== 'all' || activePeriod !== 'all';
+
+  const hasActiveFilters = Boolean(q) || statusFilter !== 'all' || customerFilter !== 'all'
+    || categoryFilter !== 'all' || isRangeSet(createdRange) || isRangeSet(redeemedRange);
 
   return (
     <PageShell activeView={activeView} onNavigate={onNavigate}>
       <div className="flex flex-col flex-1 overflow-auto w-full max-w-[1440px] mx-auto">
 
         {/* Header — scrolls with the page */}
-        <div className="px-4 sm:px-8 pt-5 pb-4 border-b border-[#e5e7eb] shrink-0">
+        <div className="px-4 sm:px-6 pt-5 pb-4 shrink-0">
           <button
             onClick={onBack}
             className="cursor-pointer inline-flex items-center gap-1.5 font-['Cabin',sans-serif] text-[12px] text-[#6a7282] hover:text-[#0a2333] transition-colors mb-3"
@@ -487,9 +474,9 @@ export function EntitlementDetailPage({ entitlement, categoryState, usageRate, a
             <div>
               <div className="flex items-center gap-2.5">
                 <h1 className="font-['Cabin',sans-serif] font-bold text-[22px] text-[#0a2333]">{entitlement.productName}</h1>
-                <Badge variant={isPayg ? 'payg' : categoryState === 'inactive' ? 'inactive' : status.variant}>
-                  {isPayg ? 'Pay as you go' : categoryState === 'inactive' ? 'Inactive' : status.label}
-                </Badge>
+                {headerTags.map(t => (
+                  <Badge key={t.label} variant={t.variant}>{t.label}</Badge>
+                ))}
               </div>
               {/* On a swappable benefit the eligible list takes the description's
                   place — the description only restated it. The list is the union
@@ -524,13 +511,13 @@ export function EntitlementDetailPage({ entitlement, categoryState, usageRate, a
         <div>
 
           {/* KPI Cards */}
-          <div className="px-4 sm:px-8 py-5">
+          <div className="px-4 sm:px-6 py-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* Allocation */}
               <div className="bg-white rounded-xl border border-[#e2e8f0] p-4 flex flex-col gap-1">
                 <span className="font-['Cabin',sans-serif] text-[13px] text-[#62748e]">Allocation</span>
                 <div className="flex items-baseline gap-2">
-                  <span className="font-['Cabin',sans-serif] font-bold text-[28px] text-[#0a2333] leading-tight">{noPool ? EM_DASH : hasCap ? entitlement.allocation.toLocaleString() : UNLIMITED}</span>
+                  <span className="font-['Cabin',sans-serif] font-bold text-[22px] text-[#0a2333] leading-tight">{noPool ? EM_DASH : hasCap ? entitlement.allocation.toLocaleString() : UNLIMITED}</span>
                 </div>
               </div>
 
@@ -538,7 +525,7 @@ export function EntitlementDetailPage({ entitlement, categoryState, usageRate, a
               <div className="bg-white rounded-xl border border-[#e2e8f0] p-4 flex flex-col gap-1">
                 <span className="font-['Cabin',sans-serif] text-[13px] text-[#62748e]">Used</span>
                 <div className="flex items-baseline gap-2">
-                  <span className={`font-['Cabin',sans-serif] font-bold text-[28px] leading-tight ${noPool ? 'text-[#9ca3af]' : 'text-[#0a2333]'}`}>{noPool ? EM_DASH : entitlement.used.toLocaleString()}</span>
+                  <span className={`font-['Cabin',sans-serif] font-bold text-[22px] leading-tight ${noPool ? 'text-[#9ca3af]' : 'text-[#0a2333]'}`}>{noPool ? EM_DASH : entitlement.used.toLocaleString()}</span>
                 </div>
               </div>
 
@@ -546,7 +533,7 @@ export function EntitlementDetailPage({ entitlement, categoryState, usageRate, a
               <div className="bg-white rounded-xl border border-[#e2e8f0] p-4 flex flex-col gap-1">
                 <span className="font-['Cabin',sans-serif] text-[13px] text-[#62748e]">Remaining</span>
                 <div className="flex items-baseline gap-2">
-                  <span className="font-['Cabin',sans-serif] font-bold text-[28px] text-[#0a2333] leading-tight">{noPool ? EM_DASH : hasCap ? entitlement.remaining.toLocaleString() : UNLIMITED}</span>
+                  <span className="font-['Cabin',sans-serif] font-bold text-[22px] text-[#0a2333] leading-tight">{noPool ? EM_DASH : hasCap ? entitlement.remaining.toLocaleString() : UNLIMITED}</span>
                 </div>
               </div>
 
@@ -554,7 +541,7 @@ export function EntitlementDetailPage({ entitlement, categoryState, usageRate, a
               <div className="bg-white rounded-xl border border-[#e2e8f0] p-4 flex flex-col gap-1">
                 <span className="font-['Cabin',sans-serif] text-[13px] text-[#62748e]">Usage Rate</span>
                 <div className="flex items-baseline gap-2">
-                  <span className={`font-['Cabin',sans-serif] font-bold text-[28px] leading-tight ${hasCap && !noPool ? 'text-[#0a2333]' : 'text-[#9ca3af]'}`}>
+                  <span className={`font-['Cabin',sans-serif] font-bold text-[22px] leading-tight ${hasCap && !noPool ? 'text-[#0a2333]' : 'text-[#9ca3af]'}`}>
                     {hasCap && !noPool ? `${pct.toFixed(0)}%` : EM_DASH}
                   </span>
                   {hasCap && !noPool && showWarning && (
@@ -569,7 +556,7 @@ export function EntitlementDetailPage({ entitlement, categoryState, usageRate, a
           </div>
 
           {/* Cap Configuration + Usage Chart side by side */}
-          <div className="px-4 sm:px-8 py-2">
+          <div className="px-4 sm:px-6 py-2">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:h-[482px]">
               {/* Usage Alerts */}
               <div className="flex flex-col lg:min-h-0">
@@ -681,7 +668,7 @@ export function EntitlementDetailPage({ entitlement, categoryState, usageRate, a
                         <button
                           onClick={addRecipient}
                           disabled={!newRecipient.trim()}
-                          className="cursor-pointer shrink-0 flex items-center gap-1 h-9 px-3 rounded-lg border border-[#e5e7eb] font-['Cabin',sans-serif] text-[13px] text-[#45556c] hover:bg-[#f9fafb] transition-colors disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white"
+                          className={`${CONTROL_BASE} cursor-pointer shrink-0 flex items-center gap-1 h-9 px-3 rounded-lg text-[13px] text-[#45556c] disabled:opacity-50`}
                         >
                           <Plus size={14} />
                           Add
@@ -735,9 +722,9 @@ export function EntitlementDetailPage({ entitlement, categoryState, usageRate, a
                       value={String(chartRange)}
                       onChange={v => setChartRange(v === 'custom' ? 'custom' : (Number(v) as 7 | 30 | 90))}
                       options={[
-                        { value: '7', label: 'Last 7 days' },
-                        { value: '30', label: 'Last 30 days' },
-                        { value: '90', label: 'Last 90 days' },
+                        { value: '7', label: 'Last 7 Days' },
+                        { value: '30', label: 'Last 30 Days' },
+                        { value: '90', label: 'Last 90 Days' },
                       ]}
                       from={chartFrom}
                       to={chartTo}
@@ -759,23 +746,25 @@ export function EntitlementDetailPage({ entitlement, categoryState, usageRate, a
                 </div>
               </div>  {/* close chart column */}
             </div>  {/* close grid */}
-          </div>  {/* close px-8 py-2 */}
+          </div>  {/* close px-6 py-2 */}
 
           {/* Swappable (Combine) benefit: which categories each membership
               template can spend its points in. */}
           {isSwappable && (
             <>
-              <div className="px-4 sm:px-8 pt-5 pb-3 flex items-center justify-between gap-3">
+              <div className="px-4 sm:px-6 pt-5 pb-3 flex items-center justify-between gap-3">
                 <h3 className="font-['Cabin',sans-serif] font-bold text-[15px] text-[#0a2333]">
-                  Swappable Products Detail
+                  Swappable Entitlements Detail
                 </h3>
-                <Button variant="ghost" onClick={exportMemberships}>
-                  <Download size={13} />
-                  Export
+                <Button variant="ghost" onClick={() => runPaid('benefit', exportMemberships)}>
+                  <PaidControl state={paidState}>
+                    <ExportIcon size={13} />
+                    <span>Export</span>
+                  </PaidControl>
                 </Button>
               </div>
 
-              <div className="px-4 sm:px-8 pb-2">
+              <div className="px-4 sm:px-6 pb-2">
                 <div className="bg-white rounded-xl border border-[#e5e7eb] overflow-hidden">
                 <div className="overflow-x-auto">
                 <div className="min-w-[600px]">
@@ -819,88 +808,67 @@ export function EntitlementDetailPage({ entitlement, categoryState, usageRate, a
           )}
 
           {/* Recent Activity */}
-          <div className="px-4 sm:px-8 pt-5 pb-3">
+          <div className="px-4 sm:px-6 pt-5 pb-3">
             <h3 className="font-['Cabin',sans-serif] font-bold text-[15px] text-[#0a2333] mb-3">Recent activity</h3>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2">
               <SearchInput
                 value={activitySearch}
                 onChange={setActivitySearch}
                 placeholder="Search order ID, customers..."
-                className="flex-1 min-w-[180px] max-w-[400px]"
+                className="w-[260px] shrink-0"
               />
-              <Button variant="ghost" onClick={() => setShowFilters(v => !v)}>
-                <SlidersHorizontal size={13} />
-                {showFilters ? 'Hide filters' : 'Show filters'}
-              </Button>
-              {hasActiveFilters && (
-                <Button
-                  variant="text"
-                  className="h-9 px-3 text-[12px]"
-                  onClick={() => {
-                    setActivitySearch('');
-                    setStatusFilter('all');
-                    setCustomerFilter('all');
-                    setCategoryFilter('all');
-                    setActivePeriod('all');
-                    setFilterFrom('');
-                    setFilterTo('');
-                  }}
-                >
-                  Clear all
-                </Button>
+              <FilterDropdown
+                label="Status"
+                value={statusFilter}
+                options={['Used', 'Pending', 'Cancelled']}
+                onChange={setStatusFilter}
+              />
+              <FilterDropdown
+                label="Customer"
+                value={customerFilter}
+                options={customers}
+                onChange={setCustomerFilter}
+              />
+              {categories.length > 1 && (
+                <FilterDropdown
+                  label="Category"
+                  value={categoryFilter}
+                  options={categories}
+                  onChange={setCategoryFilter}
+                />
               )}
-              <div className="hidden lg:block flex-1" />
-              <RangeDropdown
-                value={activePeriod}
-                onChange={v => setActivePeriod(v as 'today' | 'last7' | 'custom' | 'all')}
-                options={[
-                  { value: 'all', label: 'All time' },
-                  { value: 'today', label: `Today (${countInPeriod('today')})` },
-                  { value: 'last7', label: `Last 7 days (${countInPeriod('last7')})` },
-                ]}
-                from={filterFrom}
-                to={filterTo}
-                onFrom={setFilterFrom}
-                onTo={setFilterTo}
-              />
+              <DateRangeFilter label="Created time" value={createdRange} onChange={setCreatedRange} />
+              <DateRangeFilter label="Redemption time" value={redeemedRange} onChange={setRedeemedRange} />
+              <Button
+                variant="text"
+                className="h-9 px-3 text-[12px]"
+                disabled={!hasActiveFilters}
+                onClick={() => {
+                  setActivitySearch('');
+                  setStatusFilter('all');
+                  setCustomerFilter('all');
+                  setCategoryFilter('all');
+                  setCreatedRange(EMPTY_RANGE);
+                  setRedeemedRange(EMPTY_RANGE);
+                }}
+              >
+                Clear all
+              </Button>
               <Button
                 variant="ghost"
-                onClick={exportCsv}
+                onClick={() => runPaid('benefit', exportActivity)}
                 disabled={filtered.length === 0}
-                className="disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white"
+                className="ml-auto shrink-0 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white"
               >
-                <Download size={13} />
-                Export
+                <PaidControl state={paidState}>
+                  <ExportIcon size={13} />
+                  <span>Export</span>
+                </PaidControl>
               </Button>
             </div>
-
-            {showFilters && (
-              <div className="flex flex-wrap items-center gap-2 mt-3">
-                <FilterDropdown
-                  label="Status"
-                  value={statusFilter}
-                  options={['Used', 'Pending', 'Cancelled']}
-                  onChange={setStatusFilter}
-                />
-                <FilterDropdown
-                  label="Customer"
-                  value={customerFilter}
-                  options={customers}
-                  onChange={setCustomerFilter}
-                />
-                {categories.length > 1 && (
-                  <FilterDropdown
-                    label="Category"
-                    value={categoryFilter}
-                    options={categories}
-                    onChange={setCategoryFilter}
-                  />
-                )}
-              </div>
-            )}
           </div>
 
-          <div className="px-4 sm:px-8 pb-6">
+          <div className="px-4 sm:px-6 pb-6">
             <div className="bg-white rounded-xl border border-[#e5e7eb] overflow-hidden">
               <div className="overflow-x-auto">
               <div className="min-w-[860px]">

@@ -34,7 +34,7 @@ export const MOCK_ENTITLEMENTS: Entitlement[] = [
   {
     id: 'ent-swap-test',
     productSlug: 'swappable',
-    productName: 'Swappable Product',
+    productName: 'Swappable Entitlement',
     productIcon: 'Shuffle',
     description: 'Flexible benefit credits redeemable across different products',
     environment: 'test',
@@ -55,7 +55,7 @@ export const MOCK_ENTITLEMENTS: Entitlement[] = [
   {
     id: 'ent-swap-prod',
     productSlug: 'swappable',
-    productName: 'Swappable Product',
+    productName: 'Swappable Entitlement',
     productIcon: 'Shuffle',
     description: 'Flexible benefit credits redeemable across different products',
     environment: 'production',

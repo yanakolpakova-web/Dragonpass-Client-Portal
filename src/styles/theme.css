@@ -404,3 +404,12 @@
     line-height: 1.5;
   }
 }
+
+/* A strip that scrolls sideways under a pinned control — the Analytics tabs —
+   shows its overflow by clipping, not by a bar across the bottom of the row. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

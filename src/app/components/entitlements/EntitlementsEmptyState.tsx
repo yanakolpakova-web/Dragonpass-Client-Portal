@@ -15,12 +15,12 @@ export function EntitlementsEmptyState({ onBrowseCategories, filtered = false }:
       description={
         filtered
           ? 'Try adjusting your search or filter to find what you are looking for'
-          : 'Browse the categories in Settings to explore available products and request entitlements for your account.'
+          : 'Browse the product modules in Settings to explore what is available and request entitlements for your account.'
       }
     >
       {!filtered && (
         <Button variant="primary" onClick={onBrowseCategories}>
-          Browse Categories
+          Browse Product Modules
         </Button>
       )}
     </EmptyState>

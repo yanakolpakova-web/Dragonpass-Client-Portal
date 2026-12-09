@@ -104,7 +104,7 @@ export function EntitlementsSummaryBanner({ entitlements, onClick }: Entitlement
               {s.label}
             </p>
             <span
-              className={`font-['Cabin',sans-serif] font-bold tabular-nums leading-none mt-2 text-[28px] whitespace-nowrap ${toneClass(s.tone)}`}
+              className={`font-['Cabin',sans-serif] font-bold tabular-nums leading-none mt-2 text-[22px] whitespace-nowrap ${toneClass(s.tone)}`}
             >
               {s.value}
             </span>

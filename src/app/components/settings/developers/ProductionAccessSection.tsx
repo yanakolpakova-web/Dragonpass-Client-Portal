@@ -24,7 +24,7 @@ export function ProductionAccessSection() {
 
   return (
     <div>
-      <SectionHeading>Production Access</SectionHeading>
+      <SectionHeading className="mb-4">Production Access</SectionHeading>
 
       {accessState.status === 'not_requested' && (
         <div className="bg-[#f9fafb] border border-[#e5e7eb] rounded-xl p-5">
@@ -62,7 +62,7 @@ export function ProductionAccessSection() {
               </p>
               <button
                 disabled
-                className="mt-4 px-4 py-2 rounded-lg bg-[#D97706]/20 text-[#92400E] font-['Cabin',sans-serif] font-medium text-[13px] cursor-not-allowed opacity-70"
+                className="mt-4 px-4 py-2 rounded-lg bg-[#D97706]/20 text-[#92400E] font-['Cabin',sans-serif] font-medium text-[13px] cursor-not-allowed opacity-50"
               >
                 Pending Review
               </button>

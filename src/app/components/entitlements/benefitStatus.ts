@@ -17,6 +17,19 @@ export function benefitStatus(e: Entitlement): { variant: BenefitStatusVariant; 
   return { variant: 'active', label: 'Active' };
 }
 
+// Card tags, per the current rule: activation status, pay-as-you-go and
+// unlimited points only. Low and Exhausted are no longer surfaced as tags —
+// benefitStatus() above still returns them for Status sorting and the usage
+// ring, so restoring the pills is a one-line change here.
+export function benefitTags(e: Entitlement): { variant: 'active' | 'unlimited'; label: string }[] {
+  const unlimited = e.cap === null || e.cap === undefined;
+  const tags: { variant: 'active' | 'unlimited'; label: string }[] = [
+    { variant: 'active', label: 'Active' },
+  ];
+  if (unlimited) tags.push({ variant: 'unlimited', label: 'Unlimited' });
+  return tags;
+}
+
 // Progress rings share the pill's thresholds: green while Active, yellow once
 // Low (used > 75%). At Exhausted (100%) the ring drops to the track grey and
 // the checkmark carries the state instead.

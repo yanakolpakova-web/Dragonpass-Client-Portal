@@ -131,7 +131,7 @@ export const CATALOG_PRODUCTS: Product[] = [
   },
   {
     slug: 'swappable',
-    name: 'Swappable Product',
+    name: 'Swappable Entitlement',
     icon: 'Shuffle',
     shortDescription: 'Flexible benefit credits redeemable across different products',
     fullDescription: 'Cross-category entitlement points configured under the Combine category in SaaS. A single point can be redeemed in any of the categories the membership template supports, rather than being tied to one product module. The supported range varies by membership template.',

@@ -1,31 +1,56 @@
 import { useState, useRef, useEffect, useCallback, useLayoutEffect } from 'react';
 import {
-  LayoutDashboard, Users, MoreVertical, X,
-  ArrowUpRight, ArrowDownRight, Star, CheckCircle, Zap,
-  DollarSign, BarChart, GripVertical,
+  LayoutDashboard, Users, X,
+  ArrowUpRight, ArrowDownRight, Star, CheckCircle, ShoppingCart, Gift,
+  DollarSign, BarChart, GripVertical, ChevronDown, ChevronLeft, ChevronRight, Check,
+  Clock, Percent, RefreshCw, PieChart, Receipt,
 } from 'lucide-react';
 import { useApp } from '../store';
-import { ALL_WIDGETS, MONTHLY_ACTIVITY_DATA } from '../data';
-import { Widget } from '../types';
-import { getChartForWidget } from './charts/ChartVisualizations';
+import { CONTROL_BASE, CONTROL_OPEN } from './shared/fieldStyles';
+import { cn } from './ui/utils';
+import { ALL_WIDGETS } from '../data';
+import { activitySummaryRows, bucketColumnLabel, supportsPaging } from '../timeSeries';
+import { Widget, DateRange, Grain } from '../types';
+import { getChartForWidget, CHANNEL_PERFORMANCE, TOP_SUPPLIERS } from './charts/ChartVisualizations';
+import { KpiTrendModal } from './charts/KpiTrendModal';
+import { WidgetExport } from './paid/WidgetExport';
 
 // ── Helpers ─────────────────────────────────────────────────
 
+const GRID_COLS = 12;
+
+// The width WidgetExport occupies measured from the card's right edge: the
+// badge slot (always the locked variant, the widest it gets), the 6px gap, the
+// 36px button and the 8px inset. Titles reserve it so a long name runs to an
+// ellipsis instead of under the badge.
+const EXPORT_SLOT = 'pr-[82px]';
+
 function getColSpan(widget: Widget): number {
-  if (widget.type === 'TABLE') return 4;
-  if (widget.type === 'CHART') return 2;
-  return 1;
+  if (widget.colSpan) return widget.colSpan;
+  if (widget.type === 'TABLE') return 12;
+  if (widget.type === 'CHART') return 6;
+  return 4;
+}
+
+function colSpanClass(span: number, lone = false): string {
+  if (span === 12) return 'col-span-12';
+  if (span === 6) return 'col-span-12 lg:col-span-6';
+  // KPI cards reflow like the Benefits grid: one per row on a phone, two from
+  // sm, three from lg — and four from xl for the quarter-width ones. `lone`
+  // skips the two-across step for a KPI that would sit beside empty space.
+  const twoAcross = lone ? 'col-span-12' : 'col-span-12 sm:col-span-6';
+  return span === 3 ? `${twoAcross} lg:col-span-4 xl:col-span-3` : `${twoAcross} lg:col-span-4`;
 }
 
 function getColSpanClass(widget: Widget): string {
-  if (widget.type === 'TABLE') return 'col-span-4';
-  if (widget.type === 'CHART') return 'col-span-2';
-  return 'col-span-1';
+  return colSpanClass(getColSpan(widget));
 }
 
 // ── Empty State ─────────────────────────────────────────────
 
-function EmptyState() {
+// `empty` covers a dashboard that is open but has no widgets yet — the builder
+// has no dashboard list to send anyone back to.
+function EmptyState({ empty = false }: { empty?: boolean }) {
   return (
     <div className="flex-1 flex items-center justify-center">
       <div className="text-center max-w-[420px]">
@@ -33,10 +58,12 @@ function EmptyState() {
           <LayoutDashboard size={32} className="text-[#62748e]" />
         </div>
         <h2 className="font-['Cabin',sans-serif] font-bold text-[18px] text-[#0a2333] mb-2">
-          Select a dashboard
+          {empty ? 'No widgets yet' : 'Select a dashboard'}
         </h2>
         <p className="font-['Cabin',sans-serif] text-[14px] text-[#62748e] mb-6">
-          Choose a dashboard from the sidebar or create a new one to get started.
+          {empty
+            ? 'Add widgets from the library on the left to build this dashboard.'
+            : 'Choose a dashboard from the sidebar or create a new one to get started.'}
         </p>
       </div>
     </div>
@@ -61,9 +88,37 @@ function ResizeHandle({ onResizeStart }: { onResizeStart: (e: React.MouseEvent) 
 
 // ── KPI Widget Card ─────────────────────────────────────────
 
+// The icon each KPI is shown with, on the card and in its trend modal.
+const KPI_ICONS: Record<string, React.ElementType> = {
+  'w-transaction-revenue': Receipt,
+  'w-revenue-mix': PieChart,
+  'w-conversion-rate-fin': Percent,
+  'w-order-confirmation': CheckCircle,
+  'w-automation-rate': Percent,
+  'w-response-time': Clock,
+  'w-mau': Users,
+  'w-dau-engagement': Clock,
+  'w-mac-orders': ShoppingCart,
+  'w-total-requests': BarChart,
+  'w-request-rate': Percent,
+  'w-repeat-users': RefreshCw,
+  'w-eligible-members': Users,
+  'w-active-members': CheckCircle,
+  'w-engagement-rate': ArrowUpRight,
+  'w-gmv': DollarSign,
+  'w-total-orders': ShoppingCart,
+  'w-entitlement-util': Gift,
+  'w-satisfaction': Star,
+};
+
+export function KpiIcon({ widgetId, className = 'text-[#62748e]' }: { widgetId: string; className?: string }) {
+  const Icon = KPI_ICONS[widgetId] ?? BarChart;
+  return <Icon size={16} className={className} />;
+}
+
 function KpiCard({
   widget, onRemove, isEditMode, extraHeight,
-  onResizeStart, isDragging,
+  onResizeStart, isDragging, onOpenTrend, exportable,
 }: {
   widget: Widget;
   onRemove?: () => void;
@@ -71,29 +126,33 @@ function KpiCard({
   extraHeight?: number;
   onResizeStart?: (e: React.MouseEvent) => void;
   isDragging?: boolean;
+  /** Set while viewing a dashboard: the card opens its trend. */
+  onOpenTrend?: () => void;
+  /** A live widget on a dashboard, rather than a library preview. */
+  exportable?: boolean;
 }) {
-  const iconMap: Record<string, React.ReactNode> = {
-    'w-eligible-members': <Users size={16} className="text-[#62748e]" />,
-    'w-active-members': <CheckCircle size={16} className="text-[#62748e]" />,
-    'w-engagement-rate': <ArrowUpRight size={16} className="text-[#62748e]" />,
-    'w-gmv': <DollarSign size={16} className="text-[#62748e]" />,
-    'w-total-orders': <Zap size={16} className="text-[#62748e]" />,
-    'w-entitlement-util': <Star size={16} className="text-[#62748e]" />,
-    'w-satisfaction': <Star size={16} className="text-[#62748e]" />,
-  };
-
   return (
     <div
-      className={`bg-white rounded-xl border border-[#e2e8f0] relative group min-w-0 select-none transition-shadow duration-200 ${
+      onClick={onOpenTrend}
+      onKeyDown={onOpenTrend ? e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpenTrend(); } } : undefined}
+      role={onOpenTrend ? 'button' : undefined}
+      tabIndex={onOpenTrend ? 0 : undefined}
+      className={`bg-white rounded-xl border border-[#e2e8f0] relative group min-w-0 h-full select-none transition-[box-shadow,background-color,border-color] duration-200 ${
         isDragging ? 'shadow-lg shadow-black/15 scale-[1.02] z-50 ring-2 ring-[#0a2333]/10' : ''
+      } ${
+        onOpenTrend
+          ? 'cursor-pointer hover:border-[#0a2333]/30 hover:bg-[#f9fafb] focus:outline-none focus-visible:border-[#0a2333] focus-visible:ring-2 focus-visible:ring-[#0a2333]/20'
+          : ''
       }`}
       style={{ height: extraHeight ? `calc(100% + ${extraHeight}px)` : undefined }}
     >
       {isEditMode && (
-        <div className="absolute top-2 left-2 text-[#cad5e2] cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity z-10">
+        <div className="absolute top-2 left-2 text-[#62748e] cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity z-10">
           <GripVertical size={14} />
         </div>
       )}
+
+      {exportable && <WidgetExport widget={widget} />}
 
       <div className="p-4 flex flex-col gap-1 h-full">
         {onRemove && (
@@ -105,15 +164,10 @@ function KpiCard({
           </button>
         )}
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            {iconMap[widget.id] ?? <BarChart size={16} className="text-[#62748e]" />}
-            <span className="font-['Cabin',sans-serif] text-[13px] text-[#62748e]">{widget.name}</span>
+          <div className={`flex items-center gap-2 min-w-0 ${exportable ? EXPORT_SLOT : ''}`}>
+            <KpiIcon widgetId={widget.id} />
+            <span className="font-['Cabin',sans-serif] text-[13px] text-[#62748e] truncate">{widget.name}</span>
           </div>
-          {!isEditMode && (
-            <button className="cursor-pointer w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-              <MoreVertical size={14} className="text-[#62748e]" />
-            </button>
-          )}
         </div>
         <div className="flex items-baseline gap-2">
           <span className="font-['Cabin',sans-serif] font-bold text-[28px] text-[#0a2333] leading-tight">
@@ -129,14 +183,6 @@ function KpiCard({
         <p className="font-['Cabin',sans-serif] text-[12px] text-[#62748e]">
           {widget.mockSubtext ?? widget.description}
         </p>
-        <svg className="w-full h-6 mt-1" viewBox="0 0 200 24" fill="none">
-          <path
-            d="M0 20 C30 18, 50 12, 80 14 S130 6, 160 10 S180 4, 200 2"
-            stroke="#CAD5E2"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-        </svg>
       </div>
 
       {isEditMode && onResizeStart && <ResizeHandle onResizeStart={onResizeStart} />}
@@ -148,7 +194,7 @@ function KpiCard({
 
 function ChartPlaceholder({
   widget, onRemove, isEditMode, extraHeight,
-  onResizeStart, isDragging,
+  onResizeStart, isDragging, exportable,
 }: {
   widget: Widget;
   onRemove?: () => void;
@@ -156,15 +202,16 @@ function ChartPlaceholder({
   extraHeight?: number;
   onResizeStart?: (e: React.MouseEvent) => void;
   isDragging?: boolean;
+  exportable?: boolean;
 }) {
   return (
     <div
-      className={`bg-white rounded-xl border border-[#e2e8f0] relative group select-none transition-shadow duration-200 ${
+      className={`bg-white rounded-xl border border-[#e2e8f0] relative group h-full select-none transition-shadow duration-200 ${
         isDragging ? 'shadow-lg shadow-black/15 scale-[1.02] z-50 ring-2 ring-[#0a2333]/10' : ''
       }`}
     >
       {isEditMode && (
-        <div className="absolute top-2 left-2 text-[#cad5e2] cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity z-10">
+        <div className="absolute top-2 left-2 text-[#62748e] cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity z-10">
           <GripVertical size={14} />
         </div>
       )}
@@ -177,16 +224,20 @@ function ChartPlaceholder({
           <X size={14} className="text-[#62748e]" />
         </button>
       )}
+      {exportable && <WidgetExport widget={widget} />}
+
       <div className="p-4">
-        <div className="flex items-center gap-2 mb-3">
-          <BarChart size={16} className="text-[#62748e]" />
-          <span className="font-['Cabin',sans-serif] font-medium text-[14px] text-[#0a2333]">{widget.name}</span>
-        </div>
-        <div style={{ minHeight: `${128 + (extraHeight ?? 0)}px` }}>
+        <h3 className={`font-['Cabin',sans-serif] font-bold text-[15px] text-[#0a2333] truncate ${exportable ? EXPORT_SLOT : ''}`}>
+          {widget.name}
+        </h3>
+        <p className={`font-['Cabin',sans-serif] text-[12px] text-[#6a7282] mb-3 ${exportable ? EXPORT_SLOT : ''}`}>
+          {widget.description}
+        </p>
+        <div style={{ minHeight: `${200 + (extraHeight ?? 0)}px` }}>
           {getChartForWidget(widget.id) ?? (
             <div
               className="bg-[#f9fafb] rounded-lg flex items-center justify-center border border-dashed border-[#e2e8f0]"
-              style={{ height: `${128 + (extraHeight ?? 0)}px` }}
+              style={{ height: `${200 + (extraHeight ?? 0)}px` }}
             >
               <p className="font-['Cabin',sans-serif] text-[13px] text-[#62748e]">Chart visualization placeholder</p>
             </div>
@@ -201,25 +252,149 @@ function ChartPlaceholder({
 
 // ── Table Widget ────────────────────────────────────────────
 
+const PAGE_SIZES = [10, 20, 50, 100];
+
+function RowsPerPage({ value, onChange }: { value: number; onChange: (v: number) => void }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    function handleClick(e: MouseEvent) {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    }
+    document.addEventListener('mousedown', handleClick);
+    return () => document.removeEventListener('mousedown', handleClick);
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        onClick={() => setOpen(!open)}
+        className={cn(CONTROL_BASE, 'cursor-pointer flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-[13px] font-medium text-[#0a2333]', open && CONTROL_OPEN)}
+      >
+        {value}
+        <ChevronDown size={14} className={`text-[#62748e] transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && (
+        <div className="absolute left-0 bottom-full mb-1 bg-white rounded-lg border border-[#e5e7eb] shadow-lg py-1 z-50 min-w-[88px]">
+          {PAGE_SIZES.map(size => (
+            <button
+              key={size}
+              onClick={() => { onChange(size); setOpen(false); }}
+              className={`cursor-pointer w-full flex items-center justify-between gap-2 px-3 py-1.5 text-left text-[13px] font-['Cabin',sans-serif] hover:bg-[#f9fafb] transition-colors ${
+                size === value ? 'text-[#0a2333] font-medium' : 'text-[#62748e]'
+              }`}
+            >
+              {size}
+              {size === value && <Check size={14} className="text-[#0a2333] shrink-0" />}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Tables with fixed contents, as opposed to the activity summary, which is
+// built from the selected date range.
+type Cell = string | number | { badge: string; tone: 'good' | 'warn' | 'bad' };
+
+const STATIC_TABLES: Record<string, { headers: string[]; rows: Cell[][] }> = {
+  'w-user-segments': {
+    headers: ['Segment', 'Users', 'Avg. Orders', 'Value'],
+    rows: [
+      ['Eligible Users', 195, '3.6', '$0.00'],
+      ['Active Users', 81, '8.7', '$0.00'],
+      ['With Orders', 55, '12.9', '$0.00'],
+      ['Repeat Users', 29, '23.5', '$0.00'],
+    ],
+  },
+  'w-supplier-rankings': {
+    headers: ['Supplier', 'Orders', 'Spend (GMV)', 'Avg Order Value', 'Spend Share'],
+    rows: (() => {
+      const total = TOP_SUPPLIERS.reduce((sum, su) => sum + su.value, 0);
+      return TOP_SUPPLIERS.slice(0, 5).map(su => [
+        su.name,
+        su.orders,
+        `£${su.value.toLocaleString()}`,
+        `£${Math.round(su.value / su.orders).toLocaleString()}`,
+        `${((su.value / total) * 100).toFixed(2)}%`,
+      ]);
+    })(),
+  },
+  'w-channel-performance': {
+    headers: ['Channel', 'Volume', 'SLA %', 'Response Time', 'Status'],
+    rows: CHANNEL_PERFORMANCE.map(c => [
+      c.channel,
+      c.volume >= 1000 ? `${(c.volume / 1000).toFixed(2)}K` : String(c.volume),
+      `${c.sla.toFixed(2)}%`,
+      c.responseTime,
+      c.sla >= 95
+        ? { badge: 'Excellent', tone: 'good' as const }
+        : c.sla >= 85
+          ? { badge: 'Good', tone: 'warn' as const }
+          : { badge: 'Fail', tone: 'bad' as const },
+    ]),
+  },
+};
+
+const BADGE_TONES = {
+  good: 'bg-[#dcfce7] text-[#166534]',
+  warn: 'bg-[#fef9c3] text-[#854d0e]',
+  bad: 'bg-[#fee2e2] text-[#991b1b]',
+};
+
+function TableCell({ cell }: { cell: Cell }) {
+  if (typeof cell === 'object') {
+    return (
+      <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-['Cabin',sans-serif] ${BADGE_TONES[cell.tone]}`}>
+        {cell.badge}
+      </span>
+    );
+  }
+  return <>{cell}</>;
+}
+
 function TableWidget({
   widget, onRemove, isEditMode, extraHeight,
-  onResizeStart, isDragging,
+  onResizeStart, isDragging, range, grain, exportable,
 }: {
+  range: DateRange;
+  grain: Grain;
   widget: Widget;
   onRemove?: () => void;
   isEditMode?: boolean;
   extraHeight?: number;
   onResizeStart?: (e: React.MouseEvent) => void;
   isDragging?: boolean;
+  exportable?: boolean;
 }) {
+  const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
+  const [page, setPage] = useState(1);
+
+  const rows = activitySummaryRows(range, grain);
+  const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
+
+  // A new range or page size can leave the current page out of bounds.
+  useEffect(() => {
+    setPage(1);
+  }, [range.value, range.from, range.to, grain, pageSize]);
+
+  const paged = supportsPaging(range, grain);
+  const current = Math.min(page, totalPages);
+  const start = (current - 1) * pageSize;
+  const visibleRows = paged ? rows.slice(start, start + pageSize) : rows;
+  const staticTable = STATIC_TABLES[widget.id];
+
   return (
     <div
-      className={`bg-white rounded-xl border border-[#e2e8f0] relative group select-none transition-shadow duration-200 ${
+      className={`bg-white rounded-xl border border-[#e2e8f0] relative group h-full select-none transition-shadow duration-200 ${
         isDragging ? 'shadow-lg shadow-black/15 scale-[1.02] z-50 ring-2 ring-[#0a2333]/10' : ''
       }`}
     >
       {isEditMode && (
-        <div className="absolute top-2 left-2 text-[#cad5e2] cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity z-10">
+        <div className="absolute top-2 left-2 text-[#62748e] cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity z-10">
           <GripVertical size={14} />
         </div>
       )}
@@ -232,23 +407,41 @@ function TableWidget({
           <X size={14} className="text-[#62748e]" />
         </button>
       )}
+      {exportable && <WidgetExport widget={widget} />}
+
       <div className="p-4">
-        <h3 className="font-['Cabin',sans-serif] font-bold text-[16px] text-[#0a2333] mb-3">{widget.name}</h3>
+        <h3 className={`font-['Cabin',sans-serif] font-bold text-[15px] text-[#0a2333] truncate ${exportable ? EXPORT_SLOT : ''}`}>
+          {widget.name}
+        </h3>
+        <p className={`font-['Cabin',sans-serif] text-[12px] text-[#6a7282] mb-3 ${exportable ? EXPORT_SLOT : ''}`}>
+          {widget.description}
+        </p>
         <div className="overflow-x-auto" style={{ maxHeight: extraHeight ? `${300 + extraHeight}px` : undefined }}>
           <table className="w-full text-left">
             <thead>
               <tr className="border-b border-[#e2e8f0]">
-                {['Month', 'New Users', 'Active Users', 'Total Users', 'Total Orders', 'Entitlement', 'Purchased', 'Value', 'Utilization', 'Conversion Rate'].map(h => (
-                  <th key={h} className="py-2 px-3 font-['Cabin',sans-serif] font-medium text-[12px] text-[#62748e] whitespace-nowrap">
+                {(staticTable?.headers
+                  ?? [bucketColumnLabel(range, grain), 'New Members', 'Active Members', 'Total Members', 'Total Orders', 'Entitlement', 'Purchased', 'Value', 'Utilization', 'Conversion Rate']
+                ).map(h => (
+                  <th key={h} className="py-2 px-3 font-['Cabin',sans-serif] font-semibold text-[11px] text-[#6a7282] uppercase tracking-wider whitespace-nowrap">
                     {h}
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {MONTHLY_ACTIVITY_DATA.map(row => (
-                <tr key={row.month} className="border-b border-[#f3f4f6] hover:bg-[#f9fafb]">
-                  <td className="py-2.5 px-3 font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">{row.month}</td>
+              {staticTable?.rows.map((row, i) => (
+                <tr key={i} className="border-b border-[#f3f4f6] hover:bg-[#f9fafb]">
+                  {row.map((cell, j) => (
+                    <td key={j} className="py-2.5 px-3 font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">
+                      <TableCell cell={cell} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+              {!staticTable && visibleRows.map(row => (
+                <tr key={row.bucket} className="border-b border-[#f3f4f6] hover:bg-[#f9fafb]">
+                  <td className="py-2.5 px-3 font-['Cabin',sans-serif] text-[13px] text-[#0a2333] whitespace-nowrap">{row.bucket}</td>
                   <td className="py-2.5 px-3 font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">{row.newUsers.toLocaleString()}</td>
                   <td className="py-2.5 px-3 font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">{row.activeUsers.toLocaleString()}</td>
                   <td className="py-2.5 px-3 font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">{row.totalUsers.toLocaleString()}</td>
@@ -263,6 +456,50 @@ function TableWidget({
             </tbody>
           </table>
         </div>
+
+        {paged && !staticTable && (
+        <div className="flex items-center justify-between gap-4 flex-wrap pt-3 mt-3 border-t border-[#e5e7eb]">
+          <div className="flex items-center gap-2">
+            <span className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282]">Rows per page</span>
+            <RowsPerPage value={pageSize} onChange={setPageSize} />
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282]">
+              {rows.length === 0 ? '0' : `${start + 1}–${Math.min(start + pageSize, rows.length)}`} of {rows.length}
+            </span>
+            <div className="flex items-center gap-1">
+              <button
+                onClick={() => setPage(current - 1)}
+                disabled={current === 1}
+                className="cursor-pointer w-8 h-8 flex items-center justify-center rounded-md hover:bg-gray-100 disabled:opacity-50 disabled:cursor-default transition-colors"
+                title="Previous page"
+              >
+                <ChevronLeft size={16} className="text-[#45556c]" />
+              </button>
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map(n => (
+                <button
+                  key={n}
+                  onClick={() => setPage(n)}
+                  className={`cursor-pointer w-8 h-8 flex items-center justify-center rounded-md font-['Cabin',sans-serif] text-[13px] transition-colors ${
+                    n === current ? 'bg-[#0a2333] text-white font-semibold' : 'text-[#45556c] hover:bg-gray-100'
+                  }`}
+                >
+                  {n}
+                </button>
+              ))}
+              <button
+                onClick={() => setPage(current + 1)}
+                disabled={current === totalPages}
+                className="cursor-pointer w-8 h-8 flex items-center justify-center rounded-md hover:bg-gray-100 disabled:opacity-50 disabled:cursor-default transition-colors"
+                title="Next page"
+              >
+                <ChevronRight size={16} className="text-[#45556c]" />
+              </button>
+            </div>
+          </div>
+        </div>
+        )}
       </div>
 
       {isEditMode && onResizeStart && <ResizeHandle onResizeStart={onResizeStart} />}
@@ -293,7 +530,7 @@ function computeDropIndex(
 ): number {
   const gridRect = gridEl.getBoundingClientRect();
   const gap = 16;
-  const cols = 4;
+  const cols = GRID_COLS;
   const colWidth = (gridRect.width - (cols - 1) * gap) / cols;
 
   // Build row layout from display widgets (excluding dragged)
@@ -388,16 +625,42 @@ function computeDropIndex(
 
 // ── Main Canvas ─────────────────────────────────────────────
 
-export function DashboardCanvas() {
-  const { state, dispatch, activeDashboard } = useApp();
-  const isEditMode = state.isEditMode;
+// Drag payload used when a widget is dragged from the library onto the canvas.
+export const WIDGET_DRAG_TYPE = 'application/x-dragonpass-widget';
 
-  const widgetIds = activeDashboard?.widgets ?? state.selectedWidgetIds;
+// How a widget looks on a dashboard. The widget library previews through this
+// too, so the preview and the real thing cannot drift apart.
+export function WidgetRenderer({
+  widget,
+  onOpenTrend,
+  exportable,
+}: { widget: Widget; onOpenTrend?: () => void; exportable?: boolean }) {
+  const { state } = useApp();
+  if (widget.type === 'KPI') {
+    return <KpiCard widget={widget} onOpenTrend={onOpenTrend} exportable={exportable} />;
+  }
+  if (widget.type === 'CHART') return <ChartPlaceholder widget={widget} exportable={exportable} />;
+  return <TableWidget widget={widget} range={state.dateRange} grain={state.grain} exportable={exportable} />;
+}
+
+export function DashboardCanvas({
+  widgetIds: fixedWidgetIds,
+  layout,
+  readOnly = false,
+}: { widgetIds?: string[]; layout?: Record<string, number>; readOnly?: boolean } = {}) {
+  const { state, dispatch, activeDashboard } = useApp();
+  const isEditMode = fixedWidgetIds ? false : state.isEditMode;
+
+  const widgetIds = fixedWidgetIds ?? activeDashboard?.widgets ?? state.selectedWidgetIds;
   const widgets = widgetIds.map(id => ALL_WIDGETS.find(w => w.id === id)).filter(Boolean) as Widget[];
 
   // ── ALL HOOKS MUST BE BEFORE ANY EARLY RETURNS ─────────────
 
   const [drag, setDrag] = useState<DragState | null>(null);
+  // KPI whose trend modal is open.
+  const [trendWidget, setTrendWidget] = useState<Widget | null>(null);
+  // Where a widget dragged out of the library would land, or null when none is over the canvas.
+  const [libDropIndex, setLibDropIndex] = useState<number | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const [extraHeights, setExtraHeights] = useState<Record<string, number>>({});
   const resizingRef = useRef<{ id: string; startY: number; startH: number } | null>(null);
@@ -561,39 +824,107 @@ export function DashboardCanvas() {
     }
   };
 
+  // Widget being dragged in from the library — the store carries it because
+  // dataTransfer can only be read on drop, not while dragging over.
+  const libWidget = state.draggingWidgetId
+    ? ALL_WIDGETS.find(w => w.id === state.draggingWidgetId) ?? null
+    : null;
+
+  // While editing, the whole canvas takes drops from the widget library, and the
+  // insertion point follows the cursor exactly as it does when reordering.
+  const dropProps = isEditMode
+    ? {
+        onDragOver: (e: React.DragEvent) => {
+          if (!e.dataTransfer.types.includes(WIDGET_DRAG_TYPE)) return;
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'copy' as const;
+          const grid = gridRef.current;
+          const index = grid && libWidget
+            ? computeDropIndex(e.clientX, e.clientY, grid, widgets, getColSpan(libWidget))
+            : widgets.length;
+          setLibDropIndex(index);
+        },
+        onDragLeave: (e: React.DragEvent) => {
+          // Ignore the leave events fired when crossing a child element.
+          if (e.currentTarget.contains(e.relatedTarget as Node)) return;
+          setLibDropIndex(null);
+        },
+        onDrop: (e: React.DragEvent) => {
+          const id = e.dataTransfer.getData(WIDGET_DRAG_TYPE);
+          const index = libDropIndex;
+          setLibDropIndex(null);
+          dispatch({ type: 'SET_DRAGGING_WIDGET', payload: null });
+          if (!id) return;
+          e.preventDefault();
+          dispatch({ type: 'ADD_WIDGET_TO_DASHBOARD', payload: { id, index: index ?? undefined } });
+        },
+      }
+    : {};
+
   if (widgets.length === 0) {
-    return <EmptyState />;
+    const over = libDropIndex !== null;
+    return (
+      <div
+        className={`flex-1 flex flex-col m-6 rounded-xl transition-colors ${
+          over ? 'bg-[#d1fae5]/50 border-2 border-dashed border-[#34d399]' : ''
+        }`}
+        {...dropProps}
+      >
+        <EmptyState empty={!!activeDashboard} />
+      </div>
+    );
   }
 
-  const kpiWidgets = widgets.filter(w => w.type === 'KPI');
-  const chartWidgets = widgets.filter(w => w.type === 'CHART');
-  const tableWidgets = widgets.filter(w => w.type === 'TABLE');
+  // How many KPIs open the dashboard: an odd one out goes full width while the
+  // grid is two across.
+  const leadingKpis = widgets.findIndex(w => w.type !== 'KPI') === -1
+    ? widgets.length
+    : widgets.findIndex(w => w.type !== 'KPI');
 
-  // View mode — no remove buttons, no edit controls
+  // On a pre-built dashboard the KPI row never shares its line with a chart or
+  // table: the first widget after them starts a new row, whatever the
+  // breakpoint. Dashboards people build themselves are left to their own order.
+  const prebuilt = !!fixedWidgetIds || !!activeDashboard?.isSystem;
+
+  // View mode — declared order, no remove buttons, no edit controls
   if (!isEditMode) {
+    const cell = (w: Widget, i: number, count: number) => (
+      <div
+        key={w.id}
+        className={colSpanClass(
+          layout?.[w.id] ?? getColSpan(w),
+          w.type === 'KPI' && i === count - 1 && count % 2 === 1,
+        )}
+      >
+        {/* A shared snapshot has neither: the export is the account's paid
+            action, and the trend it drills into carries one of its own. */}
+        <WidgetRenderer
+          widget={w}
+          onOpenTrend={w.type === 'KPI' && !readOnly ? () => setTrendWidget(w) : undefined}
+          exportable={!readOnly}
+        />
+      </div>
+    );
+
+    // A pre-built dashboard gives its KPIs a grid of their own, so a chart or
+    // table can never slide up beside them. Custom dashboards stay one grid and
+    // flow however their owner arranged them.
+    const kpiGroup = prebuilt ? widgets.slice(0, leadingKpis) : [];
+    const rest = prebuilt ? widgets.slice(leadingKpis) : widgets;
+
     return (
-      <div className="flex-1 overflow-y-auto p-6">
-        {kpiWidgets.length > 0 && (
-          <div className="grid grid-cols-4 gap-4 mb-4">
-            {kpiWidgets.map(w => (
-              <KpiCard key={w.id} widget={w} />
-            ))}
+      <div className="px-6 pt-4 pb-6 flex flex-col gap-4">
+        {kpiGroup.length > 0 && (
+          <div className="grid grid-cols-12 gap-4">
+            {kpiGroup.map((w, i) => cell(w, i, kpiGroup.length))}
           </div>
         )}
-        {chartWidgets.length > 0 && (
-          <div className="grid grid-cols-2 gap-4 mb-4">
-            {chartWidgets.map(w => (
-              <ChartPlaceholder key={w.id} widget={w} />
-            ))}
+        {rest.length > 0 && (
+          <div className="grid grid-cols-12 gap-4">
+            {rest.map((w, i) => cell(w, i, prebuilt ? rest.length : leadingKpis))}
           </div>
         )}
-        {tableWidgets.length > 0 && (
-          <div className="flex flex-col gap-4">
-            {tableWidgets.map(w => (
-              <TableWidget key={w.id} widget={w} />
-            ))}
-          </div>
-        )}
+        <KpiTrendModal widget={trendWidget} onClose={() => setTrendWidget(null)} />
       </div>
     );
   }
@@ -607,15 +938,22 @@ export function DashboardCanvas() {
   type DisplayItem = { kind: 'widget'; widget: Widget } | { kind: 'placeholder'; colSpan: number };
   const displayList: DisplayItem[] = otherWidgets.map(w => ({ kind: 'widget' as const, widget: w }));
 
+  // The widget whose slot the placeholder stands in: the one being reordered, or
+  // the one being dragged in from the library.
+  const incoming = libDropIndex !== null && libWidget && !widgets.some(w => w.id === libWidget.id)
+    ? libWidget
+    : null;
+  const ghost = draggedWidget ?? incoming;
+
   if (drag && draggedWidget) {
     const insertAt = Math.min(drag.dropIndex, displayList.length);
     displayList.splice(insertAt, 0, { kind: 'placeholder', colSpan: getColSpan(draggedWidget) });
+  } else if (incoming && libDropIndex !== null) {
+    const insertAt = Math.min(libDropIndex, displayList.length);
+    displayList.splice(insertAt, 0, { kind: 'placeholder', colSpan: getColSpan(incoming) });
   }
 
-  const colSpanClass = (cs: number) =>
-    cs === 4 ? 'col-span-4' : cs === 2 ? 'col-span-2' : 'col-span-1';
-
-  const placeholderHeight = draggedWidget?.type === 'TABLE' ? '120px' : draggedWidget?.type === 'CHART' ? '180px' : '140px';
+  const placeholderHeight = ghost?.type === 'TABLE' ? '120px' : ghost?.type === 'CHART' ? '180px' : '140px';
 
   // Floating overlay position
   const floatingStyle = drag ? {
@@ -640,19 +978,12 @@ export function DashboardCanvas() {
     };
     if (w.type === 'KPI') return <KpiCard {...commonProps} />;
     if (w.type === 'CHART') return <ChartPlaceholder {...commonProps} />;
-    return <TableWidget {...commonProps} />;
+    return <TableWidget {...commonProps} range={state.dateRange} grain={state.grain} />;
   }
 
   return (
-    <div className="flex-1 overflow-y-auto p-6">
-      <div className="mb-4 flex items-center gap-2 text-[#62748e]">
-        <GripVertical size={14} />
-        <span className="font-['Cabin',sans-serif] text-[12px]">
-          Drag widgets to reorder · Drag the corner triangle to resize
-        </span>
-      </div>
-
-      <div ref={gridRef} className="grid grid-cols-4 gap-4">
+    <div className="px-6 pt-4 pb-6 min-h-full" {...dropProps}>
+      <div ref={gridRef} className="grid grid-cols-12 gap-4">
         {displayList.map((item, idx) => {
           if (item.kind === 'placeholder') {
             return (

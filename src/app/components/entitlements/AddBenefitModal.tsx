@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Plane, Building2, Sofa, Car, UtensilsCrossed, Zap, Smartphone, Ticket, Heart, Shuffle, Calendar, Check, ChevronRight, ArrowLeft } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../ui/dialog';
+import { CONTROL_BASE } from '../shared/fieldStyles';
 import { CATALOG_PRODUCTS } from './catalogData';
+import { FIELD_BASE } from '../shared/fieldStyles';
 
 const iconMap: Record<string, React.ElementType> = {
   Plane, Building2, Sofa, Car, UtensilsCrossed, Zap, Smartphone, Ticket, Heart, Shuffle,
@@ -176,7 +178,7 @@ export function AddBenefitModal({ open, onClose, onConfirm }: AddBenefitModalPro
                   value={quantity || ''}
                   onChange={e => setQuantity(Number(e.target.value))}
                   placeholder={topUpMethod === 'count' ? 'e.g. 500' : 'e.g. 10000'}
-                  className="w-full h-9 px-3 rounded-lg border border-[#e5e7eb] text-[13px] font-['Cabin',sans-serif] text-[#0a2333] placeholder-[#9ca3af] focus:outline-none focus:border-[#0a2333] bg-[#f9fafb]"
+                  className={`${FIELD_BASE} w-full h-9 px-3 rounded-lg text-[13px]`}
                 />
                 {topUpMethod === 'amount' && effectiveCount > 0 && (
                   <div className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282] mt-1">
@@ -214,7 +216,7 @@ export function AddBenefitModal({ open, onClose, onConfirm }: AddBenefitModalPro
                       value={discountPercent || ''}
                       onChange={e => setDiscountPercent(Math.min(100, Math.max(0, Number(e.target.value))))}
                       placeholder="e.g. 25"
-                      className="w-full h-9 px-3 pr-8 rounded-lg border border-[#e5e7eb] text-[13px] font-['Cabin',sans-serif] text-[#0a2333] placeholder-[#9ca3af] focus:outline-none focus:border-[#0a2333] bg-[#f9fafb]"
+                      className={`${FIELD_BASE} w-full h-9 px-3 pr-8 rounded-lg text-[13px]`}
                     />
                     <span className="absolute right-3 top-1/2 -translate-y-1/2 font-['Cabin',sans-serif] text-[13px] text-[#6a7282]">%</span>
                   </div>
@@ -238,7 +240,7 @@ export function AddBenefitModal({ open, onClose, onConfirm }: AddBenefitModalPro
                     type="date"
                     value={startDate}
                     onChange={e => setStartDate(e.target.value)}
-                    className="w-full h-9 px-3 rounded-lg border border-[#e5e7eb] text-[13px] font-['Cabin',sans-serif] text-[#0a2333] focus:outline-none focus:border-[#0a2333] bg-[#f9fafb]"
+                    className={`${FIELD_BASE} w-full h-9 px-3 rounded-lg text-[13px]`}
                   />
                 </div>
                 <div>
@@ -253,7 +255,7 @@ export function AddBenefitModal({ open, onClose, onConfirm }: AddBenefitModalPro
                     type="date"
                     value={endDate}
                     onChange={e => setEndDate(e.target.value)}
-                    className="w-full h-9 px-3 rounded-lg border border-[#e5e7eb] text-[13px] font-['Cabin',sans-serif] text-[#0a2333] focus:outline-none focus:border-[#0a2333] bg-[#f9fafb]"
+                    className={`${FIELD_BASE} w-full h-9 px-3 rounded-lg text-[13px]`}
                   />
                 </div>
               </div>
@@ -273,7 +275,7 @@ export function AddBenefitModal({ open, onClose, onConfirm }: AddBenefitModalPro
               <div className="flex gap-3 pt-1">
                 <button
                   onClick={() => setStep(1)}
-                  className="cursor-pointer inline-flex items-center gap-1.5 px-4 h-10 rounded-lg border border-[#e5e7eb] font-['Cabin',sans-serif] font-medium text-[13px] text-[#45556c] hover:bg-[#f9fafb] transition-colors"
+                  className={`${CONTROL_BASE} cursor-pointer inline-flex items-center gap-1.5 px-4 h-10 rounded-lg font-medium text-[13px] text-[#45556c]`}
                 >
                   <ArrowLeft size={14} />
                   Back
@@ -354,7 +356,7 @@ export function AddBenefitModal({ open, onClose, onConfirm }: AddBenefitModalPro
               <div className="flex gap-3">
                 <button
                   onClick={() => setStep(2)}
-                  className="cursor-pointer inline-flex items-center gap-1.5 px-4 h-10 rounded-lg border border-[#e5e7eb] font-['Cabin',sans-serif] font-medium text-[13px] text-[#45556c] hover:bg-[#f9fafb] transition-colors"
+                  className={`${CONTROL_BASE} cursor-pointer inline-flex items-center gap-1.5 px-4 h-10 rounded-lg font-medium text-[13px] text-[#45556c]`}
                 >
                   <ArrowLeft size={14} />
                   Back

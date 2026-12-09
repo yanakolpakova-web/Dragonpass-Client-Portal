@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Copy, Check, Download } from 'lucide-react';
 import type { ApiKey } from '../../../types/portalTypes';
+import { copyToClipboard } from '../../shared/copyToClipboard';
 
 interface ApiKeysTableProps {
   keys: ApiKey[];
@@ -11,7 +12,8 @@ function CopyButton({ value }: { value: string }) {
 
   const handleCopy = (e: React.MouseEvent) => {
     e.stopPropagation();
-    navigator.clipboard.writeText(value);
+    // The key itself is never echoed back into the toast.
+    copyToClipboard(value, 'API key copied');
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -19,7 +21,7 @@ function CopyButton({ value }: { value: string }) {
   return (
     <button
       onClick={handleCopy}
-      className="p-1.5 rounded hover:bg-[#f3f4f6] transition-colors"
+      className="cursor-pointer p-1.5 rounded hover:bg-[#f3f4f6] transition-colors"
       title={copied ? 'Copied!' : 'Copy to clipboard'}
     >
       {copied ? (
@@ -52,12 +54,20 @@ function DownloadButton({ apiKey }: { apiKey: ApiKey }) {
     <button
       onClick={handleDownload}
       disabled={disabled}
-      className="p-1.5 rounded hover:bg-[#f3f4f6] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+      className="p-1.5 rounded hover:bg-[#f3f4f6] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       title={disabled ? 'Key not available for download' : 'Download key'}
     >
       <Download size={13} className="text-[#9ca3af]" />
     </button>
   );
+}
+
+// Dates read the same as everywhere else in the portal: 12 Mar 2026.
+function formatDate(iso: string): string {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime())
+    ? iso
+    : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
 export function ApiKeysTable({ keys }: ApiKeysTableProps) {
@@ -91,7 +101,7 @@ export function ApiKeysTable({ keys }: ApiKeysTableProps) {
           </div>
 
           <span className="font-['Cabin',sans-serif] text-[13px] text-[#6a7282]">
-            {apiKey.createdAt}
+            {formatDate(apiKey.createdAt)}
           </span>
 
           <span className="font-['Cabin',sans-serif] text-[13px] text-[#6a7282]">

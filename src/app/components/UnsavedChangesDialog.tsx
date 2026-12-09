@@ -40,7 +40,7 @@ export function UnsavedChangesDialog() {
               dispatch({ type: 'SAVE_DASHBOARD' });
               setTimeout(() => {
                 dispatch({ type: 'SAVE_COMPLETE' });
-                dispatch({ type: 'DISCARD_CHANGES_AND_NAVIGATE' });
+                dispatch({ type: 'EXIT_EDITOR' });
               }, 500);
             }}
             className="cursor-pointer h-9 rounded-lg bg-[#0a2333] px-4 font-['Cabin',sans-serif] font-medium text-[14px] text-white hover:bg-[#152c3c] transition-colors"

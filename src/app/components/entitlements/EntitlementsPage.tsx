@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { ArrowDownUp, ChevronDown, Check } from 'lucide-react';
 import { PageShell } from '../shared/PageShell';
+import { CONTROL_BASE, CONTROL_OPEN } from '../shared/fieldStyles';
+import { cn } from '../ui/utils';
 import { SearchInput } from '../shared/SearchInput';
 import { TestModeBadge } from '../shared/TestModeBadge';
 import { EntitlementCard, InactiveCategoryCard, PayAsYouGoCard } from './EntitlementCard';
@@ -99,12 +101,12 @@ function SortDropdown({ value, onChange }: { value: SortOption; onChange: (v: So
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen(v => !v)}
-        className="cursor-pointer flex items-center gap-1.5 h-9 px-3 rounded-lg border border-[#e5e7eb] bg-white font-['Cabin',sans-serif] text-[13px] text-[#45556c] hover:bg-[#f9fafb] transition-colors"
+        className={cn(CONTROL_BASE, 'cursor-pointer flex items-center gap-1.5 h-9 px-3 rounded-lg text-[13px] text-[#45556c]', open && CONTROL_OPEN)}
       >
         <ArrowDownUp size={13} />
         <span>Sort:</span>
         <span className="text-[#0a2333] font-medium">{current.label}</span>
-        <ChevronDown size={12} className="text-[#9ca3af]" />
+        <ChevronDown size={12} className={`text-[#9ca3af] transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
         <div className="absolute left-0 top-10 z-20 w-40 bg-white border border-[#e5e7eb] rounded-xl shadow-lg py-1 overflow-hidden">
@@ -112,7 +114,9 @@ function SortDropdown({ value, onChange }: { value: SortOption; onChange: (v: So
             <button
               key={opt.value}
               onClick={() => { onChange(opt.value); setOpen(false); }}
-              className="cursor-pointer w-full flex items-center justify-between px-3 py-2 font-['Cabin',sans-serif] text-[13px] text-[#0a2333] hover:bg-[#f9fafb] transition-colors"
+              className={`cursor-pointer w-full flex items-center justify-between px-3 py-2 font-['Cabin',sans-serif] text-[13px] hover:bg-[#f9fafb] transition-colors ${
+                opt.value === value ? 'text-[#0a2333] font-medium' : 'text-[#62748e]'
+              }`}
             >
               {opt.label}
               {opt.value === value && <Check size={12} className="text-[#0a2333]" />}
@@ -150,8 +154,8 @@ export function EntitlementsPage({ activeView, onNavigate }: EntitlementsPagePro
       <PageShell activeView={activeView} onNavigate={onNavigate}>
         <ProductDetailView
           slug={parts[2]}
-          onBack={() => onNavigate('settings:categories')}
-          backLabel="Back to Categories"
+          onBack={() => onNavigate('settings:modules')}
+          backLabel="Back to Product Modules"
         />
       </PageShell>
     );
@@ -251,11 +255,11 @@ export function EntitlementsPage({ activeView, onNavigate }: EntitlementsPagePro
     <PageShell activeView={activeView} onNavigate={onNavigate}>
       <div className="flex flex-col flex-1 overflow-auto w-full max-w-[1440px] mx-auto">
         {/* Header */}
-        <div className="px-8 pt-5 pb-4 shrink-0">
+        <div className="px-6 pt-5 pb-4 shrink-0">
           <div className="flex items-center justify-between">
             <div>
               <div className="flex items-center gap-3 mb-0.5">
-                <h1 className="font-['Cabin',sans-serif] font-bold text-[22px] text-[#0a2333]">Benefits</h1>
+                <h1 className="font-['Cabin',sans-serif] font-bold text-[22px] text-[#0a2333]">Benefits Usage</h1>
                 <TestModeBadge />
               </div>
               <p className="font-['Cabin',sans-serif] text-[13px] text-[#6a7282]">
@@ -277,7 +281,7 @@ export function EntitlementsPage({ activeView, onNavigate }: EntitlementsPagePro
         </div>
 
         {/* Content */}
-        <div className="px-8 pb-8">
+        <div className="px-6 pb-8">
           {entitlements.length > 0 && (
             <div className="pt-4">
               <EntitlementsSummaryBanner
@@ -287,7 +291,7 @@ export function EntitlementsPage({ activeView, onNavigate }: EntitlementsPagePro
             </div>
           )}
           {items.length === 0 ? (
-            <EntitlementsEmptyState onBrowseCategories={() => onNavigate('settings:categories')} filtered={search.trim().length > 0} />
+            <EntitlementsEmptyState onBrowseCategories={() => onNavigate('settings:modules')} filtered={search.trim().length > 0} />
           ) : (
             <div ref={gridRef} className="py-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {items.map(({ product, entitlement }) =>

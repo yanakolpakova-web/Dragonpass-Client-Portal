@@ -7,26 +7,33 @@ import {
   CHART_COLORS, CHART_FONT, TOOLTIP_STYLE, LEGEND_STYLE,
   SimpleBarChart, SimpleLineChart, SimpleAreaChart, DonutChart, HorizontalBars,
 } from './ChartPrimitives';
+import { useApp } from '../../store';
+import {
+  orderBreakdownSeries, programReachSeries, userActivitySeries, revenueTrendSeries, kpiTrendSeries,
+  transactionRevenueSeries,
+} from '../../timeSeries';
+import { ALL_WIDGETS } from '../../data';
+
+/** The dashboard-wide range and grain every time-based chart is built from. */
+function useDateRange() {
+  return useApp().state.dateRange;
+}
+
+function useGrain() {
+  return useApp().state.grain;
+}
 
 // Re-export primitives for convenience
 export { CHART_COLORS, SimpleBarChart, SimpleLineChart, SimpleAreaChart, DonutChart, HorizontalBars } from './ChartPrimitives';
 
 // ── Order Breakdown (Stacked Bar) ────────────────────────
-const orderBreakdownData = [
-  { day: 'Mon', entitlement: 55, purchased: 15 },
-  { day: 'Tue', entitlement: 60, purchased: 20 },
-  { day: 'Wed', entitlement: 70, purchased: 25 },
-  { day: 'Thu', entitlement: 85, purchased: 10 },
-  { day: 'Fri', entitlement: 65, purchased: 30 },
-  { day: 'Sat', entitlement: 50, purchased: 15 },
-  { day: 'Sun', entitlement: 40, purchased: 10 },
-];
-
 export function OrderBreakdownChart() {
+  const range = useDateRange();
+  const grain = useGrain();
   return (
     <SimpleBarChart
-      data={orderBreakdownData}
-      xKey="day"
+      data={orderBreakdownSeries(range, grain)}
+      xKey="label"
       bars={[
         { dataKey: 'entitlement', name: 'Entitlement Orders', fill: CHART_COLORS.teal, stackId: 'a' },
         { dataKey: 'purchased', name: 'Purchased Orders', fill: CHART_COLORS.navy, stackId: 'a' },
@@ -36,20 +43,13 @@ export function OrderBreakdownChart() {
 }
 
 // ── Program Reach & Adoption (Multi-line) ────────────────
-const reachData = [
-  { month: 'Jan', eligible: 3200, active: 2800, new: 180 },
-  { month: 'Feb', eligible: 3400, active: 3100, new: 220 },
-  { month: 'Mar', eligible: 3800, active: 3400, new: 350 },
-  { month: 'Apr', eligible: 4200, active: 3600, new: 280 },
-  { month: 'May', eligible: 4800, active: 3500, new: 400 },
-  { month: 'Jun', eligible: 5200, active: 3900, new: 450 },
-];
-
 export function ProgramReachChart() {
+  const range = useDateRange();
+  const grain = useGrain();
   return (
     <SimpleLineChart
-      data={reachData}
-      xKey="month"
+      data={programReachSeries(range, grain)}
+      xKey="label"
       lines={[
         { dataKey: 'eligible', name: 'Eligible', stroke: CHART_COLORS.gray },
         { dataKey: 'active', name: 'Active', stroke: CHART_COLORS.navy },
@@ -59,12 +59,31 @@ export function ProgramReachChart() {
   );
 }
 
+// ── User Activity Breakdown (Grouped Bar) ────────────────
+export function UserActivityChart() {
+  const range = useDateRange();
+  const grain = useGrain();
+  return (
+    <SimpleBarChart
+      data={userActivitySeries(range, grain)}
+      xKey="label"
+      barSize={16}
+      barGap={4}
+      bars={[
+        { dataKey: 'newUsers', name: 'New Members', fill: CHART_COLORS.teal },
+        { dataKey: 'activeUsers', name: 'Active Members', fill: CHART_COLORS.navy },
+      ]}
+    />
+  );
+}
+
 // ── User Engagement Funnel ───────────────────────────────
+// Each stage steps clearly lighter, so neighbouring bands stay apart.
 const funnelData = [
   { name: 'Eligible Users', value: 100, fill: CHART_COLORS.navy },
-  { name: 'Active Users', value: 87, fill: CHART_COLORS.dark },
-  { name: 'Users With Orders', value: 52, fill: CHART_COLORS.teal },
-  { name: 'Repeat Users', value: 30, fill: CHART_COLORS.tealLight },
+  { name: 'Active Users', value: 42, fill: CHART_COLORS.deepTeal },
+  { name: 'With Orders', value: 28, fill: CHART_COLORS.teal },
+  { name: 'Repeat Users', value: 15, fill: CHART_COLORS.tealLight },
 ];
 
 export function EngagementFunnelChart() {
@@ -81,9 +100,11 @@ export function EngagementFunnelChart() {
         </ResponsiveContainer>
       </div>
       <div className="flex flex-col gap-2 shrink-0 pr-2">
+        {/* The stage colour sits in a swatch: the greens fail contrast as text. */}
         {funnelData.map(d => (
           <div key={d.name} className="flex items-center gap-2">
-            <span className="font-['Cabin',sans-serif] font-bold text-[13px]" style={{ color: d.fill }}>{d.value}%</span>
+            <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: d.fill }} />
+            <span className="font-['Cabin',sans-serif] font-bold text-[13px] text-[#0a2333]">{d.value}%</span>
             <span className="font-['Cabin',sans-serif] text-[12px] text-[#62748e]">{d.name}</span>
           </div>
         ))}
@@ -159,11 +180,13 @@ export function OrdersGMVChart() {
 
 // ── Entitlement Utilization (Horizontal Bars) ────────────
 const utilizationData = [
-  { name: 'Airport Transfer', icon: '✈️', value: 64, color: CHART_COLORS.navy },
-  { name: 'Airport Transfer', icon: '🚗', value: 64, color: CHART_COLORS.navy },
-  { name: 'Fast track', icon: '🚀', value: 92, color: CHART_COLORS.teal },
-  { name: 'Wellness', icon: '💆', value: 45, color: '#f59e0b' },
-  { name: 'Wellness', icon: '🍽️', value: 76, color: CHART_COLORS.tealDark },
+  { name: 'Fitness', value: 7.7, color: CHART_COLORS.teal },
+  { name: 'Esim', value: 0, color: CHART_COLORS.teal },
+  { name: 'Hotel', value: 0, color: CHART_COLORS.teal },
+  { name: 'Limo', value: 0, color: CHART_COLORS.teal },
+  { name: 'Local Offer', value: 0, color: CHART_COLORS.teal },
+  { name: 'Lounge', value: 0, color: CHART_COLORS.teal },
+  { name: 'Unknown', value: 0, color: CHART_COLORS.teal },
 ];
 
 export function EntitlementUtilizationChart() {
@@ -194,20 +217,13 @@ export function EntitlementValueChart() {
 }
 
 // ── Revenue Trend (Area Chart) ───────────────────────────
-const revenueTrendData = [
-  { month: 'Jan', revenue: 32000 },
-  { month: 'Feb', revenue: 38000 },
-  { month: 'Mar', revenue: 45000 },
-  { month: 'Apr', revenue: 42000 },
-  { month: 'May', revenue: 52000 },
-  { month: 'Jun', revenue: 58000 },
-];
-
 export function RevenueTrendChart() {
+  const range = useDateRange();
+  const grain = useGrain();
   return (
     <SimpleAreaChart
-      data={revenueTrendData}
-      xKey="month"
+      data={revenueTrendSeries(range, grain)}
+      xKey="label"
       dataKey="revenue"
       name="Revenue"
       yFormatter={v => `$${(v / 1000).toFixed(0)}k`}
@@ -217,11 +233,207 @@ export function RevenueTrendChart() {
 }
 
 // ── Chart Resolver ───────────────────────────────────────
+// Daily Active Users — the line ends on the figure the DAU card shows.
+export function DailyActiveUsersChart() {
+  const range = useDateRange();
+  const grain = useGrain();
+  const dau = ALL_WIDGETS.find(w => w.id === 'w-dau-engagement');
+  const data = dau ? kpiTrendSeries(dau, range, grain) : [];
+  return (
+    <SimpleLineChart
+      data={data}
+      xKey="label"
+      lines={[{ dataKey: 'value', name: 'DAU', color: CHART_COLORS.navy }]}
+      showLegend
+    />
+  );
+}
+
+// Transaction revenue, split the way the orders chart splits volume.
+export function TransactionRevenueChart() {
+  const range = useDateRange();
+  const grain = useGrain();
+  const money = (v: number) => (v >= 1000 ? `£${(v / 1000).toFixed(0)}k` : `£${v}`);
+  return (
+    <SimpleBarChart
+      data={transactionRevenueSeries(range, grain)}
+      xKey="label"
+      bars={[
+        { dataKey: 'entitlement', name: 'Entitlement Redemptions', fill: CHART_COLORS.teal, stackId: 'revenue' },
+        { dataKey: 'purchased', name: 'Purchased Orders', fill: CHART_COLORS.navy, stackId: 'revenue' },
+      ]}
+      height={260}
+      yFormatter={money}
+      valueFormatter={money}
+    />
+  );
+}
+
+// ── Supply ───────────────────────────────────────────────
+// Spend figures are shared by the charts and the rankings table below them.
+const money = (v: number) => `£${v.toLocaleString()}`;
+
+const TOP_DESTINATIONS = [
+  { name: 'São Paulo', value: 184_200 },
+  { name: 'London', value: 142_800 },
+  { name: 'Hong Kong', value: 119_400 },
+  { name: 'Madrid', value: 96_300 },
+  { name: 'Rio de Janeiro', value: 88_700 },
+  { name: 'Singapore', value: 74_500 },
+  { name: 'Porto Alegre', value: 61_200 },
+  { name: 'Curitiba', value: 54_800 },
+  { name: 'Florianópolis', value: 41_300 },
+  { name: 'Recife', value: 32_900 },
+];
+
+export const TOP_SUPPLIERS = [
+  { name: 'Bounce Inc.', orders: 199, value: 212_400 },
+  { name: 'Mundi Executive Transfers', orders: 114, value: 168_900 },
+  { name: 'Agoda', orders: 114, value: 141_600 },
+  { name: 'Movida Participações S/A', orders: 62, value: 97_300 },
+  { name: 'Esim-go', orders: 56, value: 64_800 },
+  { name: 'Hubconn Inovação', orders: 48, value: 52_100 },
+  { name: 'Boddy', orders: 41, value: 44_700 },
+  { name: 'Fit America Bar', orders: 33, value: 31_500 },
+  { name: 'Tiqets International B.V.', orders: 27, value: 26_300 },
+  { name: 'Proxy Media Comunicação', orders: 21, value: 18_900 },
+];
+
+const ORIGIN_CITIES = [
+  { name: 'São Paulo', value: 216 },
+  { name: 'Singapore', value: 19 },
+  { name: 'Rio de Janeiro', value: 17 },
+  { name: 'Manaus', value: 8 },
+  { name: 'London', value: 6 },
+  { name: 'Paris', value: 6 },
+  { name: 'Porto Alegre', value: 3 },
+  { name: 'San Juan', value: 3 },
+  { name: 'Bangkok', value: 2 },
+  { name: 'Belém', value: 2 },
+  { name: 'Buenos Aires', value: 2 },
+  { name: 'Curitiba', value: 2 },
+];
+
+const CATEGORY_MIX = [
+  { name: 'Airport Lounge', orders: 1240, spend: 486_000, color: CHART_COLORS.navy },
+  { name: 'Airport Transfer', orders: 860, spend: 312_400, color: CHART_COLORS.deepTeal },
+  { name: 'Fast Track', orders: 540, spend: 168_900, color: CHART_COLORS.teal },
+  { name: 'Dining', orders: 410, spend: 96_200, color: CHART_COLORS.mint },
+  { name: 'eSIM', orders: 280, spend: 42_800, color: CHART_COLORS.tealLight },
+];
+
+export function TopDestinationsChart() {
+  const max = Math.max(...TOP_DESTINATIONS.map(d => d.value));
+  return (
+    <HorizontalBars
+      data={TOP_DESTINATIONS.map(d => ({ ...d, color: CHART_COLORS.teal }))}
+      max={max}
+      format={money}
+      valueWidth={64}
+    />
+  );
+}
+
+export function TopSuppliersChart() {
+  const max = Math.max(...TOP_SUPPLIERS.map(d => d.value));
+  return (
+    <HorizontalBars
+      data={TOP_SUPPLIERS.map(d => ({ name: d.name, value: d.value, color: CHART_COLORS.teal }))}
+      max={max}
+      format={money}
+      labelWidth={150}
+      valueWidth={64}
+    />
+  );
+}
+
+export function OriginCitiesChart() {
+  const max = Math.max(...ORIGIN_CITIES.map(d => d.value));
+  return (
+    <HorizontalBars
+      data={ORIGIN_CITIES.map(d => ({ ...d, color: CHART_COLORS.teal }))}
+      max={max}
+      format={v => String(v)}
+      valueWidth={48}
+    />
+  );
+}
+
+export function CategoryMixByOrdersChart() {
+  return <DonutChart data={CATEGORY_MIX.map(c => ({ name: c.name, value: c.orders, color: c.color }))} />;
+}
+
+export function CategoryMixBySpendChart() {
+  return <DonutChart data={CATEGORY_MIX.map(c => ({ name: c.name, value: c.spend, color: c.color }))} />;
+}
+
+// ── Channel performance ──────────────────────────────────
+// Volume and SLA live on very different scales, so each gets its own axis —
+// otherwise the SLA bars are invisible next to order volume.
+export const CHANNEL_PERFORMANCE = [
+  { channel: 'Web portal', volume: 1490, sla: 99.39, responseTime: '2 min' },
+  { channel: 'Mobile app', volume: 1120, sla: 98.10, responseTime: '3 min' },
+  { channel: 'Partner API', volume: 860, sla: 94.20, responseTime: '4 min' },
+  { channel: 'Eleva Beyond', volume: 76, sla: 47.37, responseTime: '2 min' },
+];
+
+export function ChannelComparisonChart() {
+  return (
+    <ResponsiveContainer width="100%" height={230}>
+      <ComposedChart data={CHANNEL_PERFORMANCE}>
+        <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
+        {/* interval 0 keeps every channel labelled; the slight angle stops the
+            four names colliding in a half-width widget. */}
+        <XAxis
+          dataKey="channel"
+          interval={0}
+          angle={-20}
+          textAnchor="end"
+          height={48}
+          tick={{ ...CHART_FONT, fontSize: 10 }}
+          axisLine={false}
+          tickLine={false}
+        />
+        <YAxis yAxisId="volume" tick={CHART_FONT} axisLine={false} tickLine={false} />
+        <YAxis yAxisId="sla" orientation="right" domain={[0, 100]} unit="%" tick={CHART_FONT} axisLine={false} tickLine={false} />
+        <Tooltip {...TOOLTIP_STYLE} />
+        <Legend {...LEGEND_STYLE} />
+        <Bar yAxisId="volume" dataKey="volume" name="Volume" fill={CHART_COLORS.navy} barSize={24} radius={[4, 4, 0, 0]} />
+        <Bar yAxisId="sla" dataKey="sla" name="SLA %" fill={CHART_COLORS.teal} barSize={24} radius={[4, 4, 0, 0]} />
+      </ComposedChart>
+    </ResponsiveContainer>
+  );
+}
+
+export function SlaByChannelChart() {
+  return (
+    <HorizontalBars
+      data={CHANNEL_PERFORMANCE.map(c => ({
+        name: c.channel,
+        value: c.sla,
+        color: c.sla >= 95 ? CHART_COLORS.teal : c.sla >= 85 ? '#f59e0b' : '#d4183d',
+      }))}
+    />
+  );
+}
+
 export function getChartForWidget(widgetId: string): React.ReactNode | null {
   switch (widgetId) {
     case 'w-order-breakdown': return <OrderBreakdownChart />;
+    case 'w-program-reach': return <ProgramReachChart />;
+    case 'w-user-activity': return <UserActivityChart />;
+    case 'w-channel-distribution': return <ChannelDistributionChart />;
     case 'w-orders-by-category': return <OrdersGMVChart />;
     case 'w-engagement-funnel': return <EngagementFunnelChart />;
+    case 'w-dau-trend': return <DailyActiveUsersChart />;
+    case 'w-transaction-revenue-trend': return <TransactionRevenueChart />;
+    case 'w-top-destinations': return <TopDestinationsChart />;
+    case 'w-top-suppliers': return <TopSuppliersChart />;
+    case 'w-category-mix-orders': return <CategoryMixByOrdersChart />;
+    case 'w-category-mix-spend': return <CategoryMixBySpendChart />;
+    case 'w-origin-cities': return <OriginCitiesChart />;
+    case 'w-channel-comparison': return <ChannelComparisonChart />;
+    case 'w-sla-by-channel': return <SlaByChannelChart />;
     case 'w-revenue-trend': return <RevenueTrendChart />;
     case 'w-revenue-by-channel': return <ChannelDistributionChart />;
     case 'w-cost-breakdown': return <BudgetVsActualChart />;

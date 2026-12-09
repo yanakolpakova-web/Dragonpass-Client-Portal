@@ -23,14 +23,16 @@ function DashboardInner({ setup, children }: { setup?: (dispatch: Function) => v
       <TopBar />
       <div className="flex flex-1 overflow-hidden">
         <IconNav activeView="analytics" onNavigate={() => {}} />
-        {state.sidebarView === 'navigation' && <Sidebar />}
-        {state.sidebarView === 'widget-library' && <WidgetLibrary />}
-        <div className="flex-1 flex flex-col overflow-hidden">
-          <div className="flex-1 flex flex-col overflow-hidden w-full max-w-[1440px] mx-auto">
-            <DashboardToolbar />
-            <div className="flex-1 overflow-auto relative">
-              {children}
-              <DashboardCanvas />
+        <div className="flex flex-1 overflow-hidden">
+          {state.sidebarView === 'navigation' && <Sidebar />}
+          {state.sidebarView === 'widget-library' && <WidgetLibrary />}
+          <div className="flex-1 flex flex-col overflow-hidden">
+            <div className="flex-1 flex flex-col overflow-hidden w-full max-w-[1440px] mx-auto">
+              <DashboardToolbar />
+              <div className="flex-1 overflow-auto relative">
+                {children}
+                <DashboardCanvas />
+              </div>
             </div>
           </div>
         </div>

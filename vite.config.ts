@@ -18,6 +18,21 @@ export default defineConfig({
     },
   },
 
+  // Three entries, all sharing every component so none can drift from the
+  // others: the prototype, the build a usability-test participant opens
+  // (usertest.html → src/usertest/), and the printable deck of a Dev Docs tab
+  // (deck.html?tab=<id> → src/deck/), which renders each frame at its true
+  // 1440x900 instead of scaling it to fit a viewport.
+  build: {
+    rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, 'index.html'),
+        usertest: path.resolve(__dirname, 'usertest.html'),
+        deck: path.resolve(__dirname, 'deck.html'),
+      },
+    },
+  },
+
   // File types to support raw imports. Never add .css, .tsx, or .ts files to this.
   assetsInclude: ['**/*.svg', '**/*.csv'],
 })

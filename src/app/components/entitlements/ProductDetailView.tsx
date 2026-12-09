@@ -23,7 +23,7 @@ interface ProductDetailViewProps {
   backLabel?: string;
 }
 
-export function ProductDetailView({ slug, onBack, backLabel = 'Back to Categories' }: ProductDetailViewProps) {
+export function ProductDetailView({ slug, onBack, backLabel = 'Back to Product Modules' }: ProductDetailViewProps) {
   const product = CATALOG_PRODUCTS.find(p => p.slug === slug);
   if (!product) return null;
 
@@ -31,7 +31,7 @@ export function ProductDetailView({ slug, onBack, backLabel = 'Back to Categorie
 
   return (
     <div className="flex-1 overflow-auto">
-      <div className="max-w-3xl mx-auto px-8 py-6">
+      <div className="max-w-3xl mx-auto px-6 py-6">
         {/* Back link */}
         <Button variant="text" onClick={onBack} className="mb-6">
           <ArrowLeft size={14} />
@@ -129,7 +129,7 @@ export function ProductDetailView({ slug, onBack, backLabel = 'Back to Categorie
           {product.clientStatus === 'requested' && (
             <button
               disabled
-              className="px-4 py-2.5 rounded-lg bg-[#D97706]/20 text-[#92400E] font-['Cabin',sans-serif] font-medium text-[13px] cursor-not-allowed opacity-70"
+              className="px-4 py-2.5 rounded-lg bg-[#D97706]/20 text-[#92400E] font-['Cabin',sans-serif] font-medium text-[13px] cursor-not-allowed opacity-50"
             >
               Requested — Pending Review
             </button>

@@ -19,8 +19,8 @@ function SettingsShell({ env = 'test' as const, children }: { env?: 'test' | 'pr
             <Tabs value="developers">
               <TabsList className="bg-transparent h-auto border-b border-[#e5e7eb] rounded-none w-full justify-start gap-0 p-0 -mb-px">
                 {[
-                  { value: 'products', label: 'Products' },
-                  { value: 'categories', label: 'Categories' },
+                  { value: 'channels', label: 'Channels' },
+                  { value: 'modules', label: 'Product Modules' },
                   { value: 'team', label: 'Team' },
                   { value: 'developers', label: 'Developers' },
                   { value: 'general', label: 'General' },
@@ -143,7 +143,7 @@ function ProductionAccessState({ status }: { status: 'not_requested' | 'pending'
         <div className="flex-1">
           <h4 className="font-['Cabin',sans-serif] font-semibold text-[15px] text-[#92400E] mb-1">Production access requested</h4>
           <p className="font-['Cabin',sans-serif] text-[13px] text-[#92400E]/80 mb-4">Requested on 23 Mar 2026. Your account manager will reach out within 1–2 business days.</p>
-          <button disabled className="bg-[#FEF3C7] text-[#92400E] rounded-lg px-4 py-2 font-['Cabin',sans-serif] font-medium text-[13px] opacity-60 cursor-not-allowed">
+          <button disabled className="bg-[#FEF3C7] text-[#92400E] rounded-lg px-4 py-2 font-['Cabin',sans-serif] font-medium text-[13px] opacity-50 cursor-not-allowed">
             Pending Review
           </button>
         </div>

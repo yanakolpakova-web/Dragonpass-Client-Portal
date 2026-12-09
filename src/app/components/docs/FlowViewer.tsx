@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Frame } from './types';
 import { FrameViewport } from './FrameViewport';
+import { CONTROL_BASE } from '../shared/fieldStyles';
 
 interface FlowViewerProps {
   frames: Frame[];
@@ -106,7 +107,7 @@ export function FlowViewer({ frames }: FlowViewerProps) {
             <button
               onClick={goPrev}
               disabled={activeIndex === 0}
-              className="cursor-pointer w-8 h-8 flex items-center justify-center rounded-lg border border-[#e5e7eb] hover:bg-[#f9fafb] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+              className={`${CONTROL_BASE} cursor-pointer w-8 h-8 flex items-center justify-center rounded-lg disabled:opacity-50`}
             >
               <ChevronLeft size={14} />
             </button>
@@ -116,7 +117,7 @@ export function FlowViewer({ frames }: FlowViewerProps) {
             <button
               onClick={goNext}
               disabled={activeIndex === frames.length - 1}
-              className="cursor-pointer w-8 h-8 flex items-center justify-center rounded-lg border border-[#e5e7eb] hover:bg-[#f9fafb] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+              className={`${CONTROL_BASE} cursor-pointer w-8 h-8 flex items-center justify-center rounded-lg disabled:opacity-50`}
             >
               <ChevronRight size={14} />
             </button>

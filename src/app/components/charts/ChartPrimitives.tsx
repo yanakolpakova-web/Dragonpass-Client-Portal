@@ -10,6 +10,7 @@ export const CHART_COLORS = {
   teal: '#34d399',
   tealLight: '#a7f3d0',
   tealDark: '#065f46',
+  deepTeal: '#104e64',
   slate: '#62748e',
   mint: '#6ee7b7',
   dark: '#152c3c',
@@ -47,7 +48,7 @@ export function SimpleBarChart({
     <ResponsiveContainer width="100%" height={height}>
       <BarChart data={data} barGap={barGap} barSize={barSize}>
         {showGrid && <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />}
-        <XAxis dataKey={xKey} tick={CHART_FONT} axisLine={false} tickLine={false} />
+        <XAxis dataKey={xKey} tick={CHART_FONT} axisLine={false} tickLine={false} interval="preserveStartEnd" minTickGap={16} />
         <YAxis tick={CHART_FONT} axisLine={false} tickLine={false} tickFormatter={yFormatter} />
         <Tooltip {...TOOLTIP_STYLE} formatter={valueFormatter ? ((v: number) => valueFormatter(v)) : undefined} />
         {showLegend && <Legend {...LEGEND_STYLE} />}
@@ -132,7 +133,7 @@ export function SimpleLineChart({
     <ResponsiveContainer width="100%" height={height}>
       <LineChart data={data}>
         <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
-        <XAxis dataKey={xKey} tick={CHART_FONT} axisLine={false} tickLine={false} />
+        <XAxis dataKey={xKey} tick={CHART_FONT} axisLine={false} tickLine={false} interval="preserveStartEnd" minTickGap={16} />
         <YAxis tick={CHART_FONT} axisLine={false} tickLine={false} />
         <Tooltip {...TOOLTIP_STYLE} />
         {showLegend && <Legend {...LEGEND_STYLE} />}
@@ -173,7 +174,7 @@ export function SimpleAreaChart({
     <ResponsiveContainer width="100%" height={height}>
       <AreaChart data={data}>
         <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
-        <XAxis dataKey={xKey} tick={CHART_FONT} axisLine={false} tickLine={false} />
+        <XAxis dataKey={xKey} tick={CHART_FONT} axisLine={false} tickLine={false} interval="preserveStartEnd" minTickGap={16} />
         <YAxis tick={CHART_FONT} axisLine={false} tickLine={false} tickFormatter={yFormatter} />
         <Tooltip {...TOOLTIP_STYLE} formatter={valueFormatter ? ((v: number) => valueFormatter(v)) : undefined} />
         <defs>
@@ -243,20 +244,45 @@ interface ProgressBarItem {
 }
 
 interface HorizontalBarsProps {
-  data: ProgressBarItem[];
+  data: { name: string; value: number; color: string; icon?: string }[];
+  /** Largest value on the scale; omit for percentages. */
+  max?: number;
+  format?: (v: number) => string;
+  labelWidth?: number;
+  valueWidth?: number;
 }
 
-export function HorizontalBars({ data }: HorizontalBarsProps) {
+/**
+ * Values are percentages by default. Pass `max` to plot counts or money, where
+ * the bar is drawn relative to the largest value, and `format` for the label.
+ */
+export function HorizontalBars({ data, max, format, labelWidth = 120, valueWidth = 42 }: HorizontalBarsProps) {
+  const ceiling = max ?? 100;
+  const label = format ?? ((v: number) => `${v.toFixed(1)}%`);
   return (
     <div className="flex flex-col gap-3">
       {data.map((item, i) => (
         <div key={i} className="flex items-center gap-3">
           {item.icon && <span className="text-[14px] w-5 text-center shrink-0">{item.icon}</span>}
-          <span className="font-['Cabin',sans-serif] text-[13px] text-[#0a2333] w-[120px] shrink-0">{item.name}</span>
+          <span
+            className="font-['Cabin',sans-serif] text-[13px] text-[#0a2333] shrink-0 truncate"
+            style={{ width: labelWidth }}
+            title={item.name}
+          >
+            {item.name}
+          </span>
           <div className="flex-1 h-3 bg-[#f1f5f9] rounded-full overflow-hidden">
-            <div className="h-full rounded-full" style={{ width: `${item.value}%`, backgroundColor: item.color }} />
+            <div
+              className="h-full rounded-full"
+              style={{ width: `${ceiling ? Math.min(100, (item.value / ceiling) * 100) : 0}%`, backgroundColor: item.color }}
+            />
           </div>
-          <span className="font-['Cabin',sans-serif] font-medium text-[13px] text-[#0a2333] w-[36px] text-right shrink-0">{item.value}%</span>
+          <span
+            className="font-['Cabin',sans-serif] font-medium text-[13px] text-[#0a2333] text-right shrink-0"
+            style={{ width: valueWidth }}
+          >
+            {label(item.value)}
+          </span>
         </div>
       ))}
     </div>
