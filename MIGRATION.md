@@ -8,7 +8,19 @@ this file and pick up where the last one stopped.
 prototype as it stood before any of this. `git switch before-ant-migration` to
 look at it, `git switch yana` to come back.
 **Rule:** nothing is pushed, merged or published without Yana saying so.
-`ant-design` is local only — not on GitHub yet.
+
+**Published since 23 Dec 2026** (D196), from `main` on GitHub:
+
+| Address | What it is |
+|---|---|
+| https://yanakolpakova-web.github.io/Dragonpass-Client-Portal/ | the prototype, current version |
+| …/before/ | the prototype of 24 September, tag `before-ant-design`. September on purpose, not the last version before Ant (Yana, 23 Dec) |
+| …/storybook/ | Storybook |
+
+The repository is public, so the **local** `ant-design` is never pushed: it and
+its history carry `tasks/`. What goes out is the local branch `github` — the
+same tree without the working documents — to both `ant-design` and `main` on
+GitHub. A push to `main` publishes all three addresses.
 
 ---
 
@@ -33,7 +45,13 @@ What is still Tailwind: every layout and every colour written as a utility in a
 and goes when they do. Decisions D1–D43 are in `decisions.md`; the measured
 comparison is `migration/compare.html`.
 
-Not ported, deferred by Yana: the charts, and the dashboard builder's canvas.
+The two things once deferred are done as far as they go:
+
+- **The charts stay on Recharts** — Ant has none. Their colours are the `chart`
+  tokens (D143, D185), with no hex left in `charts/`
+- **The builder's canvas and widget library keep their own drag and layout** —
+  Ant has nothing for either. What they hold is shared: `DropZone` (D142),
+  `Table`, `Pagination`, `Badge`, `IconButton`, `SearchInput`
 
 ---
 
@@ -142,13 +160,13 @@ built from.
 always equal. **Colour:** 68 values become 45 tokens, named after the product.
 **Palette:** nine scales, eight Tailwind v4 plus Emerald v3 for the brand accent.
 
-### Deferred by Yana, deliberately
+### Deferred on 9 Dec, all three since closed
 
-- **Charts.** `CHART_COLORS` untouched. Three of its nine are emerald-200/300/800
-  exactly, so the family is already in the palette when this comes back.
-- **The dashboard builder**, including the widget drop-zone fill.
-- **Badges in tables becoming plain text** on Orders and Settings · Team. This is
-  structural, not theme work — Stage 3 or later.
+- **Charts — done.** On the `chart` tokens (D143, D185).
+- **The dashboard builder — done**, including the widget drop-zone fill:
+  `DropZone` (D142).
+- **Badges in tables becoming plain text — settled.** The benefit on Orders is
+  text (D113); a role on Settings · Team stays a neutral badge (D138).
 
 ### One small thing never explicitly confirmed
 
@@ -160,9 +178,8 @@ change at all.
 
 **E. How to reach the paywall state** — see above.
 
-**F. Charts.** Ant has no chart components. Either `@ant-design/charts` (a rewrite
-of 2 files, ~740 lines) or keep Recharts and feed it theme colours. See
-`migration/component-map.md`.
+**F. Charts — settled.** Ant has no chart components, so Recharts stays and reads
+the `chart` tokens (D143, D185).
 
 **G. Review cadence for Stages 2 and 3** — decided at the end of Stage 1, per the
 brief. If Yana reviews everything at the end, Stages 2 and 3 run without stopping,

@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 /** Change the title and the line under it. */
 export const Playground: Story = {
   args: {
-    icon: <Tray size={20} />,
+    icon: <Tray size={28} className="text-[color:var(--text-tertiary)]" />,
     title: 'No uploads yet',
     description: 'Upload a user list and the batches you send will appear here.',
   },
@@ -24,7 +24,7 @@ export const Playground: Story = {
 
 export const Default: Story = {
   args: {
-    icon: <Tray size={20} />,
+    icon: <Tray size={28} className="text-[color:var(--text-tertiary)]" />,
     title: 'No uploads yet',
     description: 'Upload a user list and the batches you send will appear here.',
   },

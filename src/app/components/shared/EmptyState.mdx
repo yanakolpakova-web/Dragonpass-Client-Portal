@@ -10,24 +10,23 @@ What a table, list or panel shows when it has nothing in it yet.
 
 <Canvas of={EmptyStateStories.WithAction} />
 
-## Open: empty vs. filtered-to-nothing
+## Nothing yet, or nothing matches
 
-**Not decided — this is an open question, not a rule.** The component has
-one shape today and the product uses it for both situations, which are not the
-same thing:
+Two situations that look alike and are not. One component draws both on a list
+of cards; a table answers the second one itself (D193).
 
-| | Would say | Would offer |
+| | On a table | On a list of cards |
 |---|---|---|
-| **Nothing yet** | *No uploads yet* | the action that would fill it — Upload user list |
-| **Nothing matches** | *No orders match these filters* | Clear all |
+| **Nothing yet** — *No uploads yet* | `EmptyState` in the table's place, with the action that would fill it, if there is one | `EmptyState`, with the action that would fill it, if there is one |
+| **Nothing matches** — *No orders match the current filters* | one line inside the table, its `empty` prop; the header stays | `EmptyState` that says to adjust the search or the filter, and **no action** |
 
-Offering "Upload user list" to someone who has 4,000 uploads and a filter typo
-is the failure a distinction here would prevent. Whether that is worth a second
-variant has not been decided.
+Never offer the filling action to a filter that matched nothing: "Upload user
+list" is the wrong answer for someone with 4,000 uploads and a typo in the
+search.
 
 ## Anatomy
 
-A 64px circle in <Token name="surface.tile" /> holding a 20px icon, a 20px
+A 64px circle in <Token name="surface.tile" /> holding a 28px icon, a 20px
 bold title in <Token name="text.primary" />, a 14px description in
 <Token name="text.tertiary" />, and at most one action.
 
