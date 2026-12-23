@@ -19,10 +19,11 @@ export type PaidState =
 // — Free / Subscription / Enterprise — never reach the tenant.
 export type PaidLevel = 'pro' | 'addon';
 
-// What the control wears. 'lock' means lock *and* badge, per the badge
-// attachment's specimen — §5.5's "a lock instead of the PRO badge" described
-// the Export Management nav row, which no longer carries a mark at all.
-export type PaidMarkKind = 'badge' | 'lock' | 'none';
+// What the control wears. Two values, since Yasin settled the crown on 10 Dec:
+// the badge is the tier's mark, not the state's, so it does not change shape
+// when access lapses. §5.5's "a lock instead of the PRO badge" described the
+// Export Management nav row, which no longer carries a mark at all.
+export type PaidMarkKind = 'badge' | 'none';
 
 export function markFor(state: PaidState, level: PaidLevel = 'pro'): PaidMarkKind {
   // An add-on has no lifecycle to read the state against. §3 gives PRO three
@@ -34,8 +35,7 @@ export function markFor(state: PaidState, level: PaidLevel = 'pro'): PaidMarkKin
   // Which means the badge stays on through trial and subscription alike. Read
   // without the level, a subscriber's add-on entry came out unmarked and read
   // as free — the exact opposite of what they are owed, and the one way the
-  // subscribed state could have been wrong while rendering nothing. A lock is
-  // wrong too: it says you had this and lost it, and nobody ever had it.
+  // subscribed state could have been wrong while rendering nothing.
   if (level === 'addon') return 'badge';
 
   switch (state) {
@@ -44,9 +44,12 @@ export function markFor(state: PaidState, level: PaidLevel = 'pro'): PaidMarkKin
     case 'trial':
     case 'subscribed':
       return 'none';
+    // The same badge a never-entitled tenant wears. What differs is the words
+    // behind the click, which is where the difference belongs: a glyph cannot
+    // say "you had this and it lapsed", and the paywall says it in a sentence.
     case 'trial-expired':
     case 'subscription-expired':
-      return 'lock';
+      return 'badge';
   }
 }
 

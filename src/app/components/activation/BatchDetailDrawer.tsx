@@ -1,22 +1,23 @@
 import { useEffect, useState } from 'react';
-import { Check, Loader2, AlertTriangle, Info, Download, CheckCircle2, XCircle, ChevronLeft, ChevronRight } from 'lucide-react';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '../ui/sheet';
+import { Pagination } from '../shared/Pagination';
+import { Badge } from '../shared/Badge';
+import { Info, DownloadSimple, CheckCircle, XCircle } from '@phosphor-icons/react';
+import { Drawer } from '../shared/Drawer';
+import { Alert } from '../shared/Alert';
+import { Steps, type StepState } from '../shared/Steps';
 import { Button } from '../shared/Button';
 import { SearchInput } from '../shared/SearchInput';
-import { CONTROL_BASE } from '../shared/fieldStyles';
 import { StatusPill } from './StatusPill';
 import {
   STEPS,
   RESULT_COLUMNS,
-  RESULT_TABLE_WIDTH,
   DRAWER_PAGE_SIZE,
   formatUploadTime,
   type ActivationBatch,
   type ActivationRow,
   type StepKey,
 } from './activationData';
-
-type StepState = 'done' | 'active' | 'failed' | 'pending';
+import { Table, type Column } from '../shared/Table';
 
 // AC-26 replaced the old "everything turns green at the end" rule, but AC-25's
 // sentence saying so is still in the PRD. A step that wiped out every row shows
@@ -47,84 +48,27 @@ function stepStates(batch: ActivationBatch): Record<StepKey, StepState> {
   }, {} as Record<StepKey, StepState>);
 }
 
-function StepMarker({ state }: { state: StepState }) {
-  if (state === 'done') {
-    return (
-      <span className="w-6 h-6 rounded-full bg-[#dcfce7] flex items-center justify-center shrink-0">
-        <Check size={13} className="text-[#166534]" />
-      </span>
-    );
-  }
-  if (state === 'active') {
-    return (
-      <span className="w-6 h-6 rounded-full bg-[#dbeafe] flex items-center justify-center shrink-0">
-        <Loader2 size={13} className="text-[#1e40af] animate-spin" />
-      </span>
-    );
-  }
-  if (state === 'failed') {
-    return (
-      <span className="w-6 h-6 rounded-full bg-[#fee2e2] flex items-center justify-center shrink-0">
-        <AlertTriangle size={12} className="text-[#991b1b]" />
-      </span>
-    );
-  }
-  return <span className="w-6 h-6 rounded-full bg-[#f3f4f6] border border-[#e5e7eb] shrink-0" />;
-}
-
-function Stepper({ batch }: { batch: ActivationBatch }) {
-  const states = stepStates(batch);
-  return (
-    <div className="flex items-start">
-      {STEPS.map((step, i) => {
-        const state = states[step.key];
-        return (
-          <div key={step.key} className="flex-1 flex items-start gap-2 min-w-0">
-            <div className="flex flex-col items-center shrink-0">
-              <StepMarker state={state} />
-            </div>
-            <div className="min-w-0 flex-1">
-              <div
-                className={`font-['Cabin',sans-serif] text-[12px] leading-tight ${
-                  state === 'pending' ? 'text-[#9ca3af]' : state === 'failed' ? 'text-[#991b1b] font-medium' : 'text-[#0a2333] font-medium'
-                }`}
-              >
-                {step.label}
-              </div>
-            </div>
-            {i < STEPS.length - 1 && <div className="h-px flex-1 bg-[#e5e7eb] mt-3 mx-1 min-w-[12px]" />}
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
 function RowStatusCell({ row }: { row: ActivationRow }) {
   return row.rowStatus === 'valid' ? (
-    <span className="inline-flex items-center gap-1 font-['Cabin',sans-serif] text-[12px] text-[#166534]">
-      <CheckCircle2 size={12} />
+    <span className="flex items-center gap-1.5 text-[color:var(--status-success-text)]">
+      <CheckCircle size={14} />
       Valid
     </span>
   ) : (
-    <span className="inline-flex items-center gap-1 font-['Cabin',sans-serif] text-[12px] text-[#991b1b]">
-      <XCircle size={12} />
+    <span className="flex items-center gap-1.5 text-[color:var(--status-error-text)]">
+      <XCircle size={14} />
       Failed
     </span>
   );
 }
 
 function EmailTriggeredCell({ row }: { row: ActivationRow }) {
-  if (row.emailTriggered === 'none') return <span className="text-[#9ca3af] text-[12px]">—</span>;
+  if (row.emailTriggered === 'none') return <span className="text-[color:var(--text-tertiary)]">—</span>;
   const triggered = row.emailTriggered === 'triggered';
   return (
-    <span
-      className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-['Cabin',sans-serif] ${
-        triggered ? 'bg-[#dcfce7] text-[#166534]' : 'bg-[#fee2e2] text-[#991b1b]'
-      }`}
-    >
+    <Badge tone={triggered ? 'success' : 'error'}>
       {triggered ? 'Triggered' : 'Trigger Failed'}
-    </span>
+    </Badge>
   );
 }
 
@@ -132,18 +76,23 @@ function cell(row: ActivationRow, key: keyof ActivationRow) {
   if (key === 'rowStatus') return <RowStatusCell row={row} />;
   if (key === 'emailTriggered') return <EmailTriggeredCell row={row} />;
   const value = row[key];
-  if (!value) return <span className="text-[#9ca3af] text-[12px]">—</span>;
+  if (!value) return <span className="text-[color:var(--text-tertiary)]">—</span>;
   return (
     <span
-      className={`font-['Cabin',sans-serif] text-[12px] truncate block ${
-        key === 'failureReason' ? 'text-[#dc2626]' : 'text-[#0a2333]'
-      }`}
+      className={`truncate block ${key === 'failureReason' ? 'text-[color:var(--status-error-text)]' : ''}`}
       title={String(value)}
     >
       {value}
     </span>
   );
 }
+
+// The first and the last carry the row's own 16px, on top of their width.
+const COLUMNS: Column<ActivationRow>[] = RESULT_COLUMNS.map((col, i) => ({
+  title: col.label,
+  width: col.px + (i === 0 || i === RESULT_COLUMNS.length - 1 ? 16 : 0),
+  cell: row => <div className="pr-3">{cell(row, col.key)}</div>,
+}));
 
 interface BatchDetailDrawerProps {
   batch: ActivationBatch | null;
@@ -163,6 +112,7 @@ export function BatchDetailDrawer({ batch, onClose, onDownload }: BatchDetailDra
   if (!batch) return null;
 
   const processing = batch.status === 'processing';
+  const states = stepStates(batch);
   const rows = search.trim()
     ? batch.failedSample.filter(r => r.email.toLowerCase().includes(search.toLowerCase().trim()))
     : batch.failedSample;
@@ -171,53 +121,55 @@ export function BatchDetailDrawer({ batch, onClose, onDownload }: BatchDetailDra
   const visible = rows.slice(current * DRAWER_PAGE_SIZE, (current + 1) * DRAWER_PAGE_SIZE);
 
   return (
-    <Sheet open={batch !== null} onOpenChange={o => !o && onClose()}>
-      <SheetContent side="right" className="w-[920px] sm:max-w-[920px] p-0 overflow-y-auto">
-        <SheetHeader className="p-5 border-b border-[#e5e7eb]">
+    <Drawer
+      open={batch !== null}
+      onClose={onClose}
+      width={920}
+      header={
+        <div className="flex flex-col gap-1.5">
           <div className="flex items-center gap-3">
-            <SheetTitle className="font-['Cabin',sans-serif] font-bold text-[16px] text-[#0a2333] truncate">
+            <span className="font-bold text-[16px] text-[color:var(--text-primary)] truncate">
               {batch.fileName}
-            </SheetTitle>
+            </span>
             <StatusPill status={batch.status} />
           </div>
-          <SheetDescription className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282]">
+          <div className="font-normal text-[12px] text-[color:var(--text-tertiary)]">
             Uploaded by {batch.createdBy} · {formatUploadTime(batch.uploadedAt)} ·{' '}
             {batch.totalRows.toLocaleString('en-GB')} rows
-          </SheetDescription>
-        </SheetHeader>
+          </div>
+        </div>
+      }
+    >
 
         <div className="p-5">
-          <Stepper batch={batch} />
+          <Steps items={STEPS.map(step => ({ title: step.label, state: states[step.key] }))} />
 
-          <div className="mt-5 flex items-start gap-2 rounded-xl bg-[#eff6ff] border border-[#bedbff] px-4 py-3">
-            <Info size={14} className="text-[#1447e6] shrink-0 mt-0.5" />
-            <p className="font-['Cabin',sans-serif] text-[12px] text-[#1e40af] leading-relaxed">
-              Once the membership activation credential is generated, the system will automatically send the
-              activation email to users who have passed verification.
-            </p>
-          </div>
+          <Alert tone="info" className="mt-5">
+            Once the membership activation credential is generated, the system will automatically send the
+            activation email to users who have passed verification.
+          </Alert>
 
           {!processing && (
             <div className="mt-6">
               <div className="flex items-end justify-between gap-4 mb-3">
                 <div>
-                  <h3 className="font-['Cabin',sans-serif] font-bold text-[15px] text-[#0a2333]">Failed details</h3>
-                  <p className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282] mt-0.5">
+                  <h3 className="font-bold text-[16px] text-[color:var(--text-primary)]">Failed details</h3>
+                  <p className="text-[12px] text-[color:var(--text-tertiary)] mt-0.5">
                     Showing failed rows. Download the result file to view details for all users.
                   </p>
                 </div>
-                <Button variant="ghost" className="h-9 shrink-0" onClick={() => onDownload(batch)}>
-                  <Download size={14} />
+                <Button variant="outlined" className="shrink-0" onClick={() => onDownload(batch)}>
+                  <DownloadSimple size={14} />
                   Download result file
                 </Button>
               </div>
 
               {batch.failedSample.length === 0 ? (
-                <div className="rounded-xl border border-[#e5e7eb] bg-[#f9fafb] py-12 text-center">
-                  <div className="mx-auto w-12 h-12 rounded-full bg-[#dcfce7] flex items-center justify-center mb-3">
-                    <CheckCircle2 size={20} className="text-[#166534]" />
+                <div className="rounded-xl border border-[color:var(--border-default)] bg-[color:var(--surface-subtle)] py-12 text-center">
+                  <div className="mx-auto w-12 h-12 rounded-full bg-[color:var(--status-success-bg-default)] flex items-center justify-center mb-3">
+                    <CheckCircle size={20} className="text-[color:var(--status-success-text)]" />
                   </div>
-                  <p className="font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">No failed rows in this batch.</p>
+                  <p className="text-[14px] text-[color:var(--text-primary)]">No failed rows in this batch.</p>
                 </div>
               ) : (
                 <>
@@ -228,70 +180,28 @@ export function BatchDetailDrawer({ batch, onClose, onDownload }: BatchDetailDra
                     className="max-w-[280px] mb-3"
                   />
 
-                  <div className="rounded-xl border border-[#e5e7eb] overflow-x-auto">
-                    <div style={{ minWidth: RESULT_TABLE_WIDTH }}>
-                      <div className="flex items-center px-4 py-2.5 bg-[#f9fafb] border-b border-[#e5e7eb]">
-                        {RESULT_COLUMNS.map(col => (
-                          <div key={col.key} style={{ width: col.px }} className="shrink-0 pr-3">
-                            <span className="font-['Cabin',sans-serif] font-semibold text-[11px] text-[#6a7282] uppercase tracking-wider">
-                              {col.label}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                      {visible.length === 0 ? (
-                        <div className="px-4 py-10 text-center font-['Cabin',sans-serif] text-[13px] text-[#9ca3af]">
-                          No failed rows match your search.
-                        </div>
-                      ) : (
-                        visible.map(row => (
-                          <div
-                            key={row.id}
-                            className="flex items-center px-4 py-2.5 border-b border-[#e5e7eb] last:border-b-0 hover:bg-[#f9fafb] transition-colors"
-                          >
-                            {RESULT_COLUMNS.map(col => (
-                              <div key={col.key} style={{ width: col.px }} className="shrink-0 pr-3 min-w-0">
-                                {cell(row, col.key)}
-                              </div>
-                            ))}
-                          </div>
-                        ))
-                      )}
-                    </div>
-                  </div>
+                  <Table
+                    size="small"
+                    columns={COLUMNS}
+                    rows={visible}
+                    rowKey={row => row.id}
+                    empty="No failed rows match your search."
+                  />
 
-                  <div className="mt-3 flex items-center justify-between">
-                    <span className="font-['Cabin',sans-serif] text-[12px] text-[#9ca3af]">
-                      {rows.length.toLocaleString('en-GB')} failed row{rows.length !== 1 ? 's' : ''}
-                    </span>
-                    {pageCount > 1 && (
-                      <div className="flex items-center gap-2">
-                        <button
-                          disabled={current === 0}
-                          onClick={() => setPage(current - 1)}
-                          className={`${CONTROL_BASE} cursor-pointer w-8 h-8 flex items-center justify-center rounded-md disabled:opacity-40`}
-                        >
-                          <ChevronLeft size={14} className="text-[#45556c]" />
-                        </button>
-                        <span className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282]">
-                          Page {current + 1} of {pageCount.toLocaleString('en-GB')}
-                        </span>
-                        <button
-                          disabled={current >= pageCount - 1}
-                          onClick={() => setPage(current + 1)}
-                          className={`${CONTROL_BASE} cursor-pointer w-8 h-8 flex items-center justify-center rounded-md disabled:opacity-40`}
-                        >
-                          <ChevronRight size={14} className="text-[#45556c]" />
-                        </button>
-                      </div>
-                    )}
+                  <div className="mt-3">
+                    <Pagination
+                      page={current + 1}
+                      pageSize={DRAWER_PAGE_SIZE}
+                      total={rows.length}
+                      onChange={p => setPage(p - 1)}
+                      noun={rows.length === 1 ? 'failed row' : 'failed rows'}
+                    />
                   </div>
                 </>
               )}
             </div>
           )}
         </div>
-      </SheetContent>
-    </Sheet>
+    </Drawer>
   );
 }

@@ -10,9 +10,10 @@ import { EntitlementsEmptyState } from '../../entitlements/EntitlementsEmptyStat
 import { MOCK_ENTITLEMENTS } from '../../entitlements/mockEntitlements';
 import { Badge } from '../../shared/Badge';
 import { IconBox } from '../../shared/IconBox';
-import { Plus, Search, SlidersHorizontal, ChevronDown, Check, MoreHorizontal, Settings, Trash2, AlertTriangle, Smartphone, Sofa, Zap, Car, Heart, Pause, Play, RotateCcw } from 'lucide-react';
+import { Plus, MagnifyingGlass, FadersHorizontal, CaretDown, Check, DotsThree, Gear, Trash, Warning, Pause, Play, ArrowCounterClockwise } from '@phosphor-icons/react';
+import { productIcon } from '../../entitlements/productIcons';
 
-const iconMap: Record<string, React.ElementType> = { Smartphone, Sofa, Zap, Car, Heart };
+
 
 // -- Helpers: render parts of the Benefits page in forced states --
 
@@ -33,32 +34,32 @@ function BenefitsHeader({ search = '', children }: { search?: string; children?:
         <div className="flex items-center justify-between">
           <div>
             <div className="flex items-center gap-3 mb-0.5">
-              <h1 className="font-['Cabin',sans-serif] font-bold text-[22px] text-[#0a2333]">Benefits</h1>
+              <h1 className="font-bold text-[24px] text-[color:var(--text-primary)]">Benefits</h1>
               <TestModeBadge />
             </div>
-            <p className="font-['Cabin',sans-serif] text-[13px] text-[#6a7282]">Manage your product entitlements and service allocations</p>
+            <p className="text-[14px] text-[color:var(--text-tertiary)]">Manage your product entitlements and service allocations</p>
           </div>
-          <button className="cursor-pointer inline-flex items-center gap-1.5 bg-[#0a2333] text-white rounded-xl px-4 py-2.5 font-['Cabin',sans-serif] font-medium text-[13px]">
+          <button className="cursor-pointer inline-flex items-center gap-1.5 bg-[#0a2333] text-white rounded-xl px-4 py-2.5 font-medium text-[14px]">
             <Plus size={14} />
             Add Benefit
           </button>
         </div>
         <div className="flex items-center gap-3 mt-4">
           <div className="relative flex-1 max-w-xs">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" />
+            <MagnifyingGlass size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--text-disabled)]" />
             <input
               type="text"
               readOnly
               value={search}
               placeholder="Search benefits..."
-              className="w-full h-9 pl-8 pr-3 rounded-lg border border-[#e5e7eb] text-[13px] font-['Cabin',sans-serif] text-[#0a2333] placeholder-[#9ca3af] bg-[#f9fafb]"
+              className="w-full h-9 pl-8 pr-3 rounded-lg border border-[color:var(--border-default)] text-[14px] text-[color:var(--text-primary)] placeholder-[#90a1b9] bg-[#f8fafc]"
             />
           </div>
-          <div className="flex items-center gap-1.5 h-9 px-3 rounded-lg border border-[#e5e7eb] bg-white font-['Cabin',sans-serif] text-[13px] text-[#45556c]">
-            <SlidersHorizontal size={13} />
+          <div className="flex items-center gap-1.5 h-9 px-3 rounded-lg border border-[color:var(--border-default)] bg-white text-[14px] text-[color:var(--text-secondary)]">
+            <FadersHorizontal size={13} />
             <span>Sort:</span>
-            <span className="text-[#0a2333] font-medium">Name</span>
-            <ChevronDown size={12} className="text-[#9ca3af]" />
+            <span className="text-[color:var(--text-primary)] font-medium">Name</span>
+            <CaretDown size={12} className="text-[color:var(--text-disabled)]" />
           </div>
         </div>
       </div>
@@ -83,13 +84,13 @@ function CardGrid({ entitlements, onManage }: { entitlements: typeof MOCK_ENTITL
 function SortDropdownOpen() {
   return (
     <div className="relative inline-block">
-      <div className="flex items-center gap-1.5 h-9 px-3 rounded-lg border border-[#0a2333] bg-white font-['Cabin',sans-serif] text-[13px] text-[#45556c] ring-1 ring-[#0a2333]/10">
-        <SlidersHorizontal size={13} />
+      <div className="flex items-center gap-1.5 h-9 px-3 rounded-lg border border-[#0a2333] bg-white text-[14px] text-[color:var(--text-secondary)] ring-1 ring-[color:var(--effect-focus-ring)]">
+        <FadersHorizontal size={13} />
         <span>Sort:</span>
-        <span className="text-[#0a2333] font-medium">Name</span>
-        <ChevronDown size={12} className="text-[#9ca3af]" />
+        <span className="text-[color:var(--text-primary)] font-medium">Name</span>
+        <CaretDown size={12} className="text-[color:var(--text-disabled)]" />
       </div>
-      <div className="absolute left-0 top-10 z-20 w-40 bg-white border border-[#e5e7eb] rounded-xl shadow-lg py-1 overflow-hidden">
+      <div className="absolute left-0 top-10 z-20 w-40 bg-white border border-[color:var(--border-default)] rounded-xl shadow-lg py-1 overflow-hidden">
         {[
           { value: 'name', label: 'Name', active: true },
           { value: 'usage', label: 'Usage %', active: false },
@@ -97,10 +98,10 @@ function SortDropdownOpen() {
         ].map(opt => (
           <div
             key={opt.value}
-            className={`w-full flex items-center justify-between px-3 py-2 font-['Cabin',sans-serif] text-[13px] text-[#0a2333] ${opt.active ? 'bg-[#f9fafb]' : ''}`}
+            className={`w-full flex items-center justify-between px-3 py-2 text-[14px] text-[color:var(--text-primary)] ${opt.active ? 'bg-[#f8fafc]' : ''}`}
           >
             {opt.label}
-            {opt.active && <Check size={12} className="text-[#0a2333]" />}
+            {opt.active && <Check size={12} className="text-[color:var(--text-primary)]" />}
           </div>
         ))}
       </div>
@@ -111,31 +112,31 @@ function SortDropdownOpen() {
 // Card with action menu forced open
 function CardWithMenuOpen() {
   const ent = MOCK_ENTITLEMENTS.find(e => e.environment === 'production' && e.status === 'active')!;
-  const Icon = iconMap[ent.productIcon] || Smartphone;
+  const Icon = productIcon(ent.productIcon);
   return (
-    <div className="bg-white rounded-xl border border-[#e5e7eb] p-6 relative">
+    <div className="bg-white rounded-xl border border-[color:var(--border-default)] p-6 relative">
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-3">
-          <IconBox><Icon size={18} className="text-[#0a2333]" /></IconBox>
+          <IconBox icon={Icon} />
           <div>
-            <h3 className="font-['Cabin',sans-serif] font-bold text-[15px] text-[#0a2333]">{ent.productName}</h3>
-            <p className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282]">{ent.description}</p>
+            <h3 className="font-bold text-[16px] text-[color:var(--text-primary)]">{ent.productName}</h3>
+            <p className="text-[12px] text-[color:var(--text-tertiary)]">{ent.description}</p>
           </div>
         </div>
         <div className="flex items-center gap-1.5">
-          <Badge variant="active">Active</Badge>
+          <Badge tone="success">Active</Badge>
           <div className="relative">
-            <div className="w-7 h-7 flex items-center justify-center rounded-md bg-[#f3f4f6] text-[#0a2333]">
-              <MoreHorizontal size={15} />
+            <div className="w-7 h-7 flex items-center justify-center rounded-md bg-[color:var(--surface-tile)] text-[color:var(--text-primary)]">
+              <DotsThree size={15} />
             </div>
-            <div className="absolute right-0 top-8 z-20 w-44 bg-white border border-[#e5e7eb] rounded-xl shadow-lg py-1">
-              <div className="w-full flex items-center gap-2.5 px-3 py-2 font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">
-                <Settings size={13} className="text-[#6a7282]" />
+            <div className="absolute right-0 top-8 z-20 w-44 bg-white border border-[color:var(--border-default)] rounded-xl shadow-lg py-1">
+              <div className="w-full flex items-center gap-2.5 px-3 py-2 text-[14px] text-[color:var(--text-primary)]">
+                <Gear size={13} className="text-[color:var(--text-tertiary)]" />
                 Edit configuration
               </div>
-              <div className="border-t border-[#e5e7eb] my-1" />
-              <div className="w-full flex items-center gap-2.5 px-3 py-2 font-['Cabin',sans-serif] text-[13px] text-[#dc2626]">
-                <Trash2 size={13} className="text-[#dc2626]" />
+              <div className="border-t border-[color:var(--border-default)] my-1" />
+              <div className="w-full flex items-center gap-2.5 px-3 py-2 text-[14px] text-[#c10007]">
+                <Trash size={13} className="text-[#c10007]" />
                 Remove benefit
               </div>
             </div>
@@ -236,19 +237,19 @@ export const benefitsFrames: Frame[] = [
             <div className="flex items-center justify-between">
               <div>
                 <div className="flex items-center gap-3 mb-0.5">
-                  <h1 className="font-['Cabin',sans-serif] font-bold text-[22px] text-[#0a2333]">Benefits</h1>
+                  <h1 className="font-bold text-[24px] text-[color:var(--text-primary)]">Benefits</h1>
                 </div>
-                <p className="font-['Cabin',sans-serif] text-[13px] text-[#6a7282]">Manage your product entitlements and service allocations</p>
+                <p className="text-[14px] text-[color:var(--text-tertiary)]">Manage your product entitlements and service allocations</p>
               </div>
-              <button className="inline-flex items-center gap-1.5 bg-[#0a2333] text-white rounded-xl px-4 py-2.5 font-['Cabin',sans-serif] font-medium text-[13px]">
+              <button className="inline-flex items-center gap-1.5 bg-[#0a2333] text-white rounded-xl px-4 py-2.5 font-medium text-[14px]">
                 <Plus size={14} />
                 Add Benefit
               </button>
             </div>
             <div className="flex items-center gap-3 mt-4">
               <div className="relative flex-1 max-w-xs">
-                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" />
-                <input type="text" readOnly placeholder="Search benefits..." className="w-full h-9 pl-8 pr-3 rounded-lg border border-[#e5e7eb] text-[13px] font-['Cabin',sans-serif] bg-[#f9fafb]" />
+                <MagnifyingGlass size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--text-disabled)]" />
+                <input type="text" readOnly placeholder="Search benefits..." className="w-full h-9 pl-8 pr-3 rounded-lg border border-[color:var(--border-default)] text-[14px] bg-[#f8fafc]" />
               </div>
               <SortDropdownOpen />
             </div>
@@ -267,7 +268,7 @@ export const benefitsFrames: Frame[] = [
       <BenefitsPageShell>
         <div className="flex flex-col flex-1 overflow-hidden w-full max-w-[1440px] mx-auto">
           <div className="px-8 pt-5 pb-4 shrink-0">
-            <h1 className="font-['Cabin',sans-serif] font-bold text-[22px] text-[#0a2333] mb-4">Card — Action Menu</h1>
+            <h1 className="font-bold text-[24px] text-[color:var(--text-primary)] mb-4">Card — Action Menu</h1>
           </div>
           <div className="px-8">
             <div className="max-w-sm">

@@ -1,0 +1,31 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import { Token } from '../foundations/Token';
+import * as Stories from './DateRangeSelector.stories';
+
+<Meta of={Stories} />
+
+# DateRangeSelector
+
+The period a chart or a dashboard is read over: a few presets, and a custom
+range with a pair of dates.
+
+<Canvas of={Stories.Playground} />
+
+There is always a period, so it cannot be cleared. That is what tells it apart
+from a `DateRangeFilter`.
+
+## The menu
+
+A preset closes the menu. Custom Range keeps it open and puts From and To
+under the list. The chosen row takes <Token name="surface.selected" />.
+
+<Canvas of={Stories.Custom} />
+
+## Where it is
+
+- on every dashboard, where it sets the range for that dashboard alone
+- on a benefit's Daily usage chart
+
+The presets come from the screen. One whose value is `custom` opens the dates.
+
+<Controls of={Stories.Playground} />

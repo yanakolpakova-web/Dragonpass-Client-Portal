@@ -25,7 +25,7 @@ interface UpgradeCtaProps {
 export function UpgradeCta({ variant = 'inline', onClick, className = '' }: UpgradeCtaProps) {
   if (variant === 'secondary') {
     return (
-      <Button variant="ghost" onClick={onClick} className={`whitespace-nowrap ${className}`}>
+      <Button variant="outlined" onClick={onClick} className={`whitespace-nowrap ${className}`}>
         {UPGRADE_CTA_LABEL}
       </Button>
     );

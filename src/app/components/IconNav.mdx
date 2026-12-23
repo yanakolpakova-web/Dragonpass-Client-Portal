@@ -1,0 +1,57 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as IconNavStories from './IconNav.stories';
+import { Token } from './foundations/Token';
+
+<Meta of={IconNavStories} />
+
+# Rail
+
+The second level of navigation. The top bar spans the window and carries the
+logo; the rail starts below it and holds the product's sections.
+
+<Canvas of={IconNavStories.Playground} />
+
+## Sizes
+
+Every item is **40px** tall — main items and sub-items alike. The rail is the
+one place that does not take the 36px control height: it is a standing list,
+not a row of controls.
+
+Items sit **2px** apart, and the same 2px separates a main item from its first
+sub-item as separates two sub-items — the group reads as one block rather than
+as a list with a gap in it.
+
+The account block at the bottom is a further exception at **52px**: it is not a
+nav item, it holds a 32px avatar over two lines, and it is pinned to the bottom
+on white while the list above it scrolls. The list reserves the account's
+height as bottom padding, so the last item can still be scrolled clear of it.
+
+## Selection
+
+| | Surface | Label |
+|---|---|---|
+| Active | <Token name="surface.selected" /> | <Token name="text.primary" />, `font-semibold` |
+| Hover | <Token name="surface.hover" /> | <Token name="text.primary" /> |
+
+**Two tokens, two values**, so either can
+change without the other — until D71 both were a grey belonging to no token,
+which left the rail's selection a step off the segmented toggle's.
+
+An inactive item's glyph is <Token name="icon.primary" />, the same step as the
+label beside it, so the icon never sits a shade lighter than its own text.
+The label is `control` 14/500, written on both branches since D119.
+
+## Groups
+
+<Canvas of={IconNavStories.InsideAGroup} />
+
+An item with sub-pages opens them in place. Arriving at a sub-page from
+somewhere else — a card, a link, a toast — opens its group, so the rail always
+agrees with the page on screen.
+
+## Collapsing
+
+The toggle is a circular button on the rail's right edge near the top
+(`absolute top-5 -right-[13px]`), half overlapping the content area — so the
+rail must stay `relative`. Collapsed, the rail is icons only and hovering one
+names it.

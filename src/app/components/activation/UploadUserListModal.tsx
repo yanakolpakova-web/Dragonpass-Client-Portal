@@ -1,10 +1,18 @@
-import { useEffect, useRef, useState } from 'react';
-import { UploadCloud, FileSpreadsheet, Download, HelpCircle, AlertTriangle, CheckCircle2, X } from 'lucide-react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../ui/dialog';
+import { useEffect, useState } from 'react';
+// `File as FileGlyph`: Phosphor's plain-sheet icon is called `File`, and so is
+// the DOM type this modal types its upload with (`useState<File | null>`). An
+// unaliased import would shadow it and the compiler would check the component
+// where it means the uploaded file.
+import { CloudArrowUp, File as FileGlyph, DownloadSimple, Question, Warning, X } from '@phosphor-icons/react';
+import { Upload } from 'antd';
+import { Tooltip } from '../shared/Tooltip';
+import { Alert } from '../shared/Alert';
+import { Modal, MODAL_LG } from '../shared/Modal';
 import { Button } from '../shared/Button';
 import { toast } from '../shared/Toasts';
 import { FILE_RULES, type ActivationBatch } from './activationData';
 import { downloadUserListTemplate } from './userListTemplate';
+import { BODY_STRONG, CAPTION } from '../shared/typeStyles';
 
 type Stage = 'select' | 'validating' | 'result' | 'confirm';
 
@@ -45,29 +53,34 @@ const num = (n: number) => n.toLocaleString('en-GB');
 
 function StatTile({ label, value, tone = 'default' }: { label: string; value: number; tone?: 'default' | 'good' | 'bad' }) {
   const colors = {
-    default: 'text-[#0a2333]',
-    good: 'text-[#166534]',
-    bad: 'text-[#dc2626]',
+    default: 'text-[color:var(--text-primary)]',
+    good: 'text-[color:var(--status-success-text)]',
+    bad: 'text-[color:var(--status-error-text)]',
   };
   return (
-    <div className="flex-1 rounded-xl border border-[#e5e7eb] bg-[#f9fafb] px-4 py-3">
-      <div className="font-['Cabin',sans-serif] text-[11px] text-[#6a7282] uppercase tracking-wider">{label}</div>
-      <div className={`font-['Cabin',sans-serif] font-bold text-[18px] ${colors[tone]}`}>{num(value)}</div>
+    <div className="flex-1 rounded-xl border border-[color:var(--border-default)] bg-[color:var(--surface-subtle)] px-4 py-3">
+      <div className="text-[12px] text-[color:var(--text-tertiary)] uppercase tracking-wider">{label}</div>
+      <div className={`font-bold text-[20px] ${colors[tone]}`}>{num(value)}</div>
     </div>
   );
 }
 
 function RulesTooltip() {
   return (
-    <span className="group relative inline-flex">
-      <HelpCircle size={13} className="text-[#9ca3af] cursor-help" />
-      <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-full mb-2 z-50 w-[280px] px-3 py-2 rounded-lg bg-[#0a2333] font-['Cabin',sans-serif] text-[11px] leading-relaxed text-white shadow-md opacity-0 invisible transition-opacity group-hover:opacity-100 group-hover:visible">
-        <strong className="block mb-1">Column rules</strong>
-        Email — required, valid format, max 254 characters.<br />
-        Client Name — optional, max 100 characters. Must match your membership template name.<br />
-        Member Tier — optional, max 50 characters. Must be within your entitled tiers.
+    <Tooltip
+      content={
+        <>
+          <strong className="block mb-1">Column rules</strong>
+          Email — required, valid format, max 254 characters.<br />
+          Client Name — optional, max 100 characters. Must match your membership template name.<br />
+          Member Tier — optional, max 50 characters. Must be within your entitled tiers.
+        </>
+      }
+    >
+      <span className="inline-flex">
+        <Question size={13} className="text-[color:var(--icon-secondary)] cursor-help" />
       </span>
-    </span>
+    </Tooltip>
   );
 }
 
@@ -81,16 +94,13 @@ export function UploadUserListModal({ open, onClose, onSubmit }: UploadUserListM
   const [stage, setStage] = useState<Stage>('select');
   const [file, setFile] = useState<File | null>(null);
   const [result, setResult] = useState<ValidationResult | null>(null);
-  const [dragging, setDragging] = useState(false);
   const [submitValidOnly, setSubmitValidOnly] = useState(false);
-  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!open) return;
     setStage('select');
     setFile(null);
     setResult(null);
-    setDragging(false);
     setSubmitValidOnly(false);
   }, [open]);
 
@@ -135,55 +145,44 @@ export function UploadUserListModal({ open, onClose, onSubmit }: UploadUserListM
   };
 
   return (
-    <Dialog open={open} onOpenChange={o => !o && onClose()}>
-      <DialogContent className="sm:max-w-[620px] p-0 bg-white border border-[#e5e7eb] rounded-xl overflow-hidden">
-        <DialogHeader className="px-6 pt-6 pb-0">
-          <DialogTitle className="font-['Cabin',sans-serif] font-bold text-[18px] text-[#0a2333]">
+    <Modal open={open} onClose={() => onClose()} width={MODAL_LG} label="Upload user list">
+        <div className="px-6 pt-6 pb-0">
+          <h2 className="font-bold text-[20px] text-[color:var(--text-primary)]">
             Upload User List
-          </DialogTitle>
-          <DialogDescription className="font-['Cabin',sans-serif] text-[13px] text-[#6a7282]">
+          </h2>
+          <p className="text-[14px] text-[color:var(--text-tertiary)]">
             End users on this list receive a DPID, an activation code and an activation guide email.
-          </DialogDescription>
-        </DialogHeader>
+          </p>
+        </div>
 
         <div className="px-6 pb-6 pt-4">
           {stage === 'select' && (
             <>
-              <div
-                onDragOver={e => { e.preventDefault(); setDragging(true); }}
-                onDragLeave={() => setDragging(false)}
-                onDrop={e => { e.preventDefault(); setDragging(false); accept(e.dataTransfer.files[0]); }}
-                onClick={() => inputRef.current?.click()}
-                className={`cursor-pointer rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors ${
-                  dragging ? 'border-[#0a2333] bg-[#f9fafb]' : 'border-[#e5e7eb] hover:border-[#cad5e2] bg-[#f9fafb]'
-                }`}
+              <Upload.Dragger
+                accept={FILE_RULES.extensions.join(',')}
+                multiple={false}
+                showUploadList={false}
+                beforeUpload={incoming => { accept(incoming); return false; }}
               >
-                <UploadCloud size={28} className="mx-auto text-[#45556c] mb-3" />
-                <div className="font-['Cabin',sans-serif] font-semibold text-[14px] text-[#0a2333]">
+                <CloudArrowUp size={28} className="mx-auto text-[var(--icon-primary)] mb-3" />
+                <div className={BODY_STRONG}>
                   Drop your file here, or browse
                 </div>
-                <div className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282] mt-1">
+                <div className={`${CAPTION} mt-1`}>
                   Supports .xlsx / .csv · max {FILE_RULES.maxSizeLabel}
                 </div>
-              </div>
-              <input
-                ref={inputRef}
-                type="file"
-                accept=".xlsx,.csv"
-                className="hidden"
-                onChange={e => accept(e.target.files?.[0])}
-              />
+              </Upload.Dragger>
 
               <div className="mt-4 flex items-start gap-2">
                 <RulesTooltip />
-                <p className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282] leading-relaxed">
+                <p className="text-[12px] text-[color:var(--text-tertiary)] leading-relaxed">
                   Email (required); Client Name, Member Tier (optional, used only for SaaS verification).{' '}
                   <button
                     onClick={async () => {
                       await downloadUserListTemplate();
                       toast.success('Template downloaded');
                     }}
-                    className="cursor-pointer text-[#1447e6] hover:underline font-medium"
+                    className="cursor-pointer text-[color:var(--status-info-text)] hover:underline font-medium"
                   >
                     Download template
                   </button>
@@ -194,11 +193,11 @@ export function UploadUserListModal({ open, onClose, onSubmit }: UploadUserListM
 
           {stage === 'validating' && (
             <div className="py-12 text-center">
-              <div className="mx-auto w-10 h-10 rounded-full border-2 border-[#e5e7eb] border-t-[#0a2333] animate-spin mb-4" />
-              <div className="font-['Cabin',sans-serif] font-semibold text-[14px] text-[#0a2333]">
+              <div className="mx-auto w-10 h-10 rounded-full border-2 border-[color:var(--border-default)] border-t-[color:var(--border-pressed)] animate-spin mb-4" />
+              <div className={BODY_STRONG}>
                 Checking your file…
               </div>
-              <div className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282] mt-1 truncate">
+              <div className="text-[12px] text-[color:var(--text-tertiary)] mt-1 truncate">
                 {file?.name}
               </div>
             </div>
@@ -207,8 +206,8 @@ export function UploadUserListModal({ open, onClose, onSubmit }: UploadUserListM
           {stage === 'result' && result && (
             <>
               <div className="flex items-center gap-2 mb-4">
-                <FileSpreadsheet size={15} className="text-[#45556c] shrink-0" />
-                <span className="font-['Cabin',sans-serif] text-[13px] text-[#0a2333] truncate">{file?.name}</span>
+                <FileGlyph size={15} className="text-[color:var(--text-secondary)] shrink-0" />
+                <span className="text-[14px] text-[color:var(--text-primary)] truncate">{file?.name}</span>
               </div>
 
               <div className="flex gap-3">
@@ -217,10 +216,10 @@ export function UploadUserListModal({ open, onClose, onSubmit }: UploadUserListM
                 <StatTile label="Invalid rows" value={result.invalidCount} tone="bad" />
               </div>
 
-              <div className="mt-4 rounded-xl border border-[#e5e7eb] overflow-hidden">
-                <div className="flex items-center gap-2 px-4 py-2.5 bg-[#fffbeb] border-b border-[#e5e7eb]">
-                  <AlertTriangle size={14} className="text-[#854d0e] shrink-0" />
-                  <span className="font-['Cabin',sans-serif] text-[12px] text-[#854d0e]">
+              <div className="mt-4 rounded-xl border border-[color:var(--border-default)] overflow-hidden">
+                <div className="flex items-center gap-2 px-4 py-2.5 bg-[color:var(--status-warning-panel)] border-b border-[color:var(--border-default)]">
+                  <Warning size={14} className="text-[color:var(--status-warning-text)] shrink-0" />
+                  <span className="text-[12px] text-[color:var(--status-warning-text)]">
                     {result.invalidCount > PREVIEW_LIMIT
                       ? `Showing the first ${PREVIEW_LIMIT} of ${num(result.invalidCount)} invalid rows — download the full list to fix them all.`
                       : `${num(result.invalidCount)} row${result.invalidCount !== 1 ? 's' : ''} could not be read.`}
@@ -230,18 +229,18 @@ export function UploadUserListModal({ open, onClose, onSubmit }: UploadUserListM
                   {result.invalidRows.map(row => (
                     <div
                       key={row.line}
-                      className="flex items-center justify-between px-4 py-2 border-b border-[#e5e7eb] last:border-b-0"
+                      className="flex items-center justify-between px-4 py-2 border-b border-[color:var(--border-default)] last:border-b-0"
                     >
-                      <span className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282]">Row {num(row.line)}</span>
-                      <span className="font-['Cabin',sans-serif] text-[12px] text-[#dc2626]">{row.reason}</span>
+                      <span className="text-[12px] text-[color:var(--text-tertiary)]">Row {num(row.line)}</span>
+                      <span className="text-[12px] text-[color:var(--status-error-text)]">{row.reason}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
               <div className="mt-5 flex items-center gap-3">
-                <Button variant="ghost" onClick={() => toast.success('Invalid rows downloaded')}>
-                  <Download size={14} />
+                <Button variant="outlined" onClick={() => toast.success('Invalid rows downloaded')}>
+                  <DownloadSimple size={14} />
                   Download invalid rows
                 </Button>
                 <div className="flex-1" />
@@ -254,7 +253,7 @@ export function UploadUserListModal({ open, onClose, onSubmit }: UploadUserListM
 
           {stage === 'confirm' && result && (
             <>
-              <div className="rounded-xl border border-[#e5e7eb] overflow-hidden">
+              <div className="rounded-xl border border-[color:var(--border-default)] overflow-hidden">
                 {[
                   { label: 'Client', value: 'Acme Corporate' },
                   { label: 'Channel', value: 'DP App' },
@@ -263,26 +262,23 @@ export function UploadUserListModal({ open, onClose, onSubmit }: UploadUserListM
                 ].map(item => (
                   <div
                     key={item.label}
-                    className="flex items-center justify-between px-4 py-3 border-b border-[#e5e7eb] last:border-b-0"
+                    className="flex items-center justify-between px-4 py-3 border-b border-[color:var(--border-default)] last:border-b-0"
                   >
-                    <span className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282]">{item.label}</span>
-                    <span className="font-['Cabin',sans-serif] text-[13px] text-[#0a2333] font-medium truncate max-w-[320px]">
+                    <span className="text-[12px] text-[color:var(--text-tertiary)]">{item.label}</span>
+                    <span className="text-[14px] text-[color:var(--text-primary)] font-medium truncate max-w-[320px]">
                       {item.value}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-4 flex items-start gap-2 rounded-xl bg-[#f0fdf4] border border-[#bbf7d0] px-4 py-3">
-                <CheckCircle2 size={14} className="text-[#166534] shrink-0 mt-0.5" />
-                <p className="font-['Cabin',sans-serif] text-[12px] text-[#166534] leading-relaxed">
-                  Once the membership activation credential is generated, the system automatically sends the
-                  activation email to users who have passed verification.
-                </p>
-              </div>
+              <Alert tone="success" className="mt-4">
+                Once the membership activation credential is generated, the system automatically sends the
+                activation email to users who have passed verification.
+              </Alert>
 
               <div className="mt-5 flex items-center gap-3">
-                <Button variant="ghost" onClick={() => setStage('select')}>
+                <Button variant="outlined" onClick={() => setStage('select')}>
                   <X size={14} />
                   Choose another file
                 </Button>
@@ -294,7 +290,6 @@ export function UploadUserListModal({ open, onClose, onSubmit }: UploadUserListM
             </>
           )}
         </div>
-      </DialogContent>
-    </Dialog>
+    </Modal>
   );
 }

@@ -13,8 +13,8 @@
 
 import type { PaidState } from '../shared/paidState';
 
-/** The five paid entries, after the call. Export Management is not one — it is free. */
-export type PaidEntry = 'metric' | 'page' | 'share' | 'order' | 'benefit';
+/** The paid entries, after the call. Export Management is not one — it is free. */
+export type PaidEntry = 'metric' | 'page' | 'share' | 'order' | 'benefit' | 'alerts';
 
 // APPROVED (§9), except `benefit`, which §5.1's inventory never listed.
 //
@@ -29,6 +29,12 @@ export const TITLES: Record<PaidEntry, string> = {
   share: 'Share this page',
   order: 'Export orders',
   benefit: 'Export benefit activity', // DRAFTED
+  // DRAFTED. SCOPE and NEEDS_PRO have both listed usage alerts since the
+  // 14 Dec answers; this is the entry that finally reaches the control (Yana,
+  // 18 Dec). "Set", not "Switch on": changing a threshold or a recipient is
+  // the same paid act as turning the first one on, which NEEDS_PRO says in
+  // as many words.
+  alerts: 'Set usage alerts',
 };
 
 // APPROVED (§9 modal.body). {days} is rendered from the configured trial length
@@ -42,8 +48,14 @@ export const body = (days: number) =>
 export const SCOPE: { screen: string; actions: string }[] = [
   { screen: 'Analytics', actions: 'export any metric, export the page, share a link' },
   { screen: 'Orders', actions: 'export the order list' },
-  { screen: 'Benefits', actions: "export a benefit's activity" },
+  { screen: 'Benefits', actions: "export a benefit's activity, set usage alerts" },
 ];
+
+// SCOPE and NEEDS_PRO are no longer the same set, and from here they are
+// maintained apart. Seats are the reason: they are PRO (Yasin, 14 Dec, answers
+// 1 and 7) but they are not in the trial, so they belong on NEEDS_PRO and must
+// stay off SCOPE. Until usage alerts arrived, "what the trial gives you" and
+// "what PRO gives you" were one list and one constant served both.
 
 export const dates = (start: string, end: string) => `Trial runs ${start} to ${end}.`;
 
@@ -52,7 +64,7 @@ export const dates = (start: string, end: string) => `Trial runs ${start} to ${e
 // reversed. Saying what *survives* is now the more useful sentence, and it is
 // the one a tenant weighing a trial actually wants.
 export const closing =
-  'When the trial ends, Analytics and Orders stay fully readable and any files you already exported stay downloadable in Export Management for their own 30 days. Only new exports and sharing stop.';
+  'When the trial ends, Analytics and Orders stay fully readable and any files you already exported stay downloadable in Export Management for their own 30 days. Only new exports, sharing and usage alerts stop.';
 
 export const CTA_TRIAL = 'Start free trial'; // APPROVED (§9 cta.trial)
 
@@ -80,7 +92,8 @@ export function expiredLead(state: PaidState, endedOn: string): string {
 }
 
 /** DRAFTED. The consequence, in one clause, before the detail below it. */
-export const EXPIRED_CONSEQUENCE = 'Exporting and sharing stopped that day. Nothing else changed.';
+export const EXPIRED_CONSEQUENCE =
+  'Exporting, sharing and usage alerts stopped that day. Nothing else changed.';
 
 // DRAFTED. The two halves of the state, as two lists rather than one paragraph.
 //
@@ -91,11 +104,15 @@ export const EXPIRED_CONSEQUENCE = 'Exporting and sharing stopped that day. Noth
 export const STILL_YOURS: { label: string; detail: string }[] = [
   { label: 'Analytics and Orders', detail: 'every card, filter and table, exactly as before' },
   { label: 'Files you already exported', detail: 'in Export Management, for their own 30 days' },
+  { label: 'Your alert setup', detail: 'thresholds and recipients' },
+  { label: 'The team you already have', detail: 'everyone stays, whatever the count' },
 ];
 
 export const NEEDS_PRO: { label: string; detail: string }[] = [
   { label: 'New exports', detail: 'any Analytics metric or page, the order list, benefit activity' },
   { label: 'Sharing', detail: 'a link to an Analytics page' },
+  { label: 'Usage alerts', detail: 'switching one back on, or changing a threshold' },
+  { label: 'Extra team seats', detail: 'inviting past the 10 free seats' },
 ];
 
 export const STILL_YOURS_HEADING = 'Still yours';
@@ -108,7 +125,7 @@ export function expiredRestore(state: PaidState): string {
     state === 'subscription-expired'
       ? 'the day the subscription is active again'
       : 'the day a PRO subscription starts';
-  return `Nothing was deleted and nothing was switched off. Both return ${back}.`;
+  return `Nothing was deleted. Your alerts stopped running, and everything else is as you left it — all of it returns ${back}.`;
 }
 
 // DRAFTED. The free thing to do from here, and the answer to the question that
@@ -128,7 +145,7 @@ export const CTA_EXPORTS = 'Go to Export Management';
 // DRAFTED. A rewording of an approved string, keeping every fact §9 asked for.
 export function bannerTrial(daysLeft: number, endsOn: string): string {
   const when = daysLeft <= 0 ? 'ends today' : daysLeft === 1 ? 'ends tomorrow' : `ends on ${endsOn}`;
-  return `Your PRO trial ${when}. Exporting and sharing are open until then.`;
+  return `Your PRO trial ${when}. Exporting, sharing and usage alerts are open until then.`;
 }
 
 // The expired banner has no string of its own. It says exactly what the paywall
@@ -189,3 +206,16 @@ export const FAILURE_TITLE = "We couldn't start your trial";
 export const FAILURE_BODY =
   'Nothing was set up and your free trial has not been used. Try again, and the action you clicked will run as soon as the trial starts.';
 export const CTA_RETRY = 'Retry';
+
+// NEW, not a rewrite. TrialBanner returns null for `subscribed`, so a
+// subscription admin meets silence and then the expired modal, while a trial
+// admin gets a banner that cannot be dismissed under two days. This is the
+// final-stretch banner that closes that gap, drawn in `banner-subscription`.
+//
+// The verb differs from the trial's on purpose: a trial is told what is open
+// until then, a subscriber what renewing keeps, because the subscriber is the
+// one of the two who can act on it directly.
+export function bannerSubscription(daysLeft: number, endsOn: string): string {
+  const when = daysLeft <= 0 ? 'ends today' : daysLeft === 1 ? 'ends tomorrow' : `ends on ${endsOn}`;
+  return `Your PRO subscription ${when}. Renew to keep exporting, sharing and usage alerts.`;
+}

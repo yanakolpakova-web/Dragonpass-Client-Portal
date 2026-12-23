@@ -1,0 +1,122 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Swatches, Palette } from './Blocks';
+
+<Meta title="Foundations/Colours" />
+
+# Colours
+
+Every value on this page is read from `migration/tokens.json`, the same file
+`gen-theme.py` builds the Ant theme from. Nothing here is typed by hand, so a
+swatch cannot drift from what the product draws.
+
+There are two layers, and the order matters: **a token names a primitive, and
+a component names a token.** A raw hex in a component breaks that chain at the
+first link, which is how the product once ended up painting grey where the
+tokens said slate (D70).
+
+## Text
+
+<Swatches group="text" />
+
+`text.inverse` is text on a dark fill: the primary button, a tooltip, the chosen
+day in a calendar. White under things is `surface.default`.
+
+`text.disabled` is a switched-off control's label and nothing else. It is
+2.63:1 on white and does not meet AA, by design: a control that cannot be used
+should not read as strongly as one that can.
+
+**A placeholder is not disabled text.** It is read — it tells you what the
+field wants — so it takes `text.tertiary`, 4.76:1, which clears AA (Yana,
+22 Dec). The field is live; only its value is missing.
+
+Icons do not appear here. They have their own three ranks (`icon.primary`,
+`icon.secondary`, `icon.disabled`), pitched one step down so a glyph never
+sits lighter than the label beside it.
+
+## Surfaces
+
+<Swatches group="surface" />
+
+The page is `surface.page` and a row under the cursor is `surface.hover`; a
+switched-off control is `surface.disabled`. `#f9fafb` is not on the scale and is gone from the codebase (D66).
+
+## Borders
+
+<Swatches group="border" />
+
+Four lines. The first two say what kind of thing is being drawn, the last two
+what is happening to it.
+
+`border.default` is anything static — a card, a row, a divider — and also a
+disabled control, whose line stops being interactive. `border.interactive` is a
+control at rest: a field, a select, an outline button, a dropdown trigger.
+Those two are the **only** greys a border takes (D11, enforced D62); `#e5e7eb`
+is not on the slate scale, and must not come back.
+
+`border.hover` and `border.pressed` are the same line under the cursor and
+under a finger. **A bordered control never hovers on its background** — it
+darkens its line, which is why these two exist at all. `border.pressed` also
+covers keyboard focus and a dropdown trigger held open, and it is a step darker
+than `interactive.pressed`: that one is a label, this one is a line (D92).
+
+## Primary
+
+<Swatches group="primary" />
+
+The navy a filled button is, and the two steps it takes under the cursor and
+under a finger. It lightens on press rather than darkening (D9), which is the
+opposite of what the line around a control does.
+
+## Interactive
+
+<Swatches group="interactive" />
+
+Where a button's **label or fill** goes under the cursor and under a finger.
+The line around a control is `border.hover` / `border.pressed`, a different
+job — and at the press, a different value: a label lightens, a line darkens.
+
+## Brand
+
+<Swatches group="brand" />
+
+## Icons
+
+<Swatches group="icon" />
+
+## Status
+
+<Swatches group="status" />
+
+Each status carries a fill, a border and a text colour. A message or glyph that
+says something went wrong is `status.error.text`; a destructive **control** is
+`status.error.action.default`.
+`#dc2626` is on no scale here and is gone (D69).
+
+## Badges
+
+<Swatches group="badge" />
+
+## Commercial
+
+<Swatches group="commercial" />
+
+The PRO badge is **one violet, everywhere**. Violet is reserved for it: every
+other hue in the badge vocabulary already names a record's status, so a
+commercial mark borrowing one would read as a state of the data rather than a
+fact about the account.
+
+## Charts
+
+<Swatches group="chart" />
+
+A chart takes these through `CHART_COLORS`, never a hex. `baseline` is the line
+a series is measured against; `rest` is what is left of a whole once the series
+have filled theirs. A tooltip is not a chart colour: its border is
+`border.default` and its words are `text.primary` and `text.tertiary`.
+
+## The scales underneath
+
+Eight families, eleven steps each. Every token above resolves to one of these,
+and a colour that is not here does not exist in the product.
+
+<Palette />

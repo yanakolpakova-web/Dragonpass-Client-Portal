@@ -1,4 +1,4 @@
-import { Package } from 'lucide-react';
+import { Package } from '@phosphor-icons/react';
 import { EmptyState } from '../shared/EmptyState';
 import { Button } from '../shared/Button';
 
@@ -10,7 +10,7 @@ interface EntitlementsEmptyStateProps {
 export function EntitlementsEmptyState({ onBrowseCategories, filtered = false }: EntitlementsEmptyStateProps) {
   return (
     <EmptyState
-      icon={<Package size={28} className="text-[#6a7282]" />}
+      icon={<Package size={28} className="text-[color:var(--text-tertiary)]" />}
       title={filtered ? 'No benefits found' : 'No active entitlements yet'}
       description={
         filtered

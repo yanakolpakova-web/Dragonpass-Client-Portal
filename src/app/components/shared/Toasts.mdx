@@ -1,0 +1,61 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ToastStories from './Toasts.stories';
+import { Token } from '../foundations/Token';
+
+<Meta of={ToastStories} />
+
+# Toast
+
+A sentence the product says back after you did something. It appears at the
+bottom, in the middle, and goes away on its own after three seconds.
+
+Press a button — the toast rises at the bottom of the frame:
+
+<Canvas of={ToastStories.Tones} />
+
+## When it is the right thing
+
+- **A toast** reports what just happened, and nothing depends on it being
+  read. Saved, copied, queued, failed to send
+- **An `Alert`** belongs beside the thing it is about. It stays until the
+  condition does
+- **A modal** is for something that must be answered before anything else
+
+If missing it would cost the reader something, it is not a toast.
+
+## Colours
+
+The same fills an alert has: the same kind of sentence, only passing.
+
+| Tone | Fill | Glyph |
+|---|---|---|
+| `success` | <Token name="status.success.panel" /> | <Token name="status.success.text" /> |
+| `error` | <Token name="status.error.panel" /> | <Token name="status.error.text" /> |
+| `info` | <Token name="status.info.panel" /> | <Token name="status.info.text" /> |
+
+The sentence is <Token name="text.primary" /> and a second line under it is
+<Token name="text.secondary" />.
+
+## There is no warning toast
+
+A warning is something to act on, and a message that removes itself after three
+seconds is the wrong place to put it — that is an `Alert`.
+
+## A second line
+
+`description` says what the first line is about — an address, a file name.
+
+<Canvas of={ToastStories.WithDescription} />
+
+## How it is raised
+
+`toast.success('Dashboard saved')`, from any event handler. It is Ant's
+`notification` underneath, reading this product's theme; `Toasts` is mounted
+once, at the root of the app.
+
+There were two of these until D184: a second one, drawn by hand, came up in the
+bottom right corner for some of the same events.
+
+## Props
+
+<Controls of={ToastStories.Playground} />

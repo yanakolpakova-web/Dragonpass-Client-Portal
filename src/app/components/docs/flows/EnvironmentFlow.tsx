@@ -27,11 +27,11 @@ export const environmentFrames: Frame[] = [
     category: 'Switcher',
     render: () => (
       <EnvShell env="production">
-        <div className="flex flex-col bg-[#f9fafb]" style={FRAME_STYLE}>
+        <div className="flex flex-col bg-[color:var(--surface-page)]" style={FRAME_STYLE}>
           <TopBar />
           <div className="px-8 pt-8">
-            <p className="font-['Cabin',sans-serif] text-[15px] text-[#0a2333] font-semibold mb-2">Production environment active</p>
-            <p className="font-['Cabin',sans-serif] text-[13px] text-[#6a7282]">The "Production" pill in the TopBar is active. All data, API keys, and entitlements reflect the production environment.</p>
+            <p className="text-[16px] text-[color:var(--text-primary)] font-semibold mb-2">Production environment active</p>
+            <p className="text-[14px] text-[color:var(--text-tertiary)]">The "Production" pill in the TopBar is active. All data, API keys, and entitlements reflect the production environment.</p>
           </div>
         </div>
       </EnvShell>
@@ -44,12 +44,12 @@ export const environmentFrames: Frame[] = [
     category: 'Switcher',
     render: () => (
       <EnvShell env="test">
-        <div className="flex flex-col bg-[#f9fafb]" style={FRAME_STYLE}>
+        <div className="flex flex-col bg-[color:var(--surface-page)]" style={FRAME_STYLE}>
           <TopBar />
           <TestModeBanner />
           <div className="px-8 pt-8">
-            <p className="font-['Cabin',sans-serif] text-[15px] text-[#0a2333] font-semibold mb-2">Test environment active</p>
-            <p className="font-['Cabin',sans-serif] text-[13px] text-[#6a7282]">The "Test" pill is active, and a yellow banner appears below the TopBar warning that data is in test mode.</p>
+            <p className="text-[16px] text-[color:var(--text-primary)] font-semibold mb-2">Test environment active</p>
+            <p className="text-[14px] text-[color:var(--text-tertiary)]">The "Test" pill is active, and a yellow banner appears below the TopBar warning that data is in test mode.</p>
           </div>
         </div>
       </EnvShell>
@@ -62,7 +62,7 @@ export const environmentFrames: Frame[] = [
     category: 'Switcher',
     render: () => (
       <EnvShell env="test">
-        <div className="flex flex-col bg-[#f9fafb]" style={FRAME_STYLE}>
+        <div className="flex flex-col bg-[color:var(--surface-page)]" style={FRAME_STYLE}>
           <TopBar />
           <TestModeBanner />
         </div>
@@ -76,19 +76,19 @@ export const environmentFrames: Frame[] = [
     category: 'Data Differences',
     render: () => (
       <DocFrame>
-        <div className="flex flex-col bg-[#f9fafb]" style={FRAME_STYLE}>
+        <div className="flex flex-col bg-[color:var(--surface-page)]" style={FRAME_STYLE}>
           <div className="flex flex-1 overflow-hidden">
-            <div className="flex-1 border-r border-[#e5e7eb] overflow-auto p-6">
+            <div className="flex-1 border-r border-[color:var(--border-default)] overflow-auto p-6">
               <div className="mb-4">
-                <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#0a2333] text-white font-['Cabin',sans-serif] text-[11px] font-semibold">Production</span>
-                <span className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282] ml-2">{prodEntitlements.length} entitlements</span>
+                <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#0a2333] text-white text-[12px] font-semibold">Production</span>
+                <span className="text-[12px] text-[color:var(--text-tertiary)] ml-2">{prodEntitlements.length} entitlements</span>
               </div>
               <div className="space-y-3">
                 {prodEntitlements.map(e => (
-                  <div key={e.id} className="bg-white rounded-lg border border-[#e5e7eb] px-4 py-3 flex items-center justify-between">
-                    <span className="font-['Cabin',sans-serif] text-[13px] text-[#0a2333] font-medium">{e.productName}</span>
-                    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-['Cabin',sans-serif] ${
-                      e.status === 'active' ? 'bg-[#dcfce7] text-[#166534]' : 'bg-[#fee2e2] text-[#991b1b]'
+                  <div key={e.id} className="bg-white rounded-lg border border-[color:var(--border-default)] px-4 py-3 flex items-center justify-between">
+                    <span className="text-[14px] text-[color:var(--text-primary)] font-medium">{e.productName}</span>
+                    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                      e.status === 'active' ? 'bg-[#dcfce7] text-[#016630]' : 'bg-[#ffe2e2] text-[#9f0712]'
                     }`}>
                       {e.status}
                     </span>
@@ -98,14 +98,14 @@ export const environmentFrames: Frame[] = [
             </div>
             <div className="flex-1 overflow-auto p-6">
               <div className="mb-4">
-                <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#f3f4f6] text-[#0a2333] font-['Cabin',sans-serif] text-[11px] font-semibold border border-[#e5e7eb]">Test</span>
-                <span className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282] ml-2">{testEntitlements.length} entitlements</span>
+                <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-[color:var(--badge-neutral-bg)] text-[color:var(--text-primary)] text-[12px] font-semibold border border-[color:var(--border-default)]">Test</span>
+                <span className="text-[12px] text-[color:var(--text-tertiary)] ml-2">{testEntitlements.length} entitlements</span>
               </div>
               <div className="space-y-3">
                 {testEntitlements.map(e => (
-                  <div key={e.id} className="bg-white rounded-lg border border-[#e5e7eb] px-4 py-3 flex items-center justify-between">
-                    <span className="font-['Cabin',sans-serif] text-[13px] text-[#0a2333] font-medium">{e.productName}</span>
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-['Cabin',sans-serif] bg-[#dcfce7] text-[#166534]">active</span>
+                  <div key={e.id} className="bg-white rounded-lg border border-[color:var(--border-default)] px-4 py-3 flex items-center justify-between">
+                    <span className="text-[14px] text-[color:var(--text-primary)] font-medium">{e.productName}</span>
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#dcfce7] text-[#016630]">active</span>
                   </div>
                 ))}
               </div>
@@ -125,14 +125,14 @@ export const environmentFrames: Frame[] = [
         <DocPageShell activeView="entitlements" onNavigate={() => {}}>
           <div className="px-8 pt-5 pb-4">
             <div className="flex items-center gap-3 mb-6">
-              <h1 className="font-['Cabin',sans-serif] font-bold text-[22px] text-[#0a2333]">Benefits</h1>
+              <h1 className="font-bold text-[24px] text-[color:var(--text-primary)]">Benefits</h1>
               <TestModeBadge />
             </div>
-            <p className="font-['Cabin',sans-serif] text-[13px] text-[#6a7282] mb-4">
+            <p className="text-[14px] text-[color:var(--text-tertiary)] mb-4">
               The TestModeBadge component renders a small "Test" label next to page titles when the environment is set to test mode.
             </p>
             <div className="flex items-center gap-3 mt-8">
-              <h1 className="font-['Cabin',sans-serif] font-bold text-[22px] text-[#0a2333]">Dashboard</h1>
+              <h1 className="font-bold text-[24px] text-[color:var(--text-primary)]">Dashboard</h1>
               <TestModeBadge />
             </div>
           </div>

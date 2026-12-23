@@ -424,11 +424,11 @@
  * ───────────────────────────
  * FIGMA: Partially shown (selected state only)
  * RESOLUTION: Added hover effects on all interactive elements:
- * - Sidebar items: bg-[#f9fafb] on hover
- * - Widget items: bg-[#f9fafb] on hover, bg-[#f0fdf4] when selected
+ * - Sidebar items: bg-[#f8fafc] on hover
+ * - Widget items: bg-[#f8fafc] on hover, bg-[#f0fdf4] when selected
  * - Buttons: Various hover color changes
  * - KPI cards: Remove button appears on hover (group-hover)
- * - Table rows: bg-[#f9fafb] on hover
+ * - Table rows: bg-[#f8fafc] on hover
  *
  * MS-11: Widget Card Actions (More Menu)
  * ────────────────────────────────────────
@@ -497,7 +497,7 @@
  * INT-03: Widget Hover (in Library)
  * ──────────────────────────────────
  * Behavior: Updates preview card with hovered widget
- * Visual: Item background changes to bg-[#f9fafb]
+ * Visual: Item background changes to bg-[#f8fafc]
  *
  * INT-04: Category Accordion Toggle
  * ──────────────────────────────────

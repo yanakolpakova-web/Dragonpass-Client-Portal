@@ -1,0 +1,53 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as EmptyStateStories from './EmptyState.stories';
+import { Token } from '../foundations/Token';
+
+<Meta of={EmptyStateStories} />
+
+# EmptyState
+
+What a table, list or panel shows when it has nothing in it yet.
+
+<Canvas of={EmptyStateStories.WithAction} />
+
+## Open: empty vs. filtered-to-nothing
+
+**Not decided — this is a question for Yana, not a rule.** The component has
+one shape today and the product uses it for both situations, which are not the
+same thing:
+
+| | Would say | Would offer |
+|---|---|---|
+| **Nothing yet** | *No uploads yet* | the action that would fill it — Upload user list |
+| **Nothing matches** | *No orders match these filters* | Clear all |
+
+Offering "Upload user list" to someone who has 4,000 uploads and a filter typo
+is the failure a distinction here would prevent. Whether that is worth a second
+variant has not been decided.
+
+## Anatomy
+
+A 64px circle in <Token name="surface.tile" /> holding a 20px icon, a 20px
+bold title in <Token name="text.primary" />, a 14px description in
+<Token name="text.tertiary" />, and at most one action.
+
+The description is a sentence, not a label. It says what *would* be here and
+how it gets here.
+
+## Rules
+
+**Do**
+
+- give it the one action that resolves the emptiness, through `children`
+- keep the description under two lines
+
+**Don't**
+
+- put a second action beside the first. If there are two ways to fill it, the
+  description names the other one
+- use it for an error. Nothing being there and something having gone wrong are
+  different states
+
+## Props
+
+<Controls />

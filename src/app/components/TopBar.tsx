@@ -1,28 +1,21 @@
-import { useState, useRef, useEffect } from 'react';
-import { Search, Bell, ChevronDown, Check, Layers, Radio, Globe, Smartphone, Cable, MessageCircle } from 'lucide-react';
+import { useState } from 'react';
+import { Dropdown } from 'antd';
+import { IconButton } from './shared/IconButton';
+import { Input } from './shared/Input';
+import { Checkbox } from './shared/Checkbox';
+import { MagnifyingGlass, Bell, CaretDown, Stack, Broadcast, Globe, Translate, DeviceMobile, Plugs, ChatCircle } from '@phosphor-icons/react';
+import { Badge } from './shared/Badge';
 import { useApp } from '../store';
-import { CONTROL_BASE, CONTROL_OPEN } from './shared/fieldStyles';
-import { cn } from './ui/utils';
-import { FIELD_BASE } from './shared/fieldStyles';
+import { CONTROL_OPEN } from './shared/fieldStyles';
+import { DropdownButton } from './shared/DropdownButton';
+import { Button } from './shared/Button';
+import { cn } from './shared/cn';
+
 import { useEnvironment } from '../contexts/EnvironmentContext';
 import { useScope } from '../contexts/ScopeContext';
 import { useTestScope } from '../contexts/TestScopeContext';
 import { PROJECTS, CHANNELS, LANGUAGES } from '../data';
 import { DragonpassLogo } from './brand/DragonpassLogo';
-
-function useOutsideClose(onClose: () => void) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    function handleClick(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
-        onClose();
-      }
-    }
-    document.addEventListener('mousedown', handleClick);
-    return () => document.removeEventListener('mousedown', handleClick);
-  }, [onClose]);
-  return ref;
-}
 
 // During a usability test the scope selectors stay on screen — taking them
 // away would change the header the participant is reading — but they do not
@@ -33,16 +26,16 @@ function useMenuOpen() {
   return { open, toggle: () => setOpen(v => (inTest ? false : !v)), close: () => setOpen(false) };
 }
 
-const triggerClass =
-  `${CONTROL_BASE} cursor-pointer flex items-center gap-2 h-9 rounded-lg px-3 text-[13px] text-[#0a2333] whitespace-nowrap`;
+// The scope pickers are the same outline button a filter uses, so every
+// bordered control in the bar sits at one height.
+const triggerClass = 'gap-2 text-[color:var(--text-primary)] whitespace-nowrap';
 
-const menuClass =
-  'absolute left-0 top-full mt-1 bg-white rounded-lg border border-[#e5e7eb] shadow-lg py-1 z-50 min-w-[220px]';
+const projectLabel = (checked: boolean) =>
+  checked ? 'text-[color:var(--text-primary)] font-medium' : 'text-[color:var(--text-tertiary)]';
 
 function ProjectSelector() {
   const { open, toggle, close } = useMenuOpen();
   const { selectedProjectIds, allProjectsSelected, toggleProject, selectAllProjects } = useScope();
-  const ref = useOutsideClose(close);
 
   const label = allProjectsSelected
     ? 'All projects'
@@ -50,151 +43,110 @@ function ProjectSelector() {
       ? (PROJECTS.find(p => p.id === selectedProjectIds[0])?.name ?? '1 project')
       : `${selectedProjectIds.length} projects`;
 
+  // The row is what takes the click, by mouse and keyboard alike, so the box
+  // inside it only shows the answer.
+  const row = (name: string, checked: boolean, indeterminate = false) => (
+    <Checkbox
+      checked={checked}
+      indeterminate={indeterminate}
+      onChange={() => {}}
+      className="pointer-events-none"
+      label={<span className={projectLabel(checked)}>{name}</span>}
+    />
+  );
+
   return (
-    <div ref={ref} className="relative">
-      <button onClick={toggle} className={cn(triggerClass, open && CONTROL_OPEN)} title="Select projects">
-        <Layers size={14} className="text-[#6a7282] shrink-0" />
+    <Dropdown
+      open={open}
+      // Several projects may be ticked in one visit, so a row does not close it.
+      onOpenChange={(next, info) => {
+        if (info.source === 'trigger') (next ? toggle : close)();
+      }}
+      trigger={['click']}
+      menu={{
+        items: [
+          // One project always stays selected, so not all means some.
+          { key: 'all', label: row('All projects', allProjectsSelected, !allProjectsSelected) },
+          { type: 'divider' },
+          ...PROJECTS.map(p => ({ key: p.id, label: row(p.name, selectedProjectIds.includes(p.id)) })),
+        ],
+        onClick: ({ key }) => (key === 'all' ? selectAllProjects() : toggleProject(key)),
+      }}
+    >
+      <Button variant="outlined" className={cn(triggerClass, open && CONTROL_OPEN)} title="Select projects">
+        <Stack size={14} className="shrink-0" />
         <span className="font-medium max-w-[140px] truncate">{label}</span>
-        <ChevronDown size={14} className={`text-[#62748e] shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
-      </button>
-      {open && (
-        <div className={menuClass}>
-          <button
-            onClick={selectAllProjects}
-            className={`cursor-pointer w-full flex items-center gap-2 text-left px-3 py-2 text-[13px] font-['Cabin',sans-serif] hover:bg-[#f9fafb] transition-colors ${
-              allProjectsSelected ? 'text-[#0a2333] font-medium' : 'text-[#62748e]'
-            }`}
-          >
-            <span
-              className={`w-4 h-4 shrink-0 rounded border flex items-center justify-center ${
-                allProjectsSelected ? 'bg-[#0a2333] border-[#0a2333]' : 'border-[#e5e7eb]'
-              }`}
-            >
-              {allProjectsSelected && <Check size={11} className="text-white" />}
-            </span>
-            All projects
-          </button>
-          <div className="my-1 border-t border-[#e5e7eb]" />
-          {PROJECTS.map(p => {
-            const checked = selectedProjectIds.includes(p.id);
-            return (
-              <button
-                key={p.id}
-                onClick={() => toggleProject(p.id)}
-                className={`cursor-pointer w-full flex items-center gap-2 text-left px-3 py-2 text-[13px] font-['Cabin',sans-serif] hover:bg-[#f9fafb] transition-colors ${
-                  checked ? 'text-[#0a2333] font-medium' : 'text-[#62748e]'
-                }`}
-              >
-                <span
-                  className={`w-4 h-4 shrink-0 rounded border flex items-center justify-center ${
-                    checked ? 'bg-[#0a2333] border-[#0a2333]' : 'border-[#e5e7eb]'
-                  }`}
-                >
-                  {checked && <Check size={11} className="text-white" />}
-                </span>
-                {p.name}
-              </button>
-            );
-          })}
-        </div>
-      )}
-    </div>
+        <CaretDown size={14} className={`shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
+      </Button>
+    </Dropdown>
   );
 }
 
 // Channel types, with the icon each one is shown with.
-const CHANNEL_ICONS: Record<string, typeof Radio> = {
-  app: Smartphone,
+const CHANNEL_ICONS: Record<string, typeof Broadcast> = {
+  app: DeviceMobile,
   web: Globe,
-  api: Cable,
-  chat: MessageCircle,
+  api: Plugs,
+  chat: ChatCircle,
 };
 
 function ChannelIcon({ type, className }: { type?: string; className?: string }) {
-  const Icon = CHANNEL_ICONS[type ?? ''] ?? Radio;
+  const Icon = CHANNEL_ICONS[type ?? ''] ?? Broadcast;
   return <Icon size={14} className={className} />;
 }
 
 function ChannelSelector() {
   const { open, toggle, close } = useMenuOpen();
   const { selectedChannelId, setChannel } = useScope();
-  const ref = useOutsideClose(close);
 
   const selected = CHANNELS.find(c => c.id === selectedChannelId);
 
   return (
-    <div ref={ref} className="relative">
-      <button onClick={toggle} className={cn(triggerClass, open && CONTROL_OPEN)} title="Select channel">
-        <ChannelIcon type={selected?.type} className="text-[#6a7282] shrink-0" />
-        <span className="font-medium max-w-[140px] truncate">{selected?.name}</span>
-        <ChevronDown size={14} className={`text-[#62748e] shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
-      </button>
-      {open && (
-        <div className={menuClass}>
-          {CHANNELS.map(c => (
-            <button
-              key={c.id}
-              onClick={() => {
-                setChannel(c.id);
-                close();
-              }}
-              className={`cursor-pointer w-full flex items-center gap-2 text-left px-3 py-2 text-[13px] font-['Cabin',sans-serif] hover:bg-[#f9fafb] transition-colors ${
-                c.id === selectedChannelId ? 'text-[#0a2333] font-medium' : 'text-[#62748e]'
-              }`}
-            >
-              <ChannelIcon
-                type={c.type}
-                className={`shrink-0 ${c.id === selectedChannelId ? 'text-[#0a2333]' : 'text-[#6a7282]'}`}
-              />
-              <span className="flex-1 whitespace-nowrap">{c.name}</span>
-              {c.isDefault && (
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-['Cabin',sans-serif] bg-[#f1f5f9] text-[#62748e]">
-                  DEFAULT
-                </span>
-              )}
-              {c.id === selectedChannelId && <Check size={14} className="text-[#0a2333] shrink-0" />}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
+    <DropdownButton
+      label="Channel"
+      value={selectedChannelId}
+      onChange={setChannel}
+      clearable={false}
+      title="Select channel"
+      className={triggerClass}
+      icon={<ChannelIcon type={selected?.type} className="shrink-0" />}
+      open={open}
+      onOpenChange={v => (v ? toggle() : close())}
+      options={CHANNELS.map(c => ({
+        value: c.id,
+        label: c.name,
+        menuLabel: (
+          <span className="flex items-center gap-2">
+            <ChannelIcon type={c.type} className="shrink-0" />
+            <span className="flex-1 whitespace-nowrap">{c.name}</span>
+            {c.isDefault && (
+              <Badge tone="neutral">DEFAULT</Badge>
+            )}
+          </span>
+        ),
+      }))}
+    />
   );
 }
 
 function LanguageSelector() {
   const { open, toggle, close } = useMenuOpen();
   const { selectedLanguageId, setLanguage } = useScope();
-  const ref = useOutsideClose(close);
-
-  const selected = LANGUAGES.find(l => l.id === selectedLanguageId) ?? LANGUAGES[0];
 
   return (
-    <div ref={ref} className="relative">
-      <button onClick={toggle} className={cn(triggerClass, open && CONTROL_OPEN)} title="Change language">
-        <Globe size={14} className="text-[#6a7282] shrink-0" />
-        <span className="font-medium">{selected.code}</span>
-        <ChevronDown size={14} className={`text-[#62748e] shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
-      </button>
-      {open && (
-        <div className={`${menuClass} left-auto right-0`}>
-          {LANGUAGES.map(l => (
-            <button
-              key={l.id}
-              onClick={() => {
-                setLanguage(l.id);
-                close();
-              }}
-              className={`cursor-pointer w-full flex items-center gap-2 text-left px-3 py-2 text-[13px] font-['Cabin',sans-serif] hover:bg-[#f9fafb] transition-colors ${
-                l.id === selectedLanguageId ? 'text-[#0a2333] font-medium' : 'text-[#62748e]'
-              }`}
-            >
-              <span className="flex-1 whitespace-nowrap">{l.name}</span>
-              {l.id === selectedLanguageId && <Check size={14} className="text-[#0a2333] shrink-0" />}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
+    <DropdownButton
+      label="Language"
+      value={selectedLanguageId}
+      onChange={setLanguage}
+      clearable={false}
+      align="right"
+      title="Change language"
+      className={triggerClass}
+      icon={<Translate size={14} className="shrink-0" />}
+      open={open}
+      onOpenChange={v => (v ? toggle() : close())}
+      options={LANGUAGES.map(l => ({ value: l.id, label: l.name, trigger: l.code }))}
+    />
   );
 }
 
@@ -202,23 +154,23 @@ function EnvironmentToggle() {
   const { environment, setEnvironment } = useEnvironment();
 
   return (
-    <div className="flex items-center h-9 rounded-lg border border-[#e5e7eb] overflow-hidden">
+    <div className="flex items-center h-[var(--control-height)] rounded-lg border border-[color:var(--border-default)] overflow-hidden">
       <button
         onClick={() => setEnvironment('production')}
-        className={`cursor-pointer h-full px-3 text-[12px] font-['Cabin',sans-serif] font-medium transition-colors ${
+        className={`cursor-pointer h-full px-3 font-normal text-[12px] transition-colors ${
           environment === 'production'
-            ? 'bg-[#0a2333] text-white'
-            : 'bg-white text-[#6a7282] hover:bg-[#f9fafb]'
+            ? 'bg-[color:var(--primary-default)] text-[color:var(--text-inverse)]'
+            : 'bg-[color:var(--surface-default)] text-[color:var(--text-tertiary)] hover:bg-[color:var(--surface-hover)]'
         }`}
       >
         Production
       </button>
       <button
         onClick={() => setEnvironment('test')}
-        className={`cursor-pointer h-full px-3 text-[12px] font-['Cabin',sans-serif] font-medium transition-colors ${
+        className={`cursor-pointer h-full px-3 font-normal text-[12px] transition-colors ${
           environment === 'test'
-            ? 'bg-[#FEF3C7] text-[#D97706] border-l border-[#F59E0B]'
-            : 'bg-white text-[#6a7282] hover:bg-[#f9fafb] border-l border-[#e5e7eb]'
+            ? 'bg-[color:var(--status-warning-bg-default)] text-[color:var(--status-warning-action-hover)] border-l border-[color:var(--border-default)]'
+            : 'bg-[color:var(--surface-default)] text-[color:var(--text-tertiary)] hover:bg-[color:var(--surface-hover)] border-l border-[color:var(--border-default)]'
         }`}
       >
         Test
@@ -226,6 +178,12 @@ function EnvironmentToggle() {
     </div>
   );
 }
+
+// Off for now: there is no global search in the product, and a field that
+// searches nothing is worse than no field (Yana, 18 Dec). The state and the
+// action stay — SET_GLOBAL_SEARCH is still in the store — so this comes back
+// by flipping the flag, the same way the Dashboards nav item waits in IconNav.
+const GLOBAL_SEARCH = false;
 
 export function TopBar() {
   const { state, dispatch } = useApp();
@@ -235,45 +193,45 @@ export function TopBar() {
   const { inTest } = useTestScope();
 
   return (
-    <div className="bg-white flex h-16 items-center justify-between px-6 py-3.5 border-b border-[#e2e8f0] shrink-0 z-20">
-      {/* Left: Logo + Scope selectors + Search */}
-      <div className="flex gap-4 items-center flex-1 min-w-0">
+    <div className="bg-[color:var(--surface-default)] flex h-16 items-center justify-between px-6 py-3.5 border-b border-[color:var(--border-default)] shrink-0 z-20">
+      {/* Left: Logo + Scope selectors */}
+      {/* Not `flex-1`: that was there to stretch the search field, and with the
+          field hidden it only ate the room the stats on the right need — on a
+          narrow window they were pushed under the selectors. `justify-between`
+          on the row already puts this block left. */}
+      <div className="flex gap-4 items-center min-w-0">
         <div className="w-[164px] shrink-0">
           <DragonpassLogo className="h-[22px] w-auto" />
         </div>
         <ProjectSelector />
         <ChannelSelector />
-        <div className="relative h-9 flex-1 min-w-[140px] max-w-[448px]">
-          <div className="absolute left-2.5 top-2.5">
-            <Search size={16} className="text-[#0a2333]" />
-          </div>
-          <input
+        {GLOBAL_SEARCH && (
+          <Input
             type="text"
             placeholder="Search by name, ID, location..."
             value={state.globalSearchQuery}
-            onChange={e => dispatch({ type: 'SET_GLOBAL_SEARCH', payload: e.target.value })}
-            className={`${FIELD_BASE} h-full w-full rounded-lg pl-9 pr-3 py-1 text-[14px]`}
+            onChange={value => dispatch({ type: 'SET_GLOBAL_SEARCH', payload: value })}
+            prefix={<MagnifyingGlass size={16} className="text-[color:var(--text-primary)]" />}
+            className="flex-1 min-w-[140px] max-w-[448px]"
           />
-        </div>
+        )}
       </div>
 
       {/* Right: Stats + Environment Toggle + Notification */}
       <div className="flex gap-4 items-center shrink-0 pl-4">
         <div className="flex gap-4 items-center">
           <div className="flex gap-2 items-center">
-            <span className="font-['Cabin',sans-serif] font-bold text-[16px] text-[#0a2333]">42</span>
-            <span className="font-['Cabin',sans-serif] text-[14px] text-[#6a7282]">Requests today</span>
+            <span className="font-bold text-[16px] text-[color:var(--text-primary)]">42</span>
+            <span className="text-[14px] text-[color:var(--text-tertiary)]">Requests today</span>
           </div>
           <div className="flex gap-2 items-center">
-            <span className="font-['Cabin',sans-serif] font-bold text-[16px] text-[#0a2333]">12m</span>
-            <span className="font-['Cabin',sans-serif] text-[14px] text-[#6a7282]">Avg. resolution time</span>
+            <span className="font-bold text-[16px] text-[color:var(--text-primary)]">12m</span>
+            <span className="text-[14px] text-[color:var(--text-tertiary)]">Avg. resolution time</span>
           </div>
         </div>
         <LanguageSelector />
         {!inTest && <EnvironmentToggle />}
-        <button className="cursor-pointer relative rounded-md w-9 h-9 flex items-center justify-center hover:bg-gray-100 transition-colors">
-          <Bell size={20} className="text-[#525252]" />
-        </button>
+        <IconButton icon={Bell} variant="text" aria-label="Notifications" />
       </div>
     </div>
   );

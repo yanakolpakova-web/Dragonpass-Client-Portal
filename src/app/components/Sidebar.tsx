@@ -1,7 +1,8 @@
-import { LayoutDashboard, Plus } from 'lucide-react';
+import { SquaresFour, Plus } from '@phosphor-icons/react';
 import { useApp } from '../store';
 import { SearchInput } from './shared/SearchInput';
-import { CONTROL_BASE } from './shared/fieldStyles';
+import { Button } from './shared/Button';
+import { BODY_STRONG } from './shared/typeStyles';
 
 export function Sidebar() {
   const { state, dispatch, filteredDashboards, activeDashboard } = useApp();
@@ -20,14 +21,14 @@ export function Sidebar() {
   };
 
   return (
-    <div className="bg-white w-[280px] flex flex-col border-r border-[rgba(0,0,0,0.04)] shrink-0 px-4 pb-6 pt-5 gap-4 overflow-hidden">
+    <div className="bg-[color:var(--surface-default)] w-[280px] flex flex-col border-r border-[color:var(--border-default)] shrink-0 px-4 pb-6 pt-5 gap-4 overflow-hidden">
       {/* Header */}
       <div className="flex flex-col gap-3 shrink-0">
           <div className="flex flex-col gap-1">
-            <h1 className="font-['Cabin',sans-serif] font-bold text-[15px] text-[#0a2333]">
+            <h1 className="font-bold text-[16px] text-[color:var(--text-primary)]">
               Dashboards
             </h1>
-            <p className="font-['Cabin',sans-serif] text-[13px] text-[#6a7282]">
+            <p className="text-[14px] text-[color:var(--text-tertiary)]">
               Build your custom comprehensive analytics dashboard for program performance
             </p>
           </div>
@@ -46,18 +47,18 @@ export function Sidebar() {
       <div className="min-h-0 overflow-y-auto flex flex-col gap-1">
         {filteredDashboards.saved.length === 0 && !state.dashboardSearchQuery ? (
           <div className="flex flex-col items-center text-center gap-2 px-4 py-10">
-            <div className="w-12 h-12 rounded-full bg-[#f1f5f9] flex items-center justify-center">
-              <LayoutDashboard size={22} className="text-[#62748e]" />
+            <div className="w-12 h-12 rounded-full bg-[color:var(--surface-tile)] flex items-center justify-center">
+              <SquaresFour size={22} className="text-[color:var(--text-tertiary)]" />
             </div>
-            <p className="font-['Cabin',sans-serif] font-bold text-[14px] text-[#0a2333]">
+            <p className={BODY_STRONG}>
               No dashboards yet
             </p>
-            <p className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282]">
+            <p className="text-[12px] text-[color:var(--text-tertiary)]">
               Create your first dashboard to start tracking what matters to you.
             </p>
           </div>
         ) : filteredDashboards.saved.length === 0 ? (
-          <p className="text-[13px] text-[#6a7282] font-['Cabin',sans-serif] pl-3 py-2 italic">
+          <p className="text-[14px] text-[color:var(--text-tertiary)] pl-3 py-2 italic">
             No dashboards match "{state.dashboardSearchQuery}"
           </p>
         ) : (
@@ -65,15 +66,15 @@ export function Sidebar() {
             <button
               key={d.id}
               onClick={() => handleDashboardClick(d.id)}
-              className={`cursor-pointer h-9 rounded-md w-full text-left px-3 py-2 transition-colors font-['Cabin',sans-serif] font-medium text-[14px] leading-5 flex items-center justify-between ${
+              className={`cursor-pointer h-9 rounded-md w-full text-left px-3 py-2 transition-colors font-medium text-[14px] leading-5 flex items-center justify-between ${
                 state.activeDashboardId === d.id
-                  ? 'bg-[#f1f5f9] text-[#0a2333]'
-                  : 'text-[#6a7282] hover:bg-[#f9fafb] hover:text-[#0a2333]'
+                  ? 'bg-[color:var(--surface-selected)] text-[color:var(--text-primary)]'
+                  : 'text-[color:var(--text-tertiary)] hover:bg-[color:var(--surface-hover)] hover:text-[color:var(--text-primary)]'
               }`}
             >
               <span>{d.name}</span>
               {d.isDirty && (
-                <span className="w-2 h-2 rounded-full bg-[#f59e0b]" title="Unsaved changes" />
+                <span className="w-2 h-2 rounded-full bg-[color:var(--status-warning-accent)]" title="Unsaved changes" />
               )}
             </button>
           ))
@@ -81,13 +82,9 @@ export function Sidebar() {
       </div>
 
       {/* Pinned below the list */}
-      <button
-        onClick={handleNewDashboard}
-        className={`${CONTROL_BASE} cursor-pointer shrink-0 h-9 rounded-lg w-full flex items-center justify-center gap-1.5 text-[14px] font-medium text-[#0a2333]`}
-      >
-        <Plus size={14} />
+      <Button variant="outlined" icon={Plus} iconLeft onClick={handleNewDashboard} className="w-full shrink-0">
         New dashboard
-      </button>
+      </Button>
     </div>
   );
 }

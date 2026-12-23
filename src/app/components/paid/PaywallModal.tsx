@@ -1,12 +1,12 @@
-import { Loader2, AlertCircle, Check, Lock } from 'lucide-react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../ui/dialog';
+import { CircleNotch, WarningCircle, Check, Crown } from '@phosphor-icons/react';
+import { Modal, MODAL_SM } from '../shared/Modal';
 import { Button } from '../shared/Button';
 import { UpgradeCta, UPGRADE_CTA_LABEL } from '../shared/UpgradeCta';
-import { PaidMark } from '../shared/PaidMark';
 import type { PaidState } from '../shared/paidState';
 import { offersTrial } from '../shared/paidState';
 import type { PaidEntry } from './paywallCopy';
 import * as copy from './paywallCopy';
+import { PaidMark } from '../shared/PaidMark';
 
 // The paywall. One component for every blocked click in the product, because
 // §4.2 requires the click to return the user to the screen they were on — a
@@ -60,13 +60,13 @@ export function paywallTitle({ entry, phase = 'offer' }: Pick<PaywallProps, 'ent
 
 function ScopeList() {
   return (
-    <ul className="rounded-lg border border-[#e5e7eb] bg-[#f9fafb] px-4 py-3 space-y-1.5">
+    <ul className="rounded-lg border border-[color:var(--border-default)] bg-[color:var(--surface-subtle)] px-4 py-3 space-y-1.5">
       {copy.SCOPE.map(line => (
         <li key={line.screen} className="flex items-start gap-2">
-          <Check size={14} className="mt-[2px] shrink-0 text-[#0a2333]" />
-          <span className="font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">
+          <Check size={14} className="mt-[2px] shrink-0 text-[color:var(--text-primary)]" />
+          <span className="text-[14px] text-[color:var(--text-primary)]">
             <span className="font-semibold">{line.screen}</span>
-            <span className="text-[#586e7d]"> — {line.actions}</span>
+            <span className="text-[color:var(--text-secondary)]"> — {line.actions}</span>
           </span>
         </li>
       ))}
@@ -82,15 +82,17 @@ function ScopeList() {
  * get". On an expired modal the identical list would read as "this is what you
  * have" while describing two things the tenant has just lost.
  *
- * So the same facts are split by whether they still hold. Four lines, two of
- * them ticks — which is the honest proportion after decision 5, and the first
- * thing the tenant sees. The locked half is muted, never struck through or
- * tinted red: §4.2's rule that a paid control must not look broken is about
- * this screen too.
+ * So the same facts are split by whether they still hold. The halves are
+ * stacked, Still yours first (Yana, 14 Dec): usage alerts and seats made them
+ * even, so the order is what carries the message now — the tenant reads four
+ * things they keep before anything they have lost. Side by side, the two
+ * compete and the eye picks whichever is darker. The locked half is muted,
+ * never struck through or tinted red: §4.2's rule that a paid control must not
+ * look broken is about this screen too.
  */
 function ExpiryStatus() {
   return (
-    <div className="rounded-lg border border-[#e5e7eb] overflow-hidden">
+    <div className="rounded-lg border border-[color:var(--border-default)] overflow-hidden">
       <Half heading={copy.STILL_YOURS_HEADING} items={copy.STILL_YOURS} />
       <Half heading={copy.NEEDS_PRO_HEADING} items={copy.NEEDS_PRO} locked />
     </div>
@@ -103,21 +105,21 @@ function Half({
   locked = false,
 }: { heading: string; items: { label: string; detail: string }[]; locked?: boolean }) {
   return (
-    <div className={locked ? 'border-t border-[#e5e7eb] bg-[#f9fafb] px-4 py-3' : 'bg-white px-4 py-3'}>
-      <p className="font-['Cabin',sans-serif] text-[11px] font-semibold uppercase tracking-wider text-[#6a7282]">
+    <div className={locked ? 'border-t border-[color:var(--border-default)] bg-[color:var(--surface-subtle)] px-4 py-3' : 'bg-[color:var(--surface-default)] px-4 py-3'}>
+      <p className="text-[12px] font-semibold uppercase tracking-wider text-[color:var(--text-tertiary)]">
         {heading}
       </p>
       <ul className="mt-2 space-y-1.5">
         {items.map(item => (
           <li key={item.label} className="flex items-start gap-2">
             {locked ? (
-              <Lock size={13} strokeWidth={2.5} aria-hidden className="mt-[3px] shrink-0 text-[#5b21b6]" />
+              <Crown size={13} strokeWidth={2.5} aria-hidden className="mt-[3px] shrink-0 text-[color:var(--commercial-pro-text)]" />
             ) : (
-              <Check size={14} aria-hidden className="mt-[2px] shrink-0 text-[#0a2333]" />
+              <Check size={14} aria-hidden className="mt-[2px] shrink-0 text-[color:var(--text-primary)]" />
             )}
-            <span className="font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">
+            <span className="text-[14px] text-[color:var(--text-primary)]">
               <span className="font-semibold">{item.label}</span>
-              <span className="text-[#586e7d]"> — {item.detail}</span>
+              <span className="text-[color:var(--text-secondary)]"> — {item.detail}</span>
             </span>
           </li>
         ))}
@@ -146,27 +148,27 @@ export function PaywallBody({
   return (
     <div className="space-y-4">
       {failed ? (
-        <p className="font-['Cabin',sans-serif] text-[13px] text-[#586e7d] leading-relaxed">
+        <p className="text-[14px] text-[color:var(--text-secondary)] leading-relaxed">
           {copy.FAILURE_BODY}
         </p>
       ) : canTrial ? (
         <>
-          <p className="font-['Cabin',sans-serif] text-[13px] text-[#586e7d] leading-relaxed">
+          <p className="text-[14px] text-[color:var(--text-secondary)] leading-relaxed">
             {copy.body(trialDays)}
           </p>
           <ScopeList />
-          <p className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282] leading-relaxed">
+          <p className="text-[12px] text-[color:var(--text-tertiary)] leading-relaxed">
             {copy.dates(trialStart, trialEnd)} {copy.closing}
           </p>
         </>
       ) : (
         <>
-          <p className="font-['Cabin',sans-serif] text-[13px] leading-relaxed">
-            <span className="font-semibold text-[#0a2333]">{copy.expiredLead(state, endedOn)}</span>{' '}
-            <span className="text-[#586e7d]">{copy.EXPIRED_CONSEQUENCE}</span>
+          <p className="text-[14px] leading-relaxed">
+            <span className="font-semibold text-[color:var(--text-primary)]">{copy.expiredLead(state, endedOn)}</span>{' '}
+            <span className="text-[color:var(--text-secondary)]">{copy.EXPIRED_CONSEQUENCE}</span>
           </p>
           <ExpiryStatus />
-          <p className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282] leading-relaxed">
+          <p className="text-[12px] text-[color:var(--text-tertiary)] leading-relaxed">
             {copy.expiredRestore(state)}
           </p>
         </>
@@ -188,7 +190,7 @@ export function PaywallBody({
             <Button onClick={onStartTrial} disabled={confirming} className="flex-1">
               {confirming ? (
                 <>
-                  <Loader2 size={14} className="animate-spin" />
+                  <CircleNotch size={14} className="animate-spin" />
                   Starting your trial…
                 </>
               ) : (
@@ -209,7 +211,7 @@ export function PaywallBody({
           // that would have answered them.
           <>
             {onOpenExports && (
-              <Button variant="ghost" onClick={onOpenExports} className="shrink-0 whitespace-nowrap">
+              <Button variant="outlined" onClick={onOpenExports} className="shrink-0 whitespace-nowrap">
                 {copy.CTA_EXPORTS}
               </Button>
             )}
@@ -229,24 +231,22 @@ export function PaywallModal({
   ...props
 }: PaywallProps & { open: boolean; onClose: () => void }) {
   const failed = props.phase === 'failed';
-  // The locked pill the tenant clicked, carried into the modal it opened, so
-  // the mark on the control and the reason it did nothing are the same object.
-  // The offer needs no such thing: its whole body is the explanation.
-  const expired = !failed && !offersTrial(props.state);
+  // The badge goes where the modal says PRO is needed, which is every variant
+  // but the failure: that one is about a trial that did not start, not about
+  // the tier (Yana, 11 Dec).
+  const needsPro = !failed;
   return (
-    <Dialog open={open} onOpenChange={o => !o && onClose()}>
-      <DialogContent className="sm:max-w-[480px] p-0 bg-white border border-[#e5e7eb] rounded-xl overflow-hidden">
-        <DialogHeader className="px-6 pt-6 pb-0">
-          <DialogTitle className="font-['Cabin',sans-serif] font-bold text-[18px] text-[#0a2333] flex items-center gap-2">
-            {failed && <AlertCircle size={18} className="shrink-0 text-[#dc2626]" />}
+    <Modal open={open} onClose={() => onClose()} width={MODAL_SM} label="Upgrade required">
+        <div className="px-6 pt-6 pb-0">
+          <h2 className="font-bold text-[20px] text-[color:var(--text-primary)] flex items-center gap-2">
+            {failed && <WarningCircle size={18} className="shrink-0 text-[color:var(--status-error-text)]" />}
             {paywallTitle(props)}
-            {expired && <PaidMark locked className="ml-0.5 shrink-0" />}
-          </DialogTitle>
-        </DialogHeader>
+            {needsPro && <PaidMark className="ml-0.5 shrink-0" />}
+          </h2>
+        </div>
         <div className="px-6 pb-6 pt-3">
           <PaywallBody {...props} />
         </div>
-      </DialogContent>
-    </Dialog>
+    </Modal>
   );
 }

@@ -1,29 +1,43 @@
 import { useState, useRef, useEffect, useCallback, useLayoutEffect } from 'react';
-import {
-  LayoutDashboard, Users, X,
-  ArrowUpRight, ArrowDownRight, Star, CheckCircle, ShoppingCart, Gift,
-  DollarSign, BarChart, GripVertical, ChevronDown, ChevronLeft, ChevronRight, Check,
-  Clock, Percent, RefreshCw, PieChart, Receipt,
-} from 'lucide-react';
+import { IconButton } from './shared/IconButton';
+import { Pagination } from './shared/Pagination';
+import { SquaresFour, Users, X, ArrowUpRight, ArrowDownRight, Star, CheckCircle, ShoppingCart, Gift, CurrencyDollar, ChartBar, DotsSixVertical, Check, Clock, Percent, ArrowsClockwise, ChartPie, Receipt } from '@phosphor-icons/react';
 import { useApp } from '../store';
-import { CONTROL_BASE, CONTROL_OPEN } from './shared/fieldStyles';
-import { cn } from './ui/utils';
+import { DropZone, DropPlaceholder } from './shared/DropZone';
 import { ALL_WIDGETS } from '../data';
 import { activitySummaryRows, bucketColumnLabel, supportsPaging } from '../timeSeries';
 import { Widget, DateRange, Grain } from '../types';
 import { getChartForWidget, CHANNEL_PERFORMANCE, TOP_SUPPLIERS } from './charts/ChartVisualizations';
 import { KpiTrendModal } from './charts/KpiTrendModal';
 import { WidgetExport } from './paid/WidgetExport';
+import { Table, type Column } from './shared/Table';
+import { Badge, type BadgeTone } from './shared/Badge';
 
 // ── Helpers ─────────────────────────────────────────────────
 
 const GRID_COLS = 12;
 
 // The width WidgetExport occupies measured from the card's right edge: the
-// badge slot (always the locked variant, the widest it gets), the 6px gap, the
-// 36px button and the 8px inset. Titles reserve it so a long name runs to an
-// ellipsis instead of under the badge.
-const EXPORT_SLOT = 'pr-[82px]';
+// 36px button, its 8px inset and an 8px gap. The mark is a corner crown inside
+// the button now, overhanging 4px into that inset rather than sitting beside
+// the button, so nothing is reserved for it. Titles reserve the rest so a long
+// name runs to an ellipsis instead of under the button.
+const CORNER_SLOT = 'pr-[52px]';
+
+// The builder's cross, in the corner Export takes on a saved dashboard. The two
+// are never on screen together, so they share the slot and its size.
+function RemoveWidget({ name, onRemove }: { name: string; onRemove: () => void }) {
+  return (
+    <IconButton
+      icon={X}
+      variant="text"
+      onClick={onRemove}
+      title={`Remove ${name}`}
+      aria-label={`Remove ${name}`}
+      className="absolute top-2 right-2 z-10 opacity-0 group-hover:opacity-100"
+    />
+  );
+}
 
 function getColSpan(widget: Widget): number {
   if (widget.colSpan) return widget.colSpan;
@@ -54,13 +68,13 @@ function EmptyState({ empty = false }: { empty?: boolean }) {
   return (
     <div className="flex-1 flex items-center justify-center">
       <div className="text-center max-w-[420px]">
-        <div className="mx-auto w-16 h-16 rounded-full bg-[#f1f5f9] flex items-center justify-center mb-4">
-          <LayoutDashboard size={32} className="text-[#62748e]" />
+        <div className="mx-auto w-16 h-16 rounded-full bg-[color:var(--surface-tile)] flex items-center justify-center mb-4">
+          <SquaresFour size={32} className="text-[color:var(--text-tertiary)]" />
         </div>
-        <h2 className="font-['Cabin',sans-serif] font-bold text-[18px] text-[#0a2333] mb-2">
+        <h2 className="font-bold text-[20px] text-[color:var(--text-primary)] mb-2">
           {empty ? 'No widgets yet' : 'Select a dashboard'}
         </h2>
-        <p className="font-['Cabin',sans-serif] text-[14px] text-[#62748e] mb-6">
+        <p className="text-[14px] text-[color:var(--text-tertiary)] mb-6">
           {empty
             ? 'Add widgets from the library on the left to build this dashboard.'
             : 'Choose a dashboard from the sidebar or create a new one to get started.'}
@@ -80,7 +94,7 @@ function ResizeHandle({ onResizeStart }: { onResizeStart: (e: React.MouseEvent) 
       title="Drag to resize"
     >
       <svg width="14" height="14" viewBox="0 0 6 6" fill="none" className="absolute bottom-[3px] right-[3px]">
-        <path d="M6 0H0L6 6V0Z" fill="#1D293D" opacity="0.5" />
+        <path d="M6 0H0L6 6V0Z" fill="var(--icon-secondary)" opacity="0.5" />
       </svg>
     </div>
   );
@@ -91,7 +105,7 @@ function ResizeHandle({ onResizeStart }: { onResizeStart: (e: React.MouseEvent) 
 // The icon each KPI is shown with, on the card and in its trend modal.
 const KPI_ICONS: Record<string, React.ElementType> = {
   'w-transaction-revenue': Receipt,
-  'w-revenue-mix': PieChart,
+  'w-revenue-mix': ChartPie,
   'w-conversion-rate-fin': Percent,
   'w-order-confirmation': CheckCircle,
   'w-automation-rate': Percent,
@@ -99,20 +113,20 @@ const KPI_ICONS: Record<string, React.ElementType> = {
   'w-mau': Users,
   'w-dau-engagement': Clock,
   'w-mac-orders': ShoppingCart,
-  'w-total-requests': BarChart,
+  'w-total-requests': ChartBar,
   'w-request-rate': Percent,
-  'w-repeat-users': RefreshCw,
+  'w-repeat-users': ArrowsClockwise,
   'w-eligible-members': Users,
   'w-active-members': CheckCircle,
   'w-engagement-rate': ArrowUpRight,
-  'w-gmv': DollarSign,
+  'w-gmv': CurrencyDollar,
   'w-total-orders': ShoppingCart,
   'w-entitlement-util': Gift,
   'w-satisfaction': Star,
 };
 
-export function KpiIcon({ widgetId, className = 'text-[#62748e]' }: { widgetId: string; className?: string }) {
-  const Icon = KPI_ICONS[widgetId] ?? BarChart;
+export function KpiIcon({ widgetId, className = 'text-[color:var(--text-tertiary)]' }: { widgetId: string; className?: string }) {
+  const Icon = KPI_ICONS[widgetId] ?? ChartBar;
   return <Icon size={16} className={className} />;
 }
 
@@ -137,18 +151,18 @@ function KpiCard({
       onKeyDown={onOpenTrend ? e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpenTrend(); } } : undefined}
       role={onOpenTrend ? 'button' : undefined}
       tabIndex={onOpenTrend ? 0 : undefined}
-      className={`bg-white rounded-xl border border-[#e2e8f0] relative group min-w-0 h-full select-none transition-[box-shadow,background-color,border-color] duration-200 ${
-        isDragging ? 'shadow-lg shadow-black/15 scale-[1.02] z-50 ring-2 ring-[#0a2333]/10' : ''
+      className={`bg-[color:var(--surface-default)] rounded-xl border border-[color:var(--border-default)] relative group min-w-0 h-full select-none transition-[box-shadow,background-color,border-color] duration-200 ${
+        isDragging ? 'shadow-[var(--effect-shadow-overlay)] scale-[1.02] z-50 ring-2 ring-[color:var(--effect-focus-ring)]' : ''
       } ${
         onOpenTrend
-          ? 'cursor-pointer hover:border-[#0a2333]/30 hover:bg-[#f9fafb] focus:outline-none focus-visible:border-[#0a2333] focus-visible:ring-2 focus-visible:ring-[#0a2333]/20'
+          ? 'cursor-pointer hover:border-[color:var(--border-pressed)]/30 hover:bg-[color:var(--surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--border-pressed)]'
           : ''
       }`}
       style={{ height: extraHeight ? `calc(100% + ${extraHeight}px)` : undefined }}
     >
       {isEditMode && (
-        <div className="absolute top-2 left-2 text-[#62748e] cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity z-10">
-          <GripVertical size={14} />
+        <div className="absolute top-2 left-2 text-[color:var(--text-tertiary)] cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity z-10">
+          <DotsSixVertical size={14} />
         </div>
       )}
 
@@ -156,31 +170,26 @@ function KpiCard({
 
       <div className="p-4 flex flex-col gap-1 h-full">
         {onRemove && (
-          <button
-            onClick={onRemove}
-            className="cursor-pointer absolute top-2 right-2 w-6 h-6 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 hover:bg-gray-100 transition-all z-10"
-          >
-            <X size={14} className="text-[#62748e]" />
-          </button>
+          <RemoveWidget name={widget.name} onRemove={onRemove} />
         )}
         <div className="flex items-center justify-between">
-          <div className={`flex items-center gap-2 min-w-0 ${exportable ? EXPORT_SLOT : ''}`}>
+          <div className={`flex items-center gap-2 min-w-0 ${exportable || onRemove ? CORNER_SLOT : ''}`}>
             <KpiIcon widgetId={widget.id} />
-            <span className="font-['Cabin',sans-serif] text-[13px] text-[#62748e] truncate">{widget.name}</span>
+            <span className="text-[14px] text-[color:var(--text-tertiary)] truncate">{widget.name}</span>
           </div>
         </div>
         <div className="flex items-baseline gap-2">
-          <span className="font-['Cabin',sans-serif] font-bold text-[28px] text-[#0a2333] leading-tight">
+          <span className="font-bold text-[28px] text-[color:var(--text-primary)] leading-tight">
             {widget.mockValue ?? '—'}
           </span>
           {widget.mockTrend !== undefined && (
-            <span className={`flex items-center gap-0.5 font-['Cabin',sans-serif] text-[12px] ${widget.mockTrend >= 0 ? 'text-[#008236]' : 'text-[#d4183d]'}`}>
+            <span className={`flex items-center gap-0.5 text-[12px] ${widget.mockTrend >= 0 ? 'text-[color:var(--status-success-text)]' : 'text-[color:var(--status-error-text)]'}`}>
               {widget.mockTrend >= 0 ? <ArrowUpRight size={12} /> : <ArrowDownRight size={12} />}
               {Math.abs(widget.mockTrend)}%
             </span>
           )}
         </div>
-        <p className="font-['Cabin',sans-serif] text-[12px] text-[#62748e]">
+        <p className="text-[12px] text-[color:var(--text-tertiary)]">
           {widget.mockSubtext ?? widget.description}
         </p>
       </div>
@@ -206,40 +215,35 @@ function ChartPlaceholder({
 }) {
   return (
     <div
-      className={`bg-white rounded-xl border border-[#e2e8f0] relative group h-full select-none transition-shadow duration-200 ${
-        isDragging ? 'shadow-lg shadow-black/15 scale-[1.02] z-50 ring-2 ring-[#0a2333]/10' : ''
+      className={`bg-[color:var(--surface-default)] rounded-xl border border-[color:var(--border-default)] relative group h-full select-none transition-shadow duration-200 ${
+        isDragging ? 'shadow-[var(--effect-shadow-overlay)] scale-[1.02] z-50 ring-2 ring-[color:var(--effect-focus-ring)]' : ''
       }`}
     >
       {isEditMode && (
-        <div className="absolute top-2 left-2 text-[#62748e] cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity z-10">
-          <GripVertical size={14} />
+        <div className="absolute top-2 left-2 text-[color:var(--text-tertiary)] cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity z-10">
+          <DotsSixVertical size={14} />
         </div>
       )}
 
       {onRemove && (
-        <button
-          onClick={onRemove}
-          className="cursor-pointer absolute top-2 right-2 w-6 h-6 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 hover:bg-gray-100 transition-all z-10"
-        >
-          <X size={14} className="text-[#62748e]" />
-        </button>
+        <RemoveWidget name={widget.name} onRemove={onRemove} />
       )}
       {exportable && <WidgetExport widget={widget} />}
 
       <div className="p-4">
-        <h3 className={`font-['Cabin',sans-serif] font-bold text-[15px] text-[#0a2333] truncate ${exportable ? EXPORT_SLOT : ''}`}>
+        <h3 className={`font-bold text-[16px] text-[color:var(--text-primary)] truncate ${exportable || onRemove ? CORNER_SLOT : ''}`}>
           {widget.name}
         </h3>
-        <p className={`font-['Cabin',sans-serif] text-[12px] text-[#6a7282] mb-3 ${exportable ? EXPORT_SLOT : ''}`}>
+        <p className={`text-[12px] text-[color:var(--text-tertiary)] mb-3 ${exportable || onRemove ? CORNER_SLOT : ''}`}>
           {widget.description}
         </p>
         <div style={{ minHeight: `${200 + (extraHeight ?? 0)}px` }}>
           {getChartForWidget(widget.id) ?? (
             <div
-              className="bg-[#f9fafb] rounded-lg flex items-center justify-center border border-dashed border-[#e2e8f0]"
+              className="bg-[color:var(--surface-subtle)] rounded-lg flex items-center justify-center border border-dashed border-[color:var(--border-default)]"
               style={{ height: `${200 + (extraHeight ?? 0)}px` }}
             >
-              <p className="font-['Cabin',sans-serif] text-[13px] text-[#62748e]">Chart visualization placeholder</p>
+              <p className="text-[14px] text-[color:var(--text-tertiary)]">Chart visualization placeholder</p>
             </div>
           )}
         </div>
@@ -253,48 +257,6 @@ function ChartPlaceholder({
 // ── Table Widget ────────────────────────────────────────────
 
 const PAGE_SIZES = [10, 20, 50, 100];
-
-function RowsPerPage({ value, onChange }: { value: number; onChange: (v: number) => void }) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    function handleClick(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
-    }
-    document.addEventListener('mousedown', handleClick);
-    return () => document.removeEventListener('mousedown', handleClick);
-  }, [open]);
-
-  return (
-    <div ref={ref} className="relative">
-      <button
-        onClick={() => setOpen(!open)}
-        className={cn(CONTROL_BASE, 'cursor-pointer flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-[13px] font-medium text-[#0a2333]', open && CONTROL_OPEN)}
-      >
-        {value}
-        <ChevronDown size={14} className={`text-[#62748e] transition-transform ${open ? 'rotate-180' : ''}`} />
-      </button>
-      {open && (
-        <div className="absolute left-0 bottom-full mb-1 bg-white rounded-lg border border-[#e5e7eb] shadow-lg py-1 z-50 min-w-[88px]">
-          {PAGE_SIZES.map(size => (
-            <button
-              key={size}
-              onClick={() => { onChange(size); setOpen(false); }}
-              className={`cursor-pointer w-full flex items-center justify-between gap-2 px-3 py-1.5 text-left text-[13px] font-['Cabin',sans-serif] hover:bg-[#f9fafb] transition-colors ${
-                size === value ? 'text-[#0a2333] font-medium' : 'text-[#62748e]'
-              }`}
-            >
-              {size}
-              {size === value && <Check size={14} className="text-[#0a2333] shrink-0" />}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
 
 // Tables with fixed contents, as opposed to the activity summary, which is
 // built from the selected date range.
@@ -339,22 +301,38 @@ const STATIC_TABLES: Record<string, { headers: string[]; rows: Cell[][] }> = {
   },
 };
 
-const BADGE_TONES = {
-  good: 'bg-[#dcfce7] text-[#166534]',
-  warn: 'bg-[#fef9c3] text-[#854d0e]',
-  bad: 'bg-[#fee2e2] text-[#991b1b]',
+// The widget table's pill is a badge, so it is `Badge` (D171). It was drawn
+// here by hand, on `status.*` rather than `badge.*` - the same values, the
+// wrong family - and being outside `Badge` it also missed the upper case every
+// badge wears, so `Excellent` read one way here and `CONFIRMED` another two
+// screens over. That is the drift the component exists to stop.
+const BADGE_TONES: Record<'good' | 'warn' | 'bad', BadgeTone> = {
+  good: 'success',
+  warn: 'warning',
+  bad: 'error',
 };
 
 function TableCell({ cell }: { cell: Cell }) {
   if (typeof cell === 'object') {
-    return (
-      <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-['Cabin',sans-serif] ${BADGE_TONES[cell.tone]}`}>
-        {cell.badge}
-      </span>
-    );
+    return <Badge tone={BADGE_TONES[cell.tone]}>{cell.badge}</Badge>;
   }
   return <>{cell}</>;
 }
+
+type SummaryRow = ReturnType<typeof activitySummaryRows>[number];
+
+const summaryColumns = (bucket: string): Column<SummaryRow>[] => [
+  { title: bucket, cell: row => <span className="whitespace-nowrap">{row.bucket}</span> },
+  { title: 'New Members', cell: row => row.newUsers.toLocaleString() },
+  { title: 'Active Members', cell: row => row.activeUsers.toLocaleString() },
+  { title: 'Total Members', cell: row => row.totalUsers.toLocaleString() },
+  { title: 'Total Orders', cell: row => row.totalOrders },
+  { title: 'Entitlement', cell: row => row.entitlement.toLocaleString() },
+  { title: 'Purchased', cell: row => row.purchased },
+  { title: 'Value', cell: row => row.value },
+  { title: 'Utilization', cell: row => row.utilization },
+  { title: 'Conversion Rate', cell: row => row.conversionRate },
+];
 
 function TableWidget({
   widget, onRemove, isEditMode, extraHeight,
@@ -389,115 +367,61 @@ function TableWidget({
 
   return (
     <div
-      className={`bg-white rounded-xl border border-[#e2e8f0] relative group h-full select-none transition-shadow duration-200 ${
-        isDragging ? 'shadow-lg shadow-black/15 scale-[1.02] z-50 ring-2 ring-[#0a2333]/10' : ''
+      className={`bg-[color:var(--surface-default)] rounded-xl border border-[color:var(--border-default)] relative group h-full select-none transition-shadow duration-200 ${
+        isDragging ? 'shadow-[var(--effect-shadow-overlay)] scale-[1.02] z-50 ring-2 ring-[color:var(--effect-focus-ring)]' : ''
       }`}
     >
       {isEditMode && (
-        <div className="absolute top-2 left-2 text-[#62748e] cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity z-10">
-          <GripVertical size={14} />
+        <div className="absolute top-2 left-2 text-[color:var(--text-tertiary)] cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity z-10">
+          <DotsSixVertical size={14} />
         </div>
       )}
 
       {onRemove && (
-        <button
-          onClick={onRemove}
-          className="cursor-pointer absolute top-2 right-2 w-6 h-6 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 hover:bg-gray-100 transition-all z-10"
-        >
-          <X size={14} className="text-[#62748e]" />
-        </button>
+        <RemoveWidget name={widget.name} onRemove={onRemove} />
       )}
       {exportable && <WidgetExport widget={widget} />}
 
       <div className="p-4">
-        <h3 className={`font-['Cabin',sans-serif] font-bold text-[15px] text-[#0a2333] truncate ${exportable ? EXPORT_SLOT : ''}`}>
+        <h3 className={`font-bold text-[16px] text-[color:var(--text-primary)] truncate ${exportable || onRemove ? CORNER_SLOT : ''}`}>
           {widget.name}
         </h3>
-        <p className={`font-['Cabin',sans-serif] text-[12px] text-[#6a7282] mb-3 ${exportable ? EXPORT_SLOT : ''}`}>
+        <p className={`text-[12px] text-[color:var(--text-tertiary)] mb-3 ${exportable || onRemove ? CORNER_SLOT : ''}`}>
           {widget.description}
         </p>
         <div className="overflow-x-auto" style={{ maxHeight: extraHeight ? `${300 + extraHeight}px` : undefined }}>
-          <table className="w-full text-left">
-            <thead>
-              <tr className="border-b border-[#e2e8f0]">
-                {(staticTable?.headers
-                  ?? [bucketColumnLabel(range, grain), 'New Members', 'Active Members', 'Total Members', 'Total Orders', 'Entitlement', 'Purchased', 'Value', 'Utilization', 'Conversion Rate']
-                ).map(h => (
-                  <th key={h} className="py-2 px-3 font-['Cabin',sans-serif] font-semibold text-[11px] text-[#6a7282] uppercase tracking-wider whitespace-nowrap">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {staticTable?.rows.map((row, i) => (
-                <tr key={i} className="border-b border-[#f3f4f6] hover:bg-[#f9fafb]">
-                  {row.map((cell, j) => (
-                    <td key={j} className="py-2.5 px-3 font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">
-                      <TableCell cell={cell} />
-                    </td>
-                  ))}
-                </tr>
-              ))}
-              {!staticTable && visibleRows.map(row => (
-                <tr key={row.bucket} className="border-b border-[#f3f4f6] hover:bg-[#f9fafb]">
-                  <td className="py-2.5 px-3 font-['Cabin',sans-serif] text-[13px] text-[#0a2333] whitespace-nowrap">{row.bucket}</td>
-                  <td className="py-2.5 px-3 font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">{row.newUsers.toLocaleString()}</td>
-                  <td className="py-2.5 px-3 font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">{row.activeUsers.toLocaleString()}</td>
-                  <td className="py-2.5 px-3 font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">{row.totalUsers.toLocaleString()}</td>
-                  <td className="py-2.5 px-3 font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">{row.totalOrders}</td>
-                  <td className="py-2.5 px-3 font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">{row.entitlement.toLocaleString()}</td>
-                  <td className="py-2.5 px-3 font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">{row.purchased}</td>
-                  <td className="py-2.5 px-3 font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">{row.value}</td>
-                  <td className="py-2.5 px-3 font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">{row.utilization}</td>
-                  <td className="py-2.5 px-3 font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">{row.conversionRate}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          {staticTable ? (
+            <Table
+              bare
+              size="small"
+              columns={staticTable.headers.map((title, i) => ({
+                title,
+                cell: (row: Cell[]) => <TableCell cell={row[i]} />,
+              }))}
+              rows={staticTable.rows}
+              rowKey={row => String(row[0])}
+            />
+          ) : (
+            <Table
+              bare
+              size="small"
+              columns={summaryColumns(bucketColumnLabel(range, grain))}
+              rows={visibleRows}
+              rowKey={row => row.bucket}
+            />
+          )}
         </div>
 
         {paged && !staticTable && (
-        <div className="flex items-center justify-between gap-4 flex-wrap pt-3 mt-3 border-t border-[#e5e7eb]">
-          <div className="flex items-center gap-2">
-            <span className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282]">Rows per page</span>
-            <RowsPerPage value={pageSize} onChange={setPageSize} />
-          </div>
-
-          <div className="flex items-center gap-3">
-            <span className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282]">
-              {rows.length === 0 ? '0' : `${start + 1}–${Math.min(start + pageSize, rows.length)}`} of {rows.length}
-            </span>
-            <div className="flex items-center gap-1">
-              <button
-                onClick={() => setPage(current - 1)}
-                disabled={current === 1}
-                className="cursor-pointer w-8 h-8 flex items-center justify-center rounded-md hover:bg-gray-100 disabled:opacity-50 disabled:cursor-default transition-colors"
-                title="Previous page"
-              >
-                <ChevronLeft size={16} className="text-[#45556c]" />
-              </button>
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map(n => (
-                <button
-                  key={n}
-                  onClick={() => setPage(n)}
-                  className={`cursor-pointer w-8 h-8 flex items-center justify-center rounded-md font-['Cabin',sans-serif] text-[13px] transition-colors ${
-                    n === current ? 'bg-[#0a2333] text-white font-semibold' : 'text-[#45556c] hover:bg-gray-100'
-                  }`}
-                >
-                  {n}
-                </button>
-              ))}
-              <button
-                onClick={() => setPage(current + 1)}
-                disabled={current === totalPages}
-                className="cursor-pointer w-8 h-8 flex items-center justify-center rounded-md hover:bg-gray-100 disabled:opacity-50 disabled:cursor-default transition-colors"
-                title="Next page"
-              >
-                <ChevronRight size={16} className="text-[#45556c]" />
-              </button>
-            </div>
-          </div>
+        <div className="pt-3 mt-3 border-t border-[color:var(--border-default)]">
+          <Pagination
+            page={current}
+            pageSize={pageSize}
+            total={rows.length}
+            onChange={setPage}
+            pageSizes={PAGE_SIZES}
+            onPageSizeChange={setPageSize}
+          />
         </div>
         )}
       </div>
@@ -864,14 +788,9 @@ export function DashboardCanvas({
   if (widgets.length === 0) {
     const over = libDropIndex !== null;
     return (
-      <div
-        className={`flex-1 flex flex-col m-6 rounded-xl transition-colors ${
-          over ? 'bg-[#d1fae5]/50 border-2 border-dashed border-[#34d399]' : ''
-        }`}
-        {...dropProps}
-      >
+      <DropZone over={over} className="flex-1 flex flex-col m-6" {...dropProps}>
         <EmptyState empty={!!activeDashboard} />
-      </div>
+      </DropZone>
     );
   }
 
@@ -987,11 +906,11 @@ export function DashboardCanvas({
         {displayList.map((item, idx) => {
           if (item.kind === 'placeholder') {
             return (
-              <div
+              <DropPlaceholder
                 key="__placeholder__"
                 data-flip-key="__placeholder__"
-                className={`${colSpanClass(item.colSpan)} rounded-xl bg-[#d1fae5]/50`}
-                style={{ minHeight: placeholderHeight }}
+                className={colSpanClass(item.colSpan)}
+                minHeight={placeholderHeight}
               />
             );
           }

@@ -31,6 +31,18 @@ jobs:
       - run: npm ci
       - run: npx vite build
 
+      # The prototype as it stood before the move to Ant Design, served beside
+      # the current one at /before/ for comparison. Checked out after the main
+      # build: Tailwind scans the whole folder and would pick up its classes.
+      - uses: actions/checkout@v4
+        with:
+          ref: 22a25b94515b4e2ec7c60b7a5fd16e79b2de7719
+          path: before
+      - run: npm ci
+        working-directory: before
+      - run: npx vite build --base=/Dragonpass-Client-Portal/before/ --outDir ../dist/before
+        working-directory: before
+
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,0 +1,326 @@
+{
+  "_note": "The screens shots.mjs captures. Kept in a file because it was once passed inline and lost, after which the harness took zero screenshots and still exited 0 (D19). Each entry: name, the clicks to get there, and expect - what the probe must find, so a shot that lands on the wrong screen fails instead of quietly saving the wrong picture. Modal and menu shots wait longer than pages: their fade-in is an animation, and a shot taken mid-fade differs from one taken after it, which looks like a visual change when it is only timing.",
+  "shots": [
+    {
+      "name": "01-analytics-overview",
+      "steps": [],
+      "expect": {
+        "h1": "Analytics"
+      }
+    },
+    {
+      "name": "02-orders",
+      "steps": [
+        {
+          "click": "Orders"
+        }
+      ],
+      "expect": {
+        "h1": "Order"
+      }
+    },
+    {
+      "name": "03-benefits-usage",
+      "steps": [
+        {
+          "click": "Benefits"
+        },
+        {
+          "click": "Benefits Usage"
+        }
+      ],
+      "expect": {
+        "h1": "Benefits Usage"
+      }
+    },
+    {
+      "name": "04-benefit-activation",
+      "steps": [
+        {
+          "click": "Benefits"
+        },
+        {
+          "click": "Benefit Activation"
+        }
+      ]
+    },
+    {
+      "name": "05-settings-general",
+      "steps": [
+        {
+          "click": "Settings"
+        },
+        {
+          "click": "General Settings"
+        }
+      ],
+      "expect": {
+        "h1": "General Settings"
+      }
+    },
+    {
+      "name": "06-settings-plan",
+      "steps": [
+        {
+          "click": "Settings"
+        },
+        {
+          "click": "Plan"
+        }
+      ]
+    },
+    {
+      "name": "07-settings-team",
+      "steps": [
+        {
+          "click": "Settings"
+        },
+        {
+          "click": "Team Management"
+        }
+      ],
+      "expect": {
+        "h1": "Team Management"
+      }
+    },
+    {
+      "name": "08-settings-roles",
+      "steps": [
+        {
+          "click": "Settings"
+        },
+        {
+          "click": "Role Management"
+        }
+      ]
+    },
+    {
+      "name": "09-settings-channels",
+      "steps": [
+        {
+          "click": "Settings"
+        },
+        {
+          "click": "Channels"
+        }
+      ]
+    },
+    {
+      "name": "10-settings-modules",
+      "steps": [
+        {
+          "click": "Settings"
+        },
+        {
+          "click": "Product Modules"
+        }
+      ]
+    },
+    {
+      "name": "11-settings-developers",
+      "steps": [
+        {
+          "click": "Settings"
+        },
+        {
+          "click": "Developers"
+        }
+      ]
+    },
+    {
+      "name": "12-settings-exports",
+      "steps": [
+        {
+          "click": "Settings"
+        },
+        {
+          "click": "Export Management"
+        }
+      ],
+      "expect": {
+        "h1": "Export Management"
+      }
+    },
+    {
+      "name": "13-dev-docs",
+      "steps": [
+        {
+          "click": "Dev Docs"
+        }
+      ],
+      "settle": 1200,
+      "expect": {
+        "h1": "Dragonpass"
+      }
+    },
+    {
+      "name": "14-dashboard-builder",
+      "steps": [
+        {
+          "sel": "button[aria-label='New dashboard']"
+        }
+      ],
+      "settle": 1400
+    },
+    {
+      "name": "15-rail-collapsed",
+      "steps": [
+        {
+          "sel": "button[title='Collapse']"
+        }
+      ],
+      "settle": 800
+    },
+    {
+      "name": "16-account-menu",
+      "steps": [
+        {
+          "sel": "button[class*='h-[52px]']"
+        }
+      ],
+      "settle": 1800
+    },
+    {
+      "name": "17-topbar-scope-menu",
+      "steps": [
+        {
+          "click": "All projects"
+        }
+      ],
+      "settle": 1800
+    },
+    {
+      "name": "18-dashboard-actions-menu",
+      "steps": [
+        {
+          "sel": "button[aria-label='Share']"
+        }
+      ],
+      "settle": 1800,
+      "_note": "The dashboard's ⋮ menu became four icon buttons (Yana's own UEP-5378 work, 10 Dec), so the old selector matched nothing and this shot silently landed on plain Analytics. It now clicks Share, which opens its paywall. The before-baseline for this screen still shows the ⋮, so before and after differ by her change as well as by Ant."
+    },
+    {
+      "name": "19-daterange-open",
+      "steps": [
+        {
+          "click": "Last 30 Days"
+        }
+      ],
+      "settle": 1800
+    },
+    {
+      "name": "20-export-options-modal",
+      "steps": [
+        {
+          "sel": "button[aria-label='Export']"
+        }
+      ],
+      "settle": 1800,
+      "expect": {
+        "dialog": "Export"
+      },
+      "_note": "Export is PRO-gated, so this lands on the paywall for Export. Reached by its own icon button since the ⋮ menu was replaced; same caveat as 18."
+    },
+    {
+      "name": "21-test-mode",
+      "steps": [
+        {
+          "click": "Test"
+        }
+      ],
+      "settle": 1000
+    },
+    {
+      "name": "22-orders-detail-panel",
+      "steps": [
+        {
+          "click": "Orders",
+          "wait": 1400
+        },
+        {
+          "sel": "main tr[aria-label^='Open order']"
+        }
+      ],
+      "settle": 1800
+    },
+    {
+      "name": "23-orders-filter-open",
+      "steps": [
+        {
+          "click": "Orders",
+          "wait": 1400
+        },
+        {
+          "click": "Status"
+        }
+      ],
+      "settle": 1800
+    },
+    {
+      "name": "24-team-invite-modal",
+      "steps": [
+        {
+          "click": "Settings"
+        },
+        {
+          "click": "Team Management",
+          "wait": 1400
+        },
+        {
+          "click": "Invite member"
+        }
+      ],
+      "settle": 1800,
+      "expect": {
+        "dialog": "Invite"
+      }
+    },
+    {
+      "name": "25-paywall-modal",
+      "steps": [
+        {
+          "sel": "button[aria-label='Export Eligible Members']"
+        }
+      ],
+      "settle": 1800,
+      "expect": {
+        "dialog": "Export"
+      },
+      "_note": "A different way into the paywall from shot 20: a gated control on a metric card rather than the dashboard menu."
+    },
+    {
+      "name": "26-activation-drawer",
+      "steps": [
+        {
+          "click": "Benefits"
+        },
+        {
+          "click": "Benefit Activation"
+        },
+        {
+          "sel": "[aria-label^='Open q4-gold-tier']"
+        }
+      ],
+      "settle": 1800
+    },
+    {
+      "name": "27-benefit-detail",
+      "steps": [
+        {
+          "click": "Benefits"
+        },
+        {
+          "click": "Benefits Usage",
+          "wait": 1600
+        },
+        {
+          "sel": "[aria-label='Open Airport Lounge']"
+        }
+      ],
+      "expect": {
+        "h1": "Airport Lounge"
+      },
+      "settle": 1500
+    }
+  ]
+}

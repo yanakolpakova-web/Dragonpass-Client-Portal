@@ -1,0 +1,45 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as SearchInputStories from './SearchInput.stories';
+
+<Meta of={SearchInputStories} />
+
+# SearchInput
+
+The first thing in a filter row. A magnifier, a placeholder that says what can
+be searched, and a clear button once there is something to clear.
+
+<Canvas of={SearchInputStories.Filled} />
+
+## Width is fixed on purpose
+
+`w-[260px] shrink-0`. The search field anchors the left edge of the filter row,
+so it keeps its width while the dropdowns beside it hug their labels and the
+row wraps around them.
+
+## Placeholder
+
+Name the fields it actually searches — `Search by name, ID, location…` — not
+the action. "Search…" is the component's default and is only right when the
+scope is obvious from the page.
+
+## Rules
+
+**Do**
+
+- keep it first in the row
+- let `allowClear` do the clearing; there is no separate clear button to build
+
+**Don't**
+
+- give it its own Search button. Filtering is live
+- use it for a value the user is entering rather than looking for — that is a
+  field, not a search
+
+## Props
+
+<Controls />
+
+## Decisions behind this
+
+- **D11** — the border is `border.interactive` at rest, `border.pressed` once
+  focused

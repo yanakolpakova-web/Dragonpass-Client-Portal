@@ -1,31 +1,18 @@
+/* What is left of the shadcn stylesheet. The 120 colour variables and the
+   dark-mode block that stood here were read by nothing - only by the
+   @theme inline mapping in this same file, whose Tailwind names no class
+   used either. Removed 15 Dec (D75). The colours live in theme-vars.css,
+   generated from migration/tokens.json. */
 @custom-variant dark (&:is(.dark *));
 
 :root {
   /* ── Base ── */
   --font-size: 16px;
-  --background: #ffffff;
-  --foreground: oklch(0.145 0 0);
-  --card: #ffffff;
-  --card-foreground: oklch(0.145 0 0);
-  --popover: #ffffff;
-  --popover-foreground: oklch(0.145 0 0);
+  --background: var(--surface-default);
+  --foreground: var(--text-primary);
 
   /* ── Semantic UI tokens ── */
-  --primary: #0a2333;
-  --primary-foreground: #ffffff;
-  --secondary: #f3f4f6;
-  --secondary-foreground: #0a2333;
-  --muted: #f3f4f6;
-  --muted-foreground: #6b7280;
-  --accent: #f3f4f6;
-  --accent-foreground: #0a2333;
-  --destructive: #dc2626;
-  --destructive-foreground: #ffffff;
-  --border: #e5e7eb;
-  --input: #e5e7eb;
-  --input-background: #ffffff;
-  --switch-background: #d1d5db;
-  --ring: #3b82f6;
+  --border: var(--border-default);
 
   /* ── Font weights ── */
   --font-weight-normal: 400;
@@ -33,200 +20,42 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
-  /* ── Charts ── */
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-
   /* ── Radius ── */
   --radius: 0.5rem;
 
-  /* ── Sidebar ── */
-  --sidebar: #ffffff;
-  --sidebar-foreground: #0a2333;
-  --sidebar-primary: #0a2333;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f9fafb;
-  --sidebar-accent-foreground: #0a2333;
-  --sidebar-border: #e5e7eb;
-  --sidebar-ring: #3b82f6;
-
-  /* ── Brand tokens ── */
-  --brand-primary: #0a2333;
-  --brand-secondary: #586e7d;
-  --brand-accent: #34d399;
-
-  /* ── Semantic text ── */
-  --text-primary: #0a2333;
-  --text-secondary: #586e7d;
-  --text-tertiary: #6a7282;
-  --text-disabled: #9ca3af;
-
-  /* ── Semantic background ── */
-  --bg-secondary: #f9fafb;
-  --bg-tertiary: #f3f4f6;
-
-  /* ── Semantic border ── */
-  --border-default: #e2e8f0;
-  --border-light: #e5e7eb;
-  --border-dark: #d1d5db;
-
-  /* ── Status ── */
-  --success: #22c55e;
-  --warning: #eab308;
-  --error: #dc2626;
-  --info: #3b82f6;
-
-  /* ── Gray palette ── */
-  --gray-50: #f9fafb;
-  --gray-100: #f3f4f6;
-  --gray-200: #e5e7eb;
-  --gray-300: #d1d5db;
-  --gray-400: #9ca3af;
-  --gray-500: #6b7280;
-  --gray-600: #4b5563;
-  --gray-700: #374151;
-  --gray-800: #1f2937;
-  --gray-900: #111827;
-
-  /* ── Blue palette ── */
-  --blue-50: #eff6ff;
-  --blue-100: #dbeafe;
-  --blue-200: #bfdbfe;
-  --blue-300: #93c5fd;
-  --blue-400: #60a5fa;
-  --blue-500: #3b82f6;
-  --blue-600: #2563eb;
-  --blue-700: #1d4ed8;
-  --blue-800: #1e40af;
-  --blue-900: #1e3a8a;
-
-  /* ── Green palette ── */
-  --green-50: #f0fdf4;
-  --green-100: #dcfce7;
-  --green-200: #bbf7d0;
-  --green-300: #86efac;
-  --green-400: #4ade80;
-  --green-500: #22c55e;
-  --green-600: #16a34a;
-  --green-700: #15803d;
-  --green-800: #166534;
-  --green-900: #14532d;
-
-  /* ── Red palette ── */
-  --red-50: #fef2f2;
-  --red-100: #fee2e2;
-  --red-200: #fecaca;
-  --red-300: #fca5a5;
-  --red-400: #f87171;
-  --red-500: #ef4444;
-  --red-600: #dc2626;
-  --red-700: #b91c1c;
-  --red-800: #991b1b;
-  --red-900: #7f1d1d;
-
-  /* ── Yellow palette ── */
-  --yellow-50: #fefce8;
-  --yellow-100: #fef9c3;
-  --yellow-200: #fef08a;
-  --yellow-300: #fde047;
-  --yellow-400: #facc15;
-  --yellow-500: #eab308;
-  --yellow-600: #ca8a04;
-  --yellow-700: #a16207;
-  --yellow-800: #854d0e;
-  --yellow-900: #713f12;
-
   /* ── Shadows ── */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  --shadow-sm: var(--effect-shadow-subtle);
+  --shadow-md: var(--effect-shadow-raised);
+  --shadow-lg: var(--effect-shadow-overlay);
+  --shadow-xl: var(--effect-shadow-panel);
 
   /* ── Animation ── */
   --duration-fast: 150ms;
   --duration-normal: 200ms;
   --duration-slow: 300ms;
-  --easing-default: cubic-bezier(0.4, 0, 0.2, 1);
-  --easing-in: cubic-bezier(0.4, 0, 1, 1);
-  --easing-out: cubic-bezier(0, 0, 0.2, 1);
-  --easing-in-out: cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* ── Layout ── */
-  --sidebar-width-collapsed: 64px;
-  --sidebar-width-expanded: 240px;
-  --header-height: 64px;
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
-  --font-weight-medium: 500;
-  --font-weight-normal: 400;
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
 }
 
 @theme inline {
   /* ── Shadcn/UI color mappings ── */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
-  --color-input: var(--input);
-  --color-input-background: var(--input-background);
-  --color-switch-background: var(--switch-background);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
 
-  /* ── Radius ── */
+  /* ── Radius ──
+     These are TAILWIND's names, not ours, and they stay that way (D148).
+     `rounded-lg` is Tailwind's spelling for 8px the same way `px-8` is its
+     spelling for 32px. `@theme inline` compiles them to literals — the built
+     CSS holds `.rounded-lg{border-radius:8px}` and no variable at all — so
+     the 359 `rounded-*` usages in the prototype do not read any var and
+     cannot be moved by renaming one.
+
+     Our own scale took UAT's names and lives in theme-vars.css as
+     `--dp-radius-*`: 4 is `xs` there, 8 is `md`. The prefix is housekeeping,
+     not a rescue: both sets were called `--radius-*`, one namespace for two
+     meanings of `lg`, and exactly one place read ours (antd-overrides.css).
+     Tailwind goes out with the prototype; `--dp-radius-*` is what the
+     product sees. */
   --radius-none: 0px;
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -234,102 +63,6 @@
   --radius-xl: 12px;
   --radius-2xl: 16px;
   --radius-full: 9999px;
-
-  /* ── Sidebar color mappings ── */
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-
-  /* ── Brand color mappings ── */
-  --color-brand-primary: var(--brand-primary);
-  --color-brand-secondary: var(--brand-secondary);
-  --color-brand-accent: var(--brand-accent);
-
-  /* ── Semantic text mappings ── */
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-tertiary: var(--text-tertiary);
-  --color-text-disabled: var(--text-disabled);
-
-  /* ── Semantic background mappings ── */
-  --color-bg-secondary: var(--bg-secondary);
-  --color-bg-tertiary: var(--bg-tertiary);
-
-  /* ── Semantic border mappings ── */
-  --color-border-default: var(--border-default);
-  --color-border-light: var(--border-light);
-  --color-border-dark: var(--border-dark);
-
-  /* ── Status color mappings ── */
-  --color-success: var(--success);
-  --color-warning: var(--warning);
-  --color-error: var(--error);
-  --color-info: var(--info);
-
-  /* ── Gray palette mappings ── */
-  --color-gray-50: var(--gray-50);
-  --color-gray-100: var(--gray-100);
-  --color-gray-200: var(--gray-200);
-  --color-gray-300: var(--gray-300);
-  --color-gray-400: var(--gray-400);
-  --color-gray-500: var(--gray-500);
-  --color-gray-600: var(--gray-600);
-  --color-gray-700: var(--gray-700);
-  --color-gray-800: var(--gray-800);
-  --color-gray-900: var(--gray-900);
-
-  /* ── Blue palette mappings ── */
-  --color-blue-50: var(--blue-50);
-  --color-blue-100: var(--blue-100);
-  --color-blue-200: var(--blue-200);
-  --color-blue-300: var(--blue-300);
-  --color-blue-400: var(--blue-400);
-  --color-blue-500: var(--blue-500);
-  --color-blue-600: var(--blue-600);
-  --color-blue-700: var(--blue-700);
-  --color-blue-800: var(--blue-800);
-  --color-blue-900: var(--blue-900);
-
-  /* ── Green palette mappings ── */
-  --color-green-50: var(--green-50);
-  --color-green-100: var(--green-100);
-  --color-green-200: var(--green-200);
-  --color-green-300: var(--green-300);
-  --color-green-400: var(--green-400);
-  --color-green-500: var(--green-500);
-  --color-green-600: var(--green-600);
-  --color-green-700: var(--green-700);
-  --color-green-800: var(--green-800);
-  --color-green-900: var(--green-900);
-
-  /* ── Red palette mappings ── */
-  --color-red-50: var(--red-50);
-  --color-red-100: var(--red-100);
-  --color-red-200: var(--red-200);
-  --color-red-300: var(--red-300);
-  --color-red-400: var(--red-400);
-  --color-red-500: var(--red-500);
-  --color-red-600: var(--red-600);
-  --color-red-700: var(--red-700);
-  --color-red-800: var(--red-800);
-  --color-red-900: var(--red-900);
-
-  /* ── Yellow palette mappings ── */
-  --color-yellow-50: var(--yellow-50);
-  --color-yellow-100: var(--yellow-100);
-  --color-yellow-200: var(--yellow-200);
-  --color-yellow-300: var(--yellow-300);
-  --color-yellow-400: var(--yellow-400);
-  --color-yellow-500: var(--yellow-500);
-  --color-yellow-600: var(--yellow-600);
-  --color-yellow-700: var(--yellow-700);
-  --color-yellow-800: var(--yellow-800);
-  --color-yellow-900: var(--yellow-900);
 
   /* ── Shadow mappings ── */
   --shadow-sm: var(--shadow-sm);
@@ -358,51 +91,27 @@
   * These are in @layer base, so Tailwind utility classes (like text-sm, text-lg) automatically override them.
   */
 
+  /* D82 - the typeface, said once for the whole document. Tailwind's
+   * preflight puts `ui-sans-serif, system-ui` on the root, so before this
+   * every element that did not carry `font-['Cabin',sans-serif]` itself drew
+   * in the system font - which is why that class is written 645 times across
+   * 85 files. The variable comes from the same place Ant's theme does, so
+   * the two cannot drift. */
   html {
+    font-family: var(--font-sans);
     font-size: var(--font-size);
   }
 
-  h1 {
-    font-size: var(--text-2xl);
-    font-weight: var(--font-weight-medium);
-    line-height: 1.5;
-  }
-
-  h2 {
-    font-size: var(--text-xl);
-    font-weight: var(--font-weight-medium);
-    line-height: 1.5;
-  }
-
-  h3 {
-    font-size: var(--text-lg);
-    font-weight: var(--font-weight-medium);
-    line-height: 1.5;
-  }
-
-  h4 {
-    font-size: var(--text-base);
-    font-weight: var(--font-weight-medium);
-    line-height: 1.5;
-  }
-
-  label {
-    font-size: var(--text-base);
-    font-weight: var(--font-weight-medium);
-    line-height: 1.5;
-  }
-
-  button {
-    font-size: var(--text-base);
-    font-weight: var(--font-weight-medium);
-    line-height: 1.5;
-  }
-
-  input {
-    font-size: var(--text-base);
-    font-weight: var(--font-weight-normal);
-    line-height: 1.5;
-  }
+  /* The h1-h4 / label / button / input block that stood here was shadcn's
+     base typography, and it outlived D43 by three weeks. It gave every
+     hand-rolled button 500 and 16px, and every Ant segment's <label> 500,
+     before a single class was written - so a control that looked right was
+     often only inheriting a default from a library that is gone, and a
+     `font-medium` written on one of those was a no-op that read as a choice.
+     Removed 21 Dec (D119); the four groups that leaned on it - the rail, the
+     dashboard tabs, the settings sub-items and the segmented toggle - now
+     write `control` 14/500 themselves. The scale is type.* in
+     migration/tokens.json, and nothing sets a weight by element any more. */
 }
 
 /* A strip that scrolls sideways under a pinned control — the Analytics tabs —

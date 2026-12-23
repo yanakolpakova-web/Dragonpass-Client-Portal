@@ -1,30 +1,30 @@
-import { FileText, ExternalLink } from 'lucide-react';
+import { FileText, ArrowSquareOut } from '@phosphor-icons/react';
 import { Card } from '../../shared/Card';
 import { IconBox } from '../../shared/IconBox';
 
 export function ApiDocsCard() {
   return (
-    <Card className="flex items-start justify-between">
+    <Card>
+      <div className="p-5 flex items-start justify-between">
       <div className="flex items-start gap-3">
-        <IconBox>
-          <FileText size={18} className="text-[#0a2333]" />
-        </IconBox>
+        <IconBox icon={FileText} />
         <div>
-          <h3 className="font-['Cabin',sans-serif] font-bold text-[15px] text-[#0a2333]">
+          <h3 className="font-bold text-[16px] text-[color:var(--text-primary)]">
             API Documentation
           </h3>
-          <p className="font-['Cabin',sans-serif] text-[13px] text-[#6a7282] mt-0.5">
+          <p className="text-[14px] text-[color:var(--text-tertiary)] mt-0.5">
             Complete reference for the Dragonpass API including endpoints, authentication, and code examples.
           </p>
         </div>
       </div>
       <button
         onClick={() => window.open('https://docs.dragonpass.com', '_blank')}
-        className="inline-flex items-center gap-1.5 shrink-0 font-['Cabin',sans-serif] font-medium text-[13px] text-[#0a2333] hover:text-[#152c3c] transition-colors"
+        className="inline-flex items-center gap-1.5 shrink-0 font-medium text-[14px] text-[color:var(--text-primary)] hover:text-[color:var(--interactive-hover)] transition-colors"
       >
         View Documentation
-        <ExternalLink size={13} />
+        <ArrowSquareOut size={13} />
       </button>
+      </div>
     </Card>
   );
 }

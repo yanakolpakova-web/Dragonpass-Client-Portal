@@ -9,7 +9,8 @@ export type OrderType =
   | 'health-wellness';
 
 export type BenefitType = 'ENTITLEMENT' | 'DISCOUNT' | null;
-export type OrderStatus = 'CONFIRMED' | 'PENDING' | 'CANCELLED';
+export type { OrderStatus } from './orderStatus';
+import type { OrderStatus } from './orderStatus';
 
 export interface FlightSegment {
   airline: string;
@@ -74,7 +75,7 @@ export const orders: Order[] = [
     total: 2190,
     paid: 2190,
     funded: 0,
-    status: 'CONFIRMED',
+    status: 'COMPLETED',
     bookingId: 'BK-FL-001',
     bookingDate: '10 Mar 2024',
     customerName: 'James Harrison',
@@ -119,7 +120,7 @@ export const orders: Order[] = [
     total: 2800,
     paid: 2800,
     funded: 0,
-    status: 'CONFIRMED',
+    status: 'AFTERMARKET_COMPLETION',
     bookingId: 'BK-HT-001',
     bookingDate: '10 Mar 2024',
     customerName: 'James Harrison',
@@ -165,7 +166,7 @@ export const orders: Order[] = [
     total: 45,
     paid: 0,
     funded: 45,
-    status: 'CONFIRMED',
+    status: 'IN_SERVICE',
     bookingId: 'BK-AL-001',
     bookingDate: '10 Mar 2024',
     customerName: 'James Harrison',
@@ -187,7 +188,7 @@ export const orders: Order[] = [
     total: 25,
     paid: 0,
     funded: 25,
-    status: 'CONFIRMED',
+    status: 'ORDER_CLOSED',
     bookingId: 'BK-ES-001',
     bookingDate: '09 Mar 2024',
     customerName: 'James Harrison',
@@ -209,7 +210,7 @@ export const orders: Order[] = [
     total: 1850,
     paid: null,
     funded: 0,
-    status: 'PENDING',
+    status: 'REFUNDS_AFTER_SALE',
     bookingId: 'BK-FL-002',
     bookingDate: '12 Mar 2024',
     customerName: 'Sarah Mitchell',
@@ -242,7 +243,7 @@ export const orders: Order[] = [
     total: 4225,
     paid: 3500,
     funded: 725,
-    status: 'CONFIRMED',
+    status: 'WAIT_PAY',
     bookingId: 'BK-HT-002',
     bookingDate: '12 Mar 2024',
     customerName: 'Sarah Mitchell',
@@ -266,7 +267,7 @@ export const orders: Order[] = [
     total: 1250,
     paid: null,
     funded: 0,
-    status: 'PENDING',
+    status: 'TO_BE_DISTRIBUTED',
     bookingId: 'BK-FL-003',
     bookingDate: '15 Mar 2024',
     customerName: 'David Chen',

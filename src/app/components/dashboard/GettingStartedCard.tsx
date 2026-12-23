@@ -1,7 +1,10 @@
 import { useState, useCallback } from 'react';
-import { Rocket, X, ChevronRight, CheckCircle, Circle, ExternalLink } from 'lucide-react';
+import { Rocket, X, CaretRight, CheckCircle, Circle, ArrowSquareOut } from '@phosphor-icons/react';
 import { useEnvironment } from '../../contexts/EnvironmentContext';
 import { ONBOARDING_STEPS } from './onboardingData';
+import { Card } from '../shared/Card';
+import { IconBox } from '../shared/IconBox';
+import { IconButton } from '../shared/IconButton';
 
 interface GettingStartedCardProps {
   onNavigate: (view: string) => void;
@@ -44,34 +47,28 @@ export function GettingStartedCard({ onNavigate }: GettingStartedCardProps) {
   const progressPct = (completedCount / ONBOARDING_STEPS.length) * 100;
 
   return (
-    <div className="bg-white rounded-xl border border-[#e5e7eb] p-6 mb-6">
+    <Card className="mb-6">
+      <div className="p-6">
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-[#f1f5f9] flex items-center justify-center">
-            <Rocket size={18} className="text-[#0a2333]" />
-          </div>
+          <IconBox icon={Rocket} />
           <div>
-            <h2 className="font-['Cabin',sans-serif] font-bold text-[16px] text-[#0a2333]">
+            <h2 className="font-bold text-[16px] text-[color:var(--text-primary)]">
               Getting Started with Dragonpass API
             </h2>
-            <p className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282]">
+            <p className="text-[12px] text-[color:var(--text-tertiary)]">
               {completedCount} of {ONBOARDING_STEPS.length} complete
             </p>
           </div>
         </div>
-        <button
-          onClick={handleDismiss}
-          className="p-1 rounded hover:bg-[#f3f4f6] transition-colors"
-        >
-          <X size={16} className="text-[#9ca3af]" />
-        </button>
+        <IconButton icon={X} variant="text" onClick={handleDismiss} aria-label="Dismiss" className="-m-1.5" />
       </div>
 
       {/* Progress bar */}
-      <div className="h-2 bg-[#e5e7eb] rounded-full overflow-hidden mb-5">
+      <div className="h-2 bg-[color:var(--surface-tile)] rounded-full overflow-hidden mb-5">
         <div
-          className="h-full bg-[#0a2333] rounded-full transition-all"
+          className="h-full bg-[color:var(--primary-default)] rounded-full transition-all"
           style={{ width: `${progressPct}%` }}
         />
       </div>
@@ -91,33 +88,33 @@ export function GettingStartedCard({ onNavigate }: GettingStartedCardProps) {
           return (
             <div
               key={step.id}
-              className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#f9fafb] transition-colors cursor-pointer"
+              className="flex items-start gap-3 p-3 rounded-lg hover:bg-[color:var(--surface-hover)] transition-colors cursor-pointer"
               onClick={handleClick}
             >
               {isComplete ? (
-                <CheckCircle size={18} className="text-green-600 mt-0.5 shrink-0" />
+                <CheckCircle size={18} className="text-[color:var(--status-success-text)] mt-0.5 shrink-0" />
               ) : (
-                <Circle size={18} className="text-[#d1d5db] mt-0.5 shrink-0" />
+                <Circle size={18} className="text-[color:var(--icon-secondary)] mt-0.5 shrink-0" />
               )}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="font-['Cabin',sans-serif] text-[11px] text-[#9ca3af] font-medium">{i + 1}.</span>
-                  <span className={`font-['Cabin',sans-serif] text-[14px] font-medium ${isComplete ? 'text-[#6a7282] line-through' : 'text-[#0a2333]'}`}>
+                  <span className="text-[14px] text-[color:var(--text-tertiary)]">{i + 1}.</span>
+                  <span className={`text-[14px] font-medium ${isComplete ? 'text-[color:var(--text-tertiary)] line-through' : 'text-[color:var(--text-primary)]'}`}>
                     {step.title}
                   </span>
                 </div>
-                <p className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282] mt-0.5 ml-5">
+                <p className="text-[12px] text-[color:var(--text-tertiary)] mt-0.5 ml-5">
                   {step.description}
                 </p>
               </div>
               <div className="flex items-center gap-1 shrink-0">
-                <span className="font-['Cabin',sans-serif] text-[12px] text-[#0a2333]">
+                <span className="text-[12px] text-[color:var(--text-primary)]">
                   {step.linkLabel}
                 </span>
                 {step.linkTo === 'external-docs' ? (
-                  <ExternalLink size={12} className="text-[#6a7282]" />
+                  <ArrowSquareOut size={12} className="text-[color:var(--text-tertiary)]" />
                 ) : (
-                  <ChevronRight size={14} className="text-[#6a7282]" />
+                  <CaretRight size={14} className="text-[color:var(--text-tertiary)]" />
                 )}
               </div>
             </div>
@@ -125,5 +122,6 @@ export function GettingStartedCard({ onNavigate }: GettingStartedCardProps) {
         })}
       </div>
     </div>
+    </Card>
   );
 }

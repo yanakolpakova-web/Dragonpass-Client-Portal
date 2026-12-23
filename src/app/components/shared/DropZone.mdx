@@ -1,0 +1,39 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as DropZoneStories from './DropZone.stories';
+import { Token } from '../foundations/Token';
+
+<Meta of={DropZoneStories} />
+
+# DropZone
+
+A surface that accepts a drop, and says so while something is over it.
+
+<Canvas of={DropZoneStories.States} />
+
+## It owns the look, not the behaviour
+
+Where a thing may be dropped, what index it lands at and what happens next
+belong to the screen. The dashboard canvas works out an insertion point from
+the cursor and the grid, and no other surface would want that logic.
+
+What every drop target does share is the two states — and those were written
+out by hand in two places before this component existed (D142).
+
+<Canvas of={DropZoneStories.Playground} />
+
+## Why teal, and why dashed
+
+A drop target is the one place the brand accent means **here**, rather than
+naming a channel or a series. The fill is <Token name="surface.drop" />
+and the line is <Token name="brand.accent" />.
+
+Dashed, because the surface is a promise rather than a thing: nothing is there
+yet. A solid line would draw a box around empty space.
+
+## The placeholder
+
+<Canvas of={DropZoneStories.Placeholder} />
+
+The gap that opens where the dragged thing would land carries the fill
+**without** the dashed line. A border around an empty slot reads as a thing of
+its own, and this is a space.

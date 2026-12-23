@@ -1,20 +1,22 @@
-import { Loader2 } from 'lucide-react';
+import { CircleNotch } from '@phosphor-icons/react';
+import { Badge, type BadgeTone } from '../shared/Badge';
 import { STATUS_LABELS, type BatchStatus } from './activationData';
 
-const STYLES: Record<BatchStatus, string> = {
-  processing: 'bg-[#dbeafe] text-[#1e40af]',
-  success: 'bg-[#dcfce7] text-[#166534]',
-  'partial-failed': 'bg-[#fef9c3] text-[#854d0e]',
-  failed: 'bg-[#fee2e2] text-[#991b1b]',
+// These four were a second copy of the badge palette, in the same hexes the
+// thirteen variants used. They are the same five states as everywhere else, so
+// they read through the same component now.
+const TONES: Record<BatchStatus, BadgeTone> = {
+  processing: 'info',
+  success: 'success',
+  'partial-failed': 'warning',
+  failed: 'error',
 };
 
 export function StatusPill({ status }: { status: BatchStatus }) {
   return (
-    <span
-      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold font-['Cabin',sans-serif] ${STYLES[status]}`}
-    >
-      {status === 'processing' && <Loader2 size={10} className="animate-spin" />}
+    <Badge tone={TONES[status]} className="gap-1">
+      {status === 'processing' && <CircleNotch size={10} className="animate-spin" />}
       {STATUS_LABELS[status]}
-    </span>
+    </Badge>
   );
 }

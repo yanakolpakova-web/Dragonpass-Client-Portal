@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-preview/
+storybook-static/
 .env
 .env.local
 .DS_Store
@@ -12,3 +13,12 @@ DragonPass-Client-Portal-handoff/
 DragonPass-Client-Portal-handoff.zip
 benefits-module-handoff/
 benefits-module-handoff.zip
+
+# Deck frames — rendered from the dev docs by tasks/build-deck-from-frames.py,
+# and already inside the deck PDF, so there is nothing to track
+tasks/deck-frames/
+
+# Screenshot baselines — 27 screens per run at 2880×1800, one folder per pass.
+# They are how a change is compared with the one before it, not something to
+# keep: shots.mjs and shots.json are tracked, so any series can be taken again.
+migration/shots/

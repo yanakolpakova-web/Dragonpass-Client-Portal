@@ -1,0 +1,130 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as StepsStories from './Steps.stories';
+import { Token } from '../foundations/Token';
+
+<Meta of={StepsStories} />
+
+# Steps
+
+Where a record is in a sequence it moves through **on its own** — a batch being
+processed, a job in a queue. Today's only use is the activation drawer, which
+watches a file through four stages.
+
+<Canvas of={StepsStories.InProgress} />
+
+## It is a progress bar, not navigation
+
+Nothing here is clickable. A grey step is visible but not a destination: you
+cannot skip to it, because the thing it stands for has not happened yet.
+
+That is a statement about *this* use, not about the component for ever. The day
+a long form is split into stages, the steps **behind** the current one could
+become links and take part of the navigation. There is no such screen in the
+product, so there is no such behaviour — when there is, it goes here rather
+than into a second component.
+
+## Each step carries its own state
+
+Not one `current` index. A run can stop part-way, and then the strip has to say
+three different things at once: what finished, what broke, and what never
+happened.
+
+<Canvas of={StepsStories.Stopped} />
+
+The steps after a failure stay **grey, not red**. They are absences, not
+failures — nothing went wrong in `Generating activation info`, it simply never
+ran.
+
+## The four states
+
+<Canvas of={StepsStories.States} />
+
+| State | Ant's | Disc | Mark |
+|---|---|---|---|
+| `done` | `finish` | <Token name="badge.success.bg" /> | tick, <Token name="status.success.text" /> |
+| `active` | `process` | <Token name="badge.info.bg" /> | spinner, <Token name="status.info.text" /> |
+| `failed` | `error` | <Token name="badge.error.bg" /> | warning, <Token name="status.error.text" /> |
+| `pending` | `wait` | <Token name="badge.neutral.bg" />, ringed in <Token name="border.default" /> | **its number**, <Token name="text.secondary" /> |
+
+A step with nothing to report still says **which** step it is. An empty disc
+reads as something that failed to load; the number reads as "fourth of five,
+not yet". Nothing here is clickable — the number is a label.
+
+It is `text.secondary`, **not** the `icon.disabled` a switched-off glyph takes:
+a number is text, and `icon.disabled` on the disc's `badge.neutral.bg` measures
+2.40:1, well under the 4.5:1 text has to clear. `text.secondary` measures
+9.45:1. The
+grey title beside it already says the step has not happened.
+
+The disc is 24px and always a circle: `h-6 w-6 shrink-0 aspect-square`. Beside
+a long title a flex child without those gets squeezed into an oval, and a
+circle that is only sometimes round is worse than no circle.
+
+## Descriptions
+
+Each item can carry a `description`, and `descriptions` draws them. **Off by
+default**: the strip is read at a glance, and a second line per step turns a
+glance into reading.
+
+<Canvas of={StepsStories.WithDescriptions} />
+
+The line lives on the item whether or not it is shown, so turning it on is a
+switch rather than a rewrite.
+
+<Canvas of={StepsStories.DescriptionsOff} />
+
+## How many steps
+
+At least two — one step is not a sequence. No upper bound; the rails give up
+the room.
+
+<Canvas of={StepsStories.TwoSteps} />
+
+Two works, and it says little that a single line of status would not say
+better. **Prefer three or more.** A recommendation, not a rule — if two is
+genuinely what the process has, use two.
+
+<Canvas of={StepsStories.ManySteps} />
+
+## A title wraps between words
+
+<Canvas of={StepsStories.WrappingTitle} />
+
+The marker stays centred against the **whole** title, not against its first
+line. Ant ships `word-break: break-word` on the title, which splits
+`Validating` into `Validati / ng` the moment a step is narrower than the word;
+`.dp-steps` in `antd-overrides.css` sets `word-break: normal` and
+`min-width: min-content` instead, and the rail beside the title gives up the
+space.
+
+## Vertical
+
+For a panel with room down the side rather than across the top.
+
+<Canvas of={StepsStories.Vertical} />
+
+## Rules
+
+**Do**
+
+- give every step its own state, including the ones after a failure
+- prefer three steps or more
+- leave `descriptions` off unless a step genuinely has something to add
+
+**Don't**
+
+- use it for a wizard the user drives — there is nothing to click here
+- turn the steps after a failure red
+- reach for Ant's `Steps` directly: `variant="outlined"` and the two rules
+  under `.dp-steps` are what make it ours, and they live in this component
+
+## Props
+
+<Controls />
+
+## Decisions behind this
+
+- **D97** — the strip is Ant's `Steps`; the marker and the four states are ours
+- **Yana, 18 Dec** — numbers on a pending step, circles that stay circles,
+  descriptions behind a boolean, at least two steps and preferably three, and
+  the navy rail between finished steps stays

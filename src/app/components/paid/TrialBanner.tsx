@@ -1,4 +1,5 @@
-import { X } from 'lucide-react';
+import { X } from '@phosphor-icons/react';
+import { IconButton } from '../shared/IconButton';
 import type { PaidState } from '../shared/paidState';
 import { PaidMark } from '../shared/PaidMark';
 import { TrialBadge } from '../shared/TrialBadge';
@@ -18,7 +19,7 @@ import { bannerTrial, expiredLead, EXPIRED_CONSEQUENCE } from './paywallCopy';
 //
 // Colour: none of its own. The strip is the neutral surface every other header
 // block uses, and the state is carried by the mark on the left — TrialBadge
-// while the trial runs, the locked PRO pill once it has not. That pill is the
+// while the trial runs, the PRO pill once it has not. That pill is the
 // same mark the gated controls wear, so the banner and the thing it explains
 // are visibly the same subject, and §4 gains no new colour.
 
@@ -55,11 +56,11 @@ export function TrialBanner({
   if (dismissed && dismissible) return null;
 
   return (
-    // px-6 and #e2e8f0, not the page's px-8 and #e5e7eb: this is a top-bar
+    // px-6 and #e2e8f0, not the page's px-8 and #e2e8f0: this is a top-bar
     // family element. TopBar and TestModeBanner both inset by 24px, so the
     // dismiss lands under the bell rather than 8px inside it.
-    <div className="shrink-0 w-full flex items-center gap-3 bg-white border-b border-[#e2e8f0] px-6 py-2.5 font-['Cabin',sans-serif]">
-      {running ? <TrialBadge daysLeft={daysLeft} /> : <PaidMark locked />}
+    <div className="shrink-0 w-full flex items-center gap-3 bg-[color:var(--surface-default)] border-b border-[color:var(--border-default)] px-6 py-2.5">
+      {running ? <TrialBadge daysLeft={daysLeft} /> : <PaidMark />}
 
       {/* The sentence is what gives on a narrow window — it wraps to a second
           line. The action does not: truncating a notice loses words that matter
@@ -72,13 +73,13 @@ export function TrialBanner({
           find it. The words are the paywall modal's, exactly: the banner
           announces the change, the modal is where they meet it, and one account
           of it cannot contradict itself. */}
-      <p className="min-w-0 text-[13px] text-[#0a2333]">
+      <p className="min-w-0 text-[14px] text-[color:var(--text-primary)]">
         {running ? (
           bannerTrial(daysLeft, date)
         ) : (
           <>
             <span className="font-semibold">{expiredLead(state, date)}</span>{' '}
-            <span className="text-[#586e7d]">{EXPIRED_CONSEQUENCE}</span>
+            <span className="text-[color:var(--text-secondary)]">{EXPIRED_CONSEQUENCE}</span>
           </>
         )}
       </p>
@@ -90,14 +91,7 @@ export function TrialBanner({
       <div className="ml-auto shrink-0 flex items-center gap-1 h-9">
         <UpgradeCta onClick={onContact} />
         {dismissible && (
-          <button
-            type="button"
-            onClick={onDismiss}
-            aria-label="Dismiss"
-            className="w-9 h-9 flex items-center justify-center rounded-md hover:bg-gray-100 transition-colors"
-          >
-            <X size={16} className="text-[#45556c]" />
-          </button>
+          <IconButton icon={X} variant="text" onClick={onDismiss} aria-label="Dismiss" />
         )}
       </div>
     </div>

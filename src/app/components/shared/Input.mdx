@@ -1,0 +1,123 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as InputStories from './Input.stories';
+
+<Meta of={InputStories} />
+
+# Input
+
+A text field, with its label and its helper line.
+
+<Canvas of={InputStories.Text} />
+
+## Why a wrapper at all
+
+For the same reason `Modal` and `Drawer` are wrappers: so the product names
+one thing. Before this, eleven files each imported Ant's `Input` directly and
+spelled out `onChange={e => set(e.target.value)}` on every one of twenty-five
+usages. The field was consistent only because nobody had got round to making
+it otherwise.
+
+Nothing about the look lives in the wrapper. The border, its hover, the focus
+ring and the disabled fill all come from the Input section of the theme, which
+is why a field and the outline button beside it move together.
+
+## The label
+
+<Canvas of={InputStories.Layouts} />
+
+**Vertical** is the dialog shape — label over field, one column. **Horizontal**
+puts the label in a fixed 160px column on the left, which is how a settings
+page reads as a list of named values rather than a form to fill in.
+
+The helper line belongs to the control, not to the label, so in the horizontal
+layout it sits under the field.
+
+The label is a real `<label>` pointing at the field's generated id, so clicking
+it puts the caret in the field. Leave `label` off and the field stands alone —
+that is the right shape inside a filter row or beside a button, where the
+column above already says what it is.
+
+## The helper line
+
+<Canvas of={InputStories.Helper} />
+
+Three lines, each with its own glyph: **info** for a hint that is always there,
+a **tick** for a field that came back right, an **exclamation** for one that
+did not. The glyph is `currentColor`, so it is the colour of the words beside
+it — and the hint's is grey rather than blue, because a hint is not a status.
+
+Only `error` touches the field itself. The border goes red because the form
+cannot go on, and the line is announced to a screen reader. `success` colours
+the line and nothing else: a green outline on a field that is simply correct is
+noise, and a finished form would end up covered in green boxes.
+
+## The icon
+
+<Canvas of={InputStories.WithIcon} />
+
+A glyph before the text, 14px like every inline icon. It names what the field
+is for at a glance. It is not a button and nothing happens when it is clicked —
+anything clickable inside a field would be competing with the field.
+
+## Password
+
+<Canvas of={InputStories.Password} />
+
+`type="password"` gets Ant's eye in the corner, which shows what was typed
+while it is held. Nothing else may sit in that corner, so a password field
+takes no `suffix`.
+
+## The five types
+
+<Canvas of={InputStories.Types} />
+
+`text` unless the browser can help. `email`, `tel` and `number` change the
+keyboard on a phone, and `number` takes `min` and `max`. Anything more
+specialised than these five — a currency, a code with a mask — belongs in its
+own component rather than in a `type` here. A day is a `DatePicker`.
+
+## Input, Textarea, SearchInput or Select?
+
+| | What it is | Where |
+|---|---|---|
+| `Input` | a value the user types | inside a form, a dialog, a panel |
+| `Textarea` | the same, when the answer is prose | a note, a description, a reason |
+| `OtpInput` | a one-time code, one box per character | a verification step |
+| `SearchInput` | a filter on a list | the filter row above a table |
+| `Select` | a value picked from a fixed list | inside a form |
+
+`SearchInput` is not an `Input` with a magnifier on it: it narrows what is
+already on screen rather than telling the system anything, and it sits in the
+filter row at a fixed `w-[260px]`.
+
+## Every state
+
+<Canvas of={InputStories.EveryState} />
+
+A specimen sheet, not a demo. Nothing in it responds to the cursor — each cell
+pins the properties that state moves, read from the same custom properties the
+live field uses, so the sheet cannot drift from the theme without the theme
+changing first.
+
+## Rules
+
+**Do**
+
+- give it a width through `className` where the container does not already
+  constrain it; a field with no label fills the row it is in
+- pass `helper` and `status` rather than drawing a message beside the field —
+  the field owns its line, and that is how the two stay linked for a screen
+  reader
+- use `size="small"` for a field in a table row or a dense panel; everywhere
+  else the default is the 36px every other control is
+
+**Don't**
+
+- import Ant's `Input` directly
+- write a red border, or a red message, by hand
+- put a `<label>` of your own around it as well — pass `label`
+- reach for `readOnly`: a value that cannot be edited is not a field at all.
+  `FIELD_READONLY` on a plain `div` says so properly, with nothing to click
+  or tab into
+
+<Controls of={InputStories.Playground} />

@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { SpacingScale, ControlSizes } from './Blocks';
+
+<Meta title="Foundations/Spacing" />
+
+# Spacing
+
+A 4px scale, carried over from the prototype unchanged — it held together
+there with no stray values, so there was nothing to fix.
+
+<SpacingScale />
+
+## Control sizes
+
+<ControlSizes />
+
+Every control is **36px tall with an 8px radius**, so a button, the field
+beside it and the dropdown after that line up without anyone measuring. It was
+40px until Yana reversed it on 11 December (D33).
+
+The rail is the one place that does not take the control height: a nav item is
+40px, because it is a standing list rather than a row of controls. The account
+block at the bottom is a further exception at 52px — it is not a nav item, and
+it holds a 32px avatar over two lines of text.

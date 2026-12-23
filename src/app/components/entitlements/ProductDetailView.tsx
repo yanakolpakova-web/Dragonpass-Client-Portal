@@ -1,13 +1,19 @@
-import { ArrowLeft, ExternalLink, Plane, Building2, Sofa, Car, UtensilsCrossed, Zap, Smartphone, Ticket, Heart, Shuffle, Globe, DollarSign, Star, TrendingUp, Shield, MapPin, Clock, Users, CreditCard, Calendar } from 'lucide-react';
+import { ArrowLeft, ArrowSquareOut, DeviceMobile, Globe, CurrencyDollar, Star, TrendUp, Shield, MapPin, Clock, Users, CreditCard, Calendar, Package } from '@phosphor-icons/react';
+import { productIcon } from './productIcons';
 import { CATALOG_PRODUCTS } from './catalogData';
 import type { Product } from '../../types/portalTypes';
-import { Badge } from '../shared/Badge';
+import { Badge, type BadgeTone } from '../shared/Badge';
 import { Button } from '../shared/Button';
 import { IconBox } from '../shared/IconBox';
+import { Card } from '../shared/Card';
+import { BODY_STRONG } from '../shared/typeStyles';
 
-const iconMap: Record<string, React.ElementType> = {
-  Plane, Building2, Sofa, Car, UtensilsCrossed, Zap, Smartphone, Ticket, Heart, Shuffle,
-  Globe, DollarSign, Star, TrendingUp, Shield, MapPin, Clock, Users, CreditCard, Calendar,
+// The feature bullets inside a product page, which are their own vocabulary —
+// a globe, a price, a shield. The product's own glyph comes from
+// `productIcon`, the one map the whole app shares.
+const featureIcon: Record<string, React.ElementType> = {
+  Globe, CurrencyDollar, Star, TrendUp, Shield, MapPin, Clock, Users, CreditCard,
+  Calendar, DeviceMobile,
 };
 
 const statusLabels: Record<string, string> = {
@@ -23,11 +29,21 @@ interface ProductDetailViewProps {
   backLabel?: string;
 }
 
+// PAYG was not in Yana's list of 11 Dec. Warning keeps the amber it already
+// wore, so this maps without inventing anything - worth her ruling on.
+const PRODUCT_TONE: Record<string, BadgeTone> = {
+  active: 'success',
+  available: 'neutral',
+  inactive: 'neutral',
+  requested: 'warning',
+  payg: 'warning',
+};
+
 export function ProductDetailView({ slug, onBack, backLabel = 'Back to Product Modules' }: ProductDetailViewProps) {
   const product = CATALOG_PRODUCTS.find(p => p.slug === slug);
   if (!product) return null;
 
-  const ProductIcon = iconMap[product.icon] || Plane;
+  const ProductIcon = productIcon(product.icon);
 
   return (
     <div className="flex-1 overflow-auto">
@@ -41,27 +57,25 @@ export function ProductDetailView({ slug, onBack, backLabel = 'Back to Product M
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
-            <IconBox className="w-12 h-12 rounded-xl">
-              <ProductIcon size={22} className="text-[#0a2333]" />
-            </IconBox>
+            <IconBox icon={ProductIcon} />
             <div>
-              <h1 className="font-['Cabin',sans-serif] font-bold text-[22px] text-[#0a2333]">
+              <h1 className="font-bold text-[24px] text-[color:var(--text-primary)]">
                 {product.name}
               </h1>
-              <p className="font-['Cabin',sans-serif] text-[13px] text-[#6a7282]">{product.shortDescription}</p>
+              <p className="text-[14px] text-[color:var(--text-tertiary)]">{product.shortDescription}</p>
             </div>
           </div>
-          <Badge variant={product.clientStatus as 'active' | 'available' | 'requested' | 'payg'} className="px-2.5 py-1 text-[11px]">
+          <Badge tone={PRODUCT_TONE[product.clientStatus]} className="px-2.5 py-1 text-[12px]">
             {statusLabels[product.clientStatus]}
           </Badge>
         </div>
 
-        <div className="h-px bg-[#e5e7eb] mb-8" />
+        <div className="h-px bg-[color:var(--border-default)] mb-8" />
 
         {/* Video overview */}
         <section className="mb-8">
-          <h2 className="font-['Cabin',sans-serif] font-bold text-[16px] text-[#0a2333] mb-3">How It Works</h2>
-          <div className="rounded-xl overflow-hidden border border-[#e5e7eb] bg-[#000] aspect-video">
+          <h2 className="font-bold text-[16px] text-[color:var(--text-primary)] mb-3">How It Works</h2>
+          <div className="rounded-xl overflow-hidden border border-[color:var(--border-default)] bg-[#000] aspect-video">
             <iframe
               src="https://www.youtube.com/embed/dQw4w9WgXcQ"
               title={`How ${product.name} works`}
@@ -74,30 +88,30 @@ export function ProductDetailView({ slug, onBack, backLabel = 'Back to Product M
 
         {/* Overview */}
         <section className="mb-8">
-          <h2 className="font-['Cabin',sans-serif] font-bold text-[16px] text-[#0a2333] mb-3">Overview</h2>
-          <p className="font-['Cabin',sans-serif] text-[14px] text-[#45556c] leading-relaxed">
+          <h2 className="font-bold text-[16px] text-[color:var(--text-primary)] mb-3">Overview</h2>
+          <p className="text-[14px] text-[color:var(--text-secondary)] leading-relaxed">
             {product.fullDescription}
           </p>
         </section>
 
         {/* Key Benefits */}
         <section className="mb-8">
-          <h2 className="font-['Cabin',sans-serif] font-bold text-[16px] text-[#0a2333] mb-4">Key Benefits</h2>
+          <h2 className="font-bold text-[16px] text-[color:var(--text-primary)] mb-4">Key Benefits</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {product.benefits.map((benefit, i) => {
-              const BenefitIcon = iconMap[benefit.icon] || Star;
+              const BenefitIcon = featureIcon[benefit.icon] || Star;
               return (
-                <div key={i} className="bg-white rounded-xl border border-[#e5e7eb] p-4">
-                  <IconBox size="sm" className="mb-3">
-                    <BenefitIcon size={16} className="text-[#0a2333]" />
-                  </IconBox>
-                  <h4 className="font-['Cabin',sans-serif] font-semibold text-[13px] text-[#0a2333] mb-1">
+                <Card>
+                  <div className="p-4">
+                  <IconBox icon={BenefitIcon} className="mb-3" />
+                  <h4 className={`${BODY_STRONG} mb-1`}>
                     {benefit.title}
                   </h4>
-                  <p className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282] leading-relaxed">
+                  <p className="text-[12px] text-[color:var(--text-tertiary)] leading-relaxed">
                     {benefit.description}
                   </p>
                 </div>
+                </Card>
               );
             })}
           </div>
@@ -105,9 +119,9 @@ export function ProductDetailView({ slug, onBack, backLabel = 'Back to Product M
 
         {/* Integration Guide */}
         <section className="mb-8">
-          <h2 className="font-['Cabin',sans-serif] font-bold text-[16px] text-[#0a2333] mb-3">Integration Guide</h2>
-          <div className="bg-[#f9fafb] rounded-xl border border-[#e5e7eb] p-5">
-            <p className="font-['Cabin',sans-serif] text-[13px] text-[#45556c] leading-relaxed">
+          <h2 className="font-bold text-[16px] text-[color:var(--text-primary)] mb-3">Integration Guide</h2>
+          <div className="bg-[color:var(--surface-subtle)] rounded-xl border border-[color:var(--border-default)] p-5">
+            <p className="text-[14px] text-[color:var(--text-secondary)] leading-relaxed">
               {product.integrationGuide}
             </p>
           </div>
@@ -115,9 +129,9 @@ export function ProductDetailView({ slug, onBack, backLabel = 'Back to Product M
 
         {/* CTA row */}
         <div className="flex items-center gap-4 pt-2 pb-8">
-          <Button variant="ghost" onClick={() => window.open(product.documentationUrl, '_blank')} className="h-auto py-2.5 px-4 gap-2 text-[13px] text-[#0a2333]">
+          <Button variant="outlined" onClick={() => window.open(product.documentationUrl, '_blank')} className="h-auto py-2.5 px-4 gap-2 text-[14px] text-[color:var(--text-primary)]">
             View API Documentation
-            <ExternalLink size={13} />
+            <ArrowSquareOut size={13} />
           </Button>
 
           {product.clientStatus === 'available' && (
@@ -129,7 +143,7 @@ export function ProductDetailView({ slug, onBack, backLabel = 'Back to Product M
           {product.clientStatus === 'requested' && (
             <button
               disabled
-              className="px-4 py-2.5 rounded-lg bg-[#D97706]/20 text-[#92400E] font-['Cabin',sans-serif] font-medium text-[13px] cursor-not-allowed opacity-50"
+              className="px-4 py-2.5 rounded-lg bg-[color:var(--surface-disabled)] border border-[color:var(--border-default)] text-[color:var(--text-disabled)] font-medium text-[14px] cursor-not-allowed"
             >
               Requested — Pending Review
             </button>

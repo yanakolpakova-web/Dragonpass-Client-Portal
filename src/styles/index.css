@@ -1,3 +1,26 @@
+/* Where Ant's styles sit in the cascade, pinned here because layer order is
+   fixed by first declaration and Ant declares its own at runtime, which would
+   land it last and above everything.
+
+   antd goes AFTER base, so Tailwind's preflight reset does not strip the
+   background and radius off every Ant component, and BEFORE utilities, so a
+   Tailwind class on a ported component still wins while both stacks are in the
+   tree. Both halves are measured in theme-check.html, not assumed.
+
+   This statement must be the FIRST thing that mentions `antd`, because layer
+   order is fixed by first declaration. That is why antd-overrides.css is
+   imported here and not from a .tsx: CSS imported from a module is injected
+   when that module evaluates, which can be before this file is parsed. When it
+   was imported from AntProvider.tsx its own `@layer antd` block declared the
+   layer first and sent it to the bottom, under Tailwind's preflight, which
+   stripped the border off every Ant control - measured as border-width 0px on
+   both the input and the default button.
+
+   When Tailwind comes out in stage 5 this line goes with it. */
+@layer properties, theme, base, components, antd, utilities;
+
 @import './fonts.css';
 @import './tailwind.css';
 @import './theme.css';
+@import './theme-vars.css';
+@import './antd-overrides.css';

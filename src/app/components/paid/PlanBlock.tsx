@@ -3,6 +3,7 @@ import { PaidMark } from '../shared/PaidMark';
 import { TrialBadge } from '../shared/TrialBadge';
 import { UpgradeCta } from '../shared/UpgradeCta';
 import { planPeriod } from './paywallCopy';
+import { Card } from '../shared/Card';
 
 // Settings → Plan, a page of its own in the Settings list. Decision 12 puts
 // plan and trial information there and nowhere else: there is no payment module
@@ -52,7 +53,7 @@ export function PlanBadge({ state, daysLeft = 0 }: { state: PaidState; daysLeft?
   // Grey, from the pair Badge.tsx already uses for AVAILABLE — not the INACTIVE
   // pair, which is the same grey on a lighter text and means switched off.
   return (
-    <span className="inline-flex items-center rounded-[10px] h-[18px] px-[7px] text-[10px] leading-none font-semibold uppercase tracking-wide font-['Cabin',sans-serif] whitespace-nowrap bg-[#f3f4f6] text-[#374151]">
+    <span className="inline-flex items-center rounded-full h-[18px] px-[7px] text-[10px] leading-none font-semibold uppercase tracking-wide whitespace-nowrap bg-[color:var(--badge-neutral-bg)] text-[color:var(--text-secondary)]">
       Free
     </span>
   );
@@ -61,10 +62,10 @@ export function PlanBadge({ state, daysLeft = 0 }: { state: PaidState; daysLeft?
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-6">
-      <span className="font-['Cabin',sans-serif] font-medium text-[14px] text-[#0a2333] sm:w-[200px] sm:shrink-0">
+      <span className="font-medium text-[14px] text-[color:var(--text-primary)] sm:w-[200px] sm:shrink-0">
         {label}
       </span>
-      <div className="font-['Cabin',sans-serif] text-[14px] text-[#0a2333]">{children}</div>
+      <div className="text-[14px] text-[color:var(--text-primary)]">{children}</div>
     </div>
   );
 }
@@ -75,7 +76,8 @@ export function PlanCard({ state, daysLeft = 0, date, startedOn, accountManager 
   const entitled = state === 'subscribed';
 
   return (
-    <div className="bg-white rounded-xl border border-[#e5e7eb] p-6">
+    <Card>
+      <div className="p-6">
       <div className="flex flex-col gap-5">
         <Row label="Current plan">
           <PlanBadge state={state} daysLeft={daysLeft} />
@@ -90,7 +92,7 @@ export function PlanCard({ state, daysLeft = 0, date, startedOn, accountManager 
         <Row label="Account manager">
           <span>
             {accountManager.name}
-            <span className="text-[#6a7282]"> · {accountManager.email}</span>
+            <span className="text-[color:var(--text-tertiary)]"> · {accountManager.email}</span>
           </span>
         </Row>
       </div>
@@ -105,19 +107,20 @@ export function PlanCard({ state, daysLeft = 0, date, startedOn, accountManager 
           runs the moment the trial begins. Started from Settings, a trial
           begins with nothing happening. */}
       {!entitled && (
-        <div className="mt-6 pt-5 border-t border-[#e5e7eb]">
+        <div className="mt-6 pt-5 border-t border-[color:var(--border-default)]">
           <UpgradeCta variant="secondary" />
         </div>
       )}
     </div>
+    </Card>
   );
 }
 
 export function PlanBlock(props: PlanBlockProps) {
   return (
     <div>
-      <h3 className="font-['Cabin',sans-serif] font-bold text-[15px] text-[#0a2333]">Plan</h3>
-      <p className="mt-0.5 font-['Cabin',sans-serif] text-[12px] text-[#6a7282]">
+      <h3 className="font-bold text-[16px] text-[color:var(--text-primary)]">Plan</h3>
+      <p className="mt-0.5 text-[12px] text-[color:var(--text-tertiary)]">
         Your plan is set by your account manager. Changes are made offline.
       </p>
       <div className="mt-3">

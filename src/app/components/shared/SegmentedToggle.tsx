@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
-import { FILLED_STATES } from './fieldStyles';
+import { Segmented } from 'antd';
 
 export interface Segment<T extends string> {
   value: T;
   label: string;
-  /** A count or other marker shown after the label. */
-  badge?: ReactNode;
+  /** A count shown after the label, as plain text. */
+  count?: ReactNode;
 }
 
 interface SegmentedToggleProps<T extends string> {
@@ -16,9 +16,18 @@ interface SegmentedToggleProps<T extends string> {
   ariaLabel: string;
 }
 
-// One of a short, fixed set — two or three ways of reading the same screen,
-// not a filter with an off state. The selected segment takes the nav's active
-// surface, so a selection reads the same here as it does in the rail.
+// One of a short, fixed set - two or three ways of reading the same screen,
+// not a filter with an off state. Size, surface, the selected segment and the
+// text colours all come from the Segmented section of the theme, so a label
+// here is the same size as a button's beside it.
+//
+// The border is the one thing set here, because Ant draws a segmented control
+// without one. It is a plain rule, not CONTROL_BASE: the container must not
+// light up on hover, press or focus - only a segment responds, and Ant
+// already handles that. The value is the interactive border, #cad5e2 (D11),
+// the same one the date trigger and the buttons beside it wear: it does not
+// react, but it is still a control, and a lighter edge made it the odd one
+// out in the row (D64).
 export function SegmentedToggle<T extends string>({
   options,
   value,
@@ -26,36 +35,25 @@ export function SegmentedToggle<T extends string>({
   ariaLabel,
 }: SegmentedToggleProps<T>) {
   return (
-    <div
-      role="group"
+    <Segmented<T>
       aria-label={ariaLabel}
-      className="inline-flex items-center h-9 shrink-0 rounded-lg border border-[#e5e7eb] bg-white p-[3px]"
-    >
-      {options.map(option => {
-        const active = value === option.value;
-        return (
-          <button
-            key={option.value}
-            type="button"
-            aria-pressed={active}
-            onClick={onChange ? () => onChange(option.value) : undefined}
-            className={`${FILLED_STATES} cursor-pointer h-[28px] px-3 rounded-md flex items-center gap-1.5 font-['Cabin',sans-serif] text-[13px] whitespace-nowrap transition-colors ${
-              active ? 'bg-gray-100 text-[#0a2333] font-semibold' : 'text-[#6a7282] hover:text-[#0a2333]'
-            }`}
-          >
+      value={value}
+      onChange={onChange}
+      className={`shrink-0 rounded-lg border border-[color:var(--border-interactive)]`}
+      options={options.map(option => ({
+        value: option.value,
+        label: (
+          <span className="flex items-center gap-1.5 whitespace-nowrap font-medium">
             {option.label}
-            {option.badge !== undefined && (
-              <span
-                className={`rounded-full px-1.5 text-[11px] ${
-                  active ? 'bg-white text-[#0a2333]' : 'bg-[#e5e7eb] text-[#6a7282]'
-                }`}
-              >
-                {option.badge}
-              </span>
+            {/* Yana, 14 Dec: a count is a number, not a badge. As a pill it
+                did not fit the segment - the segment is 30px tall and a badge
+                with its own padding leaves nothing around it. */}
+            {option.count !== undefined && (
+              <span className="text-[color:var(--text-tertiary)] tabular-nums">{option.count}</span>
             )}
-          </button>
-        );
-      })}
-    </div>
+          </span>
+        ),
+      }))}
+    />
   );
 }

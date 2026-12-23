@@ -1,10 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
-import { CONTROL_BASE, CONTROL_OPEN, FIELD_BASE } from './fieldStyles';
-import { cn } from '../ui/utils';
+import { useState } from 'react';
+import { CaretDown } from '@phosphor-icons/react';
+import { Dropdown } from 'antd';
+import { Button } from './Button';
+import { DateRangeFields } from './DatePicker';
+import { CONTROL_OPEN, MENU_SURFACE } from './fieldStyles';
+import { cn } from './cn';
 
 export interface DateRange {
-  /** yyyy-mm-dd, the value a native date input holds. Empty means open-ended. */
+  /** yyyy-mm-dd. Empty means open-ended. */
   from: string;
   to: string;
 }
@@ -34,91 +37,49 @@ interface DateRangeFilterProps {
 
 // Either end can stand alone: a from with no to reads as "everything after",
 // which is what people reach for when they want recent orders.
+//
+// The dates are kept here until the panel closes. A set filter's trigger is
+// wider than an unset one, so applying each date as it is picked would re-flow
+// the filter row under the open panel and leave it hanging away from its button.
 export function DateRangeFilter({ label, value, onChange, className = '' }: DateRangeFilterProps) {
   const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    function handleClick(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
-    }
-    function handleKey(e: KeyboardEvent) {
-      if (e.key !== 'Escape') return;
-      e.preventDefault();
-      e.stopPropagation();
-      setOpen(false);
-    }
-    document.addEventListener('mousedown', handleClick);
-    window.addEventListener('keydown', handleKey, true);
-    return () => {
-      document.removeEventListener('mousedown', handleClick);
-      window.removeEventListener('keydown', handleKey, true);
-    };
-  }, [open]);
-
+  const [draft, setDraft] = useState(value);
   const set = isRangeSet(value);
 
-  return (
-    <div ref={ref} className={`relative ${className}`}>
-      <button
-        type="button"
-        onClick={() => setOpen(v => !v)}
-        className={cn(
-          CONTROL_BASE,
-          "h-9 rounded-lg pl-3 pr-2.5 flex items-center gap-1.5 text-[13px] font-['Cabin',sans-serif] cursor-pointer whitespace-nowrap",
-          set ? 'text-[#0a2333] font-medium' : 'text-[#45556c]',
-          open && CONTROL_OPEN,
-        )}
-      >
-        {set ? `${label}: ${summarise(value)}` : label}
-        <ChevronDown
-          size={12}
-          className={`shrink-0 text-[#9ca3af] transition-transform ${open ? 'rotate-180' : ''}`}
-        />
-      </button>
+  const toggle = (next: boolean) => {
+    if (next) setDraft(value);
+    else onChange(draft);
+    setOpen(next);
+  };
 
-      {open && (
-        <div className="absolute left-0 top-full mt-1 w-[260px] bg-white rounded-lg border border-[#e5e7eb] shadow-lg p-3 z-50 flex flex-col gap-3">
-          <label className="flex flex-col gap-1 font-['Cabin',sans-serif] text-[12px] text-[#6a7282]">
-            From
-            <input
-              type="date"
-              value={value.from}
-              max={value.to || undefined}
-              onChange={e => onChange({ ...value, from: e.target.value })}
-              className={`${FIELD_BASE} h-9 px-2 rounded-lg text-[13px]`}
-            />
-          </label>
-          <label className="flex flex-col gap-1 font-['Cabin',sans-serif] text-[12px] text-[#6a7282]">
-            To
-            <input
-              type="date"
-              value={value.to}
-              min={value.from || undefined}
-              onChange={e => onChange({ ...value, to: e.target.value })}
-              className={`${FIELD_BASE} h-9 px-2 rounded-lg text-[13px]`}
-            />
-          </label>
-          <div className="flex justify-between items-center pt-1 border-t border-[#e5e7eb]">
-            <button
-              type="button"
-              onClick={() => onChange(EMPTY_RANGE)}
-              disabled={!set}
-              className="cursor-pointer font-['Cabin',sans-serif] text-[12px] text-[#6a7282] hover:text-[#0a2333] transition-colors disabled:cursor-not-allowed disabled:text-[#9ca3af] disabled:hover:text-[#9ca3af]"
-            >
+  return (
+    <Dropdown
+      open={open}
+      onOpenChange={toggle}
+      trigger={['click']}
+      placement="bottomLeft"
+      menu={{ items: [] }}
+      popupRender={() => (
+        <div className={`${MENU_SURFACE} w-[260px] p-3 flex flex-col gap-3`}>
+          <DateRangeFields from={draft.from} to={draft.to} onChange={setDraft} />
+          <div className="flex justify-between items-center pt-1 border-t border-[color:var(--border-default)]">
+            <Button variant="text" onClick={() => setDraft(EMPTY_RANGE)} disabled={!isRangeSet(draft)}>
               Clear
-            </button>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              className="cursor-pointer font-['Cabin',sans-serif] font-medium text-[12px] text-[#0a2333]"
-            >
+            </Button>
+            <Button variant="text" onClick={() => toggle(false)}>
               Apply
-            </button>
+            </Button>
           </div>
         </div>
       )}
-    </div>
+    >
+      <Button
+        variant="outlined"
+        className={cn('whitespace-nowrap', set && 'font-medium', open && CONTROL_OPEN, className)}
+      >
+        {set ? `${label}: ${summarise(value)}` : label}
+        <CaretDown size={14} className={`shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
+      </Button>
+    </Dropdown>
   );
 }

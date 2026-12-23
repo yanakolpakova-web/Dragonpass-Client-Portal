@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { ChevronRight, Plane, Building2, Car, Sofa, Smartphone, Ticket, Zap, Heart } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { AirplaneTilt, Buildings, Car, Couch, SimCard, Ticket, Lightning, Heart } from '@phosphor-icons/react';
 import { ExportIcon } from '../shared/actionIcons';
 import { PaidControl } from '../shared/PaidMark';
 import { usePaid } from '../../contexts/PaidContext';
@@ -10,7 +10,8 @@ import { PageHeader } from '../shared/PageHeader';
 import { Badge } from '../shared/Badge';
 import { Button } from '../shared/Button';
 import { SearchInput } from '../shared/SearchInput';
-import { FilterSelect } from '../shared/FilterSelect';
+import { FilterBar } from '../shared/FilterBar';
+import { DropdownButton } from '../shared/DropdownButton';
 import { DateRangeFilter, EMPTY_RANGE, isRangeSet } from '../shared/DateRangeFilter';
 import type { DateRange } from '../shared/DateRangeFilter';
 import { OrdersEmptyState } from './OrdersEmptyState';
@@ -19,6 +20,9 @@ import { useApp } from '../../store';
 import { OrderDetailPanel } from './OrderDetailPanel';
 import { OrdersSkeleton } from '../shared/Skeleton';
 import type { Order, OrderType } from './orderData';
+import { ORDER_STATUS, STATUS_OPTIONS } from './orderStatus';
+import { BODY_STRONG, CAPTION } from '../shared/typeStyles';
+import { RowCaret, Table, type Column } from '../shared/Table';
 
 interface OrderManagementPageProps {
   activeView: string;
@@ -26,13 +30,13 @@ interface OrderManagementPageProps {
 }
 
 const typeIcons: Record<OrderType, React.ElementType> = {
-  'flight': Plane,
-  'hotel': Building2,
+  'flight': AirplaneTilt,
+  'hotel': Buildings,
   'airport-transfer': Car,
-  'airport-lounge': Sofa,
-  'esim': Smartphone,
+  'airport-lounge': Couch,
+  'esim': SimCard,
   'event-ticket': Ticket,
-  'fast-track': Zap,
+  'fast-track': Lightning,
   'health-wellness': Heart,
 };
 
@@ -47,43 +51,60 @@ const typeLabels: Record<OrderType, string> = {
   'health-wellness': 'Health & Wellness',
 };
 
-function BenefitBadge({ benefit }: { benefit: Order['benefit'] }) {
-  if (!benefit) return <span className="text-[#9ca3af] text-[12px] font-['Cabin',sans-serif]">—</span>;
-  return <Badge variant={benefit === 'ENTITLEMENT' ? 'entitlement' : 'discount'}>{benefit}</Badge>;
+// Yana, 11 Dec: a benefit is not a state, so it is not a badge. It reads as the
+// cell's own text, like every other fact in the row (D113).
+function Benefit({ benefit }: { benefit: Order['benefit'] }) {
+  if (!benefit) return <span className="text-[color:var(--text-tertiary)]">—</span>;
+  return <>{BENEFIT_LABEL[benefit]}</>;
 }
 
-const statusVariants: Record<Order['status'], 'confirmed' | 'pending' | 'cancelled'> = {
-  CONFIRMED: 'confirmed',
-  PENDING: 'pending',
-  CANCELLED: 'cancelled',
-};
-
 function StatusBadge({ status }: { status: Order['status'] }) {
-  return <Badge variant={statusVariants[status]}>{status}</Badge>;
+  const { label, tone } = ORDER_STATUS[status];
+  return <Badge tone={tone}>{label}</Badge>;
 }
 
 function fmt(amount: number | null) {
-  if (amount === null) return <span className="text-[#9ca3af]">—</span>;
+  if (amount === null) return <span className="text-[color:var(--text-tertiary)]">—</span>;
   return `£${amount.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
-const columns = [
-  { key: 'orderRef', label: 'ORDER REF', width: 'w-[13%]' },
-  { key: 'type', label: 'PRODUCT TYPE', width: 'w-[14%]' },
-  { key: 'bookingDate', label: 'BOOKING DATE', width: 'w-[11%]' },
-  { key: 'serviceDate', label: 'SERVICE DATE', width: 'w-[11%]' },
-  { key: 'benefit', label: 'BENEFIT', width: 'w-[11%]' },
-  { key: 'total', label: 'TOTAL', width: 'w-[9%]' },
-  { key: 'paid', label: 'PAID', width: 'w-[9%]' },
-  { key: 'funded', label: 'FUNDED', width: 'w-[9%]' },
-  { key: 'status', label: 'STATUS', width: 'flex-1' },
-  { key: 'action', label: '', width: 'w-[48px]' },
-];
-
-const STATUS_OPTIONS = [
-  { value: 'CONFIRMED', label: 'Confirmed' },
-  { value: 'PENDING', label: 'Pending' },
-  { value: 'CANCELLED', label: 'Cancelled' },
+// Every width is measured from the longest thing in the column, in pixels, and
+// is a floor the columns grow from equally (D95): AFTERMARKET COMPLETION is a
+// 146px badge where CANCELLED is 86. The two pinned ones hold their divider and
+// 16px either side of it (D109, D188).
+const COLUMNS: Column<Order>[] = [
+  {
+    title: 'Order ref',
+    width: 117,
+    pinned: 'left',
+    cell: order => (
+      <>
+        <div className={BODY_STRONG}>{order.orderRef}</div>
+        <div className={CAPTION}>{order.bookingRef}</div>
+      </>
+    ),
+  },
+  {
+    title: 'Product type',
+    width: 166,
+    cell: order => {
+      const TypeIcon = typeIcons[order.type];
+      return (
+        <div className="flex items-center gap-2">
+          <TypeIcon size={14} className="text-[color:var(--text-secondary)] shrink-0" />
+          {typeLabels[order.type]}
+        </div>
+      );
+    },
+  },
+  { title: 'Booking date', width: 104, cell: order => order.bookingDate },
+  { title: 'Service date', width: 104, cell: order => order.serviceDate },
+  { title: 'Benefit', width: 88, cell: order => <Benefit benefit={order.benefit} /> },
+  { title: 'Total', width: 76, cell: order => fmt(order.total) },
+  { title: 'Paid', width: 76, cell: order => fmt(order.paid) },
+  { title: 'Funded', width: 76, cell: order => fmt(order.funded) },
+  { title: 'Status', width: 158, cell: order => <StatusBadge status={order.status} /> },
+  { title: '', width: 49, grow: 0, pinned: 'right', cell: () => <RowCaret /> },
 ];
 
 const PRODUCT_TYPE_OPTIONS = (Object.keys(typeLabels) as OrderType[]).map(type => ({
@@ -91,9 +112,18 @@ const PRODUCT_TYPE_OPTIONS = (Object.keys(typeLabels) as OrderType[]).map(type =
   label: typeLabels[type],
 }));
 
+// The code is the data, the label is what the tenant reads - the same split
+// `orderStatus.ts` makes. The cell used to print the code itself, which read
+// as an overline rather than as the row's own text, and disagreed with this
+// very filter (Yana, 21 Dec).
+const BENEFIT_LABEL: Record<'ENTITLEMENT' | 'DISCOUNT', string> = {
+  ENTITLEMENT: 'Entitlement',
+  DISCOUNT: 'Discount',
+};
+
 const BENEFIT_OPTIONS = [
-  { value: 'ENTITLEMENT', label: 'Entitlement' },
-  { value: 'DISCOUNT', label: 'Discount' },
+  { value: 'ENTITLEMENT', label: BENEFIT_LABEL.ENTITLEMENT },
+  { value: 'DISCOUNT', label: BENEFIT_LABEL.DISCOUNT },
   { value: 'none', label: 'No benefit' },
 ];
 
@@ -179,45 +209,50 @@ export function OrderManagementPage({ activeView, onNavigate }: OrderManagementP
       {/* Search + filters, one row: the filters are the page, not a panel to
           open, so they sit beside the search and wrap when the window is narrow. */}
       <div className="px-6 py-3 shrink-0">
-        <div className="flex flex-wrap items-center gap-2">
-          <SearchInput
-            value={searchQuery}
-            onChange={setSearchQuery}
-            placeholder="Search orders, booking refs, customers..."
-            className="w-[260px] shrink-0"
-          />
-
-          <FilterSelect label="Status" value={status} onChange={setStatus} options={STATUS_OPTIONS} />
-          <DateRangeFilter label="Booking date" value={bookingRange} onChange={setBookingRange} />
-          <DateRangeFilter label="Service date" value={serviceRange} onChange={setServiceRange} />
-          <FilterSelect label="Product type" value={productType} onChange={setProductType} options={PRODUCT_TYPE_OPTIONS} />
-          <FilterSelect label="Benefit type" value={benefitType} onChange={setBenefitType} options={BENEFIT_OPTIONS} />
-
-          <Button
-            variant="text"
-            className="h-9 px-3 text-[12px]"
-            disabled={filterCount === 0 && !searchQuery}
-            onClick={clearAll}
-          >
-            Clear all
-          </Button>
-
-          {/* Annotated, never switched off (§4.2): the disabled state here is
-              about having no rows to export, not about the plan. An unentitled
-              tenant's click opens the paywall and the export runs the moment a
-              trial starts. */}
-          <Button
-            variant="ghost"
-            onClick={() => runPaid('order', exportOrders)}
-            disabled={filtered.length === 0}
-            className="ml-auto shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <PaidControl state={paidState}>
-              <ExportIcon size={13} />
-              <span>Export</span>
-            </PaidControl>
-          </Button>
-        </div>
+        <FilterBar
+          search={
+            <SearchInput
+              value={searchQuery}
+              onChange={setSearchQuery}
+              placeholder="Search orders, booking refs, customers..."
+              className="w-[260px]"
+            />
+          }
+          filters={
+            <>
+              <DropdownButton label="Status" value={status} onChange={setStatus} options={STATUS_OPTIONS} />
+              <DateRangeFilter label="Booking date" value={bookingRange} onChange={setBookingRange} />
+              <DateRangeFilter label="Service date" value={serviceRange} onChange={setServiceRange} />
+              <DropdownButton label="Product type" value={productType} onChange={setProductType} options={PRODUCT_TYPE_OPTIONS} />
+              <DropdownButton label="Benefit type" value={benefitType} onChange={setBenefitType} options={BENEFIT_OPTIONS} />
+              <Button
+                variant="text"
+                className="px-3"
+                disabled={filterCount === 0 && !searchQuery}
+                onClick={clearAll}
+              >
+                Clear all
+              </Button>
+            </>
+          }
+          action={
+            /* Annotated, never switched off (§4.2): the disabled state here is
+               about having no rows to export, not about the plan. An unentitled
+               tenant's click opens the paywall and the export runs the moment a
+               trial starts. */
+            <Button
+              variant="outlined"
+              onClick={() => runPaid('order', exportOrders)}
+              disabled={filtered.length === 0}
+             
+            >
+              <PaidControl state={paidState}>
+                <ExportIcon size={13} />
+                <span>Export</span>
+              </PaidControl>
+            </Button>
+          }
+        />
       </div>
 
       {/* Table area */}
@@ -226,72 +261,17 @@ export function OrderManagementPage({ activeView, onNavigate }: OrderManagementP
           <OrdersEmptyState />
         ) : (
           <>
-            <div className="bg-white rounded-xl border border-[#e5e7eb] overflow-hidden">
-              <div className="border-b border-[#e5e7eb] bg-[#f9fafb]">
-                <div className="flex items-center px-4 py-3">
-                  {columns.map(col => (
-                    <div key={col.key} className={`${col.width} shrink-0`}>
-                      <span className="font-['Cabin',sans-serif] font-semibold text-[11px] text-[#6a7282] uppercase tracking-wider">
-                        {col.label}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {filtered.length === 0 ? (
-                <div className="px-4 py-12 text-center font-['Cabin',sans-serif] text-[14px] text-[#9ca3af]">
-                  No orders match the current filters.
-                </div>
-              ) : (
-                filtered.map(order => {
-                  const TypeIcon = typeIcons[order.type];
-                  return (
-                    <div
-                      key={order.id}
-                      className="flex items-center px-4 py-3.5 border-b border-[#e5e7eb] hover:bg-[#f9fafb] transition-colors cursor-pointer group"
-                      onClick={() => setSelectedOrder(order)}
-                    >
-                      <div className="w-[13%] shrink-0">
-                        <div className="font-['Cabin',sans-serif] font-semibold text-[13px] text-[#0a2333]">{order.orderRef}</div>
-                        <div className="font-['Cabin',sans-serif] text-[11px] text-[#9ca3af]">{order.bookingRef}</div>
-                      </div>
-                      <div className="w-[14%] shrink-0 flex items-center gap-2">
-                        <TypeIcon size={14} className="text-[#45556c] shrink-0" />
-                        <span className="font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">{typeLabels[order.type]}</span>
-                      </div>
-                      <div className="w-[11%] shrink-0">
-                        <span className="font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">{order.bookingDate}</span>
-                      </div>
-                      <div className="w-[11%] shrink-0">
-                        <span className="font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">{order.serviceDate}</span>
-                      </div>
-                      <div className="w-[11%] shrink-0">
-                        <BenefitBadge benefit={order.benefit} />
-                      </div>
-                      <div className="w-[9%] shrink-0">
-                        <span className="font-['Cabin',sans-serif] font-semibold text-[13px] text-[#0a2333]">{fmt(order.total)}</span>
-                      </div>
-                      <div className="w-[9%] shrink-0">
-                        <span className="font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">{fmt(order.paid)}</span>
-                      </div>
-                      <div className="w-[9%] shrink-0">
-                        <span className="font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">{fmt(order.funded)}</span>
-                      </div>
-                      <div className="flex-1 shrink-0">
-                        <StatusBadge status={order.status} />
-                      </div>
-                      <div className="w-[48px] shrink-0 flex justify-end">
-                        <ChevronRight size={16} className="text-[#9ca3af] group-hover:text-[#45556c] transition-colors" />
-                      </div>
-                    </div>
-                  );
-                })
-              )}
-            </div>
+            <Table
+              columns={COLUMNS}
+              rows={filtered}
+              rowKey={order => order.id}
+              onOpen={setSelectedOrder}
+              openLabel={order => `Open order ${order.orderRef}`}
+              empty="No orders match the current filters."
+            />
 
             <div className="mt-3 flex items-center justify-between">
-              <span className="font-['Cabin',sans-serif] text-[12px] text-[#9ca3af]">
+              <span className="text-[12px] text-[color:var(--text-tertiary)]">
                 {filtered.length} order{filtered.length !== 1 ? 's' : ''}
               </span>
             </div>

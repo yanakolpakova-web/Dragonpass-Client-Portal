@@ -1,0 +1,272 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ButtonStories from './Button.stories';
+import { Token } from '../foundations/Token';
+
+<Meta of={ButtonStories} />
+
+# Button
+
+The control that does something. Five variants, one height, and at most one
+primary on a screen.
+
+<Canvas of={ButtonStories.AllVariants} />
+
+## Playground
+
+Change the label, switch the variant, turn the icons on and off. The icons are
+booleans, so there is no separate page for each position — this is where you
+try them.
+
+<Canvas of={ButtonStories.Playground} />
+<Controls of={ButtonStories.Playground} />
+
+## Which variant
+
+| Variant | Where it goes | What it looks like |
+|---|---|---|
+| `primary` | the one action the screen or dialog exists for — Save, Remove, Upload user list | navy fill, white label |
+| `outlined` | the alternatives standing beside it — Cancel, Export, Download template | white, bordered |
+| `text` | an action that is not really a control — Clear all in a filter row | no border, no surface |
+| `destructive` | a dialog's Delete, and nothing smaller | red fill, white label |
+| `destructiveText` | a destructive line in a menu, a Remove beside a row | red label, no surface |
+
+**There is no outlined destructive.** A red border around a neutral label says
+less than a red label does, and three ways to say *this deletes something* is
+two too many. The red is `status.error.action.default`, through the
+theme's `colorError` — so nothing in the component names a colour.
+
+A screen with two primaries has not decided what it is for. If two actions feel
+equally important, one of them is `outlined`.
+
+## Icons
+
+`icon` says **which** glyph — the Phosphor component itself, `DownloadSimple`,
+not `<DownloadSimple />`, and it can be **any icon in the Phosphor library**; the
+Playground's picker lists all of them. `iconLeft` and `iconRight` are booleans
+that say **where** it goes, so a side can be switched on or off without
+touching the icon.
+
+<Canvas of={ButtonStories.IconLeft} />
+<Canvas of={ButtonStories.IconRight} />
+
+| Prop | Type | What it does |
+|---|---|---|
+| `icon` | Phosphor component | which glyph |
+| `iconLeft` | boolean | draw it before the label |
+| `iconRight` | boolean | draw it after the label |
+
+Both sides can be on at once. Size is handled for you — 14px beside a label,
+16px when the icon is the whole button.
+
+### The icon has no colour of its own
+
+Nothing in the component sets one. Phosphor draws in `currentColor`, so the glyph
+**is** the label colour — through hover, press and disabled, without anything
+having to know what those colours are.
+
+This is why an icon is passed as a component rather than as an element: an
+element could arrive carrying a colour class of its own, and then the label
+would move on hover while the icon sat still.
+
+### A button always has a label
+
+`children` is required. A control with no label is an **IconButton**, which is
+its own component (D59) — a fixed 36×36 square with no booleans and one thing
+to choose, the glyph.
+
+The icons here can all be turned off; the label cannot.
+
+## Width
+
+**The button hugs what it holds, and never breaks across two lines.** A long
+label widens the button rather than wrapping inside it — `w-auto` plus
+`whitespace-nowrap`, with `shrink-0` on the icons so they are never squeezed.
+
+<Canvas of={ButtonStories.LongLabel} />
+
+If a label is too long for the space, shorten the label. The button will not
+shorten it for you, and that is deliberate: a wrapped button is a layout bug
+you want to see.
+
+## Size
+
+Every button is **36px tall** with an **8px radius**. That is not a class in the
+component — it is `controlHeight: 36` and `borderRadius: 8` in the theme, the
+same two tokens the field and the dropdown beside it read. Which is the point:
+a filter row lines up because nobody set its heights by hand.
+
+Pills are the deliberate exception — `h-8 rounded-full`.
+
+## States
+
+Nothing stateful lives in this component. Surface, border, hover, press and
+focus all come from the theme, so a button cannot drift away from the controls
+around it.
+
+| State | Primary | Outlined | Text |
+|---|---|---|---|
+| Default | fill <Token name="primary.default" /> | fill <Token name="surface.default" />, border <Token name="border.interactive" />, label <Token name="text.primary" /> | label <Token name="text.primary" /> |
+| Hover | fill <Token name="primary.hover" /> | border and label <Token name="interactive.hover" /> | label <Token name="interactive.hover" /> |
+| Press | fill <Token name="primary.pressed" /> | border and label <Token name="interactive.pressed" /> | label <Token name="interactive.pressed" /> |
+| Keyboard focus | 2px outline <Token name="border.pressed" />, outside the button | the same | the same |
+
+**One hover colour and one press colour, for all three variants.** The primary
+wears them as a fill; the outlined and text buttons wear them as border and
+label. So a button at rest tells you which variant it is, and a button under
+the cursor tells you it is under the cursor, in the same two colours
+everywhere.
+
+**The outlined button is filled in every state** (D176). The fill never moves:
+the border and the label do.
+
+**The text button has no surface, in any state** — no fill at rest, none on
+hover, none on press. Only its label moves.
+
+All five states, for all three variants. **The sheet is static** — the
+buttons there do not respond to the cursor, so Default stays Default while you
+read the Hover cell beside it:
+
+<Canvas of={ButtonStories.EveryState} />
+
+### Focus
+
+**One ring for every variant** — 2px solid <Token name="border.pressed" />,
+sitting outside the button (D20). A checkbox, a switch and a clickable card
+wear the same one.
+
+It is `focus-visible`, never plain `focus`. A mouse click moves focus too, and
+`:focus` would leave the ring sitting on the button long after the click. The
+browser decides when focus deserves to be seen: tabbing, yes; clicking a
+button, no.
+
+| Variant | Offset | Why |
+|---|---|---|
+| Primary | 1px | the gap is white, so a navy ring reads against a navy fill |
+| Outlined | 1px | clears its own border |
+| Text | **3px** | it has no horizontal padding, so at 1px the ring hugs the word |
+
+Note that the 10%-opacity ring in the theme (`controlOutline`) is for
+**fields**, not buttons. Ant gives a button a solid outline from
+`colorPrimaryBorder` instead. Two different mechanisms, one intention.
+
+### Disabled
+
+| | Fill | Border | Label |
+|---|---|---|---|
+| Primary | <Token name="surface.disabled" /> | <Token name="border.default" /> | <Token name="text.disabled" /> |
+| Outlined | <Token name="surface.disabled" /> | <Token name="border.default" /> | <Token name="text.disabled" /> |
+| Text | none | none | <Token name="text.disabled" /> |
+
+`text.disabled` does not meet AA — by design, and recorded as such in the token
+itself. Disabled text is not meant to be read; it is meant to be seen as
+unavailable.
+
+The primary and the outlined button go quiet the same way, on the same fill a
+switched-off field takes (D176). The text button has no surface to lose.
+
+A disabled button keeps the *static* border, `border.default` — not
+`border.interactive`. Nothing about it is interactive any more.
+
+Focus is `focus-visible`, never plain `focus`. A mouse click moves focus too,
+and `:focus` would leave the ring sitting on the button long after the click.
+The browser decides when focus deserves to be seen: tabbing, yes; clicking a
+button, no.
+
+A filled button rings *outside* itself because it has no border to darken and a
+navy ring is invisible against navy.
+
+### Outlined and text share one label colour
+
+Both are <Token name="text.primary" /> — the same colour, not two (D55).
+
+They used to differ: outlined sat a rank quieter while text was navy. Side by
+side in a dialog footer, two unfilled buttons then read as two levels of
+importance when they are one. The border already says which one is a control
+and which is not; the label does not need to say it again.
+
+### Destructive
+
+| State | `destructive` | `destructiveText` |
+|---|---|---|
+| Default | fill <Token name="status.error.action.default" /> | label <Token name="status.error.action.default" /> |
+| Hover | fill <Token name="status.error.action.hover" /> | label <Token name="status.error.action.hover" /> |
+| Press | fill <Token name="status.error.action.pressed" /> | label <Token name="status.error.action.pressed" /> |
+| Disabled | the same as every other button | label <Token name="text.disabled" /> |
+
+Red lightens on hover and darkens on press — the same shape of movement the
+navy buttons make, from the error scale instead of the navy one. These are
+the error scale's own steps, so nothing in the component names a colour.
+
+**Disabled is not red.** A button that cannot be pressed is not dangerous, and
+a greyed-out red would be a warning about nothing.
+
+### Loading
+
+<Canvas of={ButtonStories.Loading} />
+
+The button **keeps its label and its width** while it works. It does not
+collapse to a spinner — everything beside it would move, and the user would
+lose the thing they just clicked.
+
+A left icon steps aside for the spinner: two glyphs on the left is one too
+many, and the spinner is saying the more important thing.
+
+While it spins the button stops responding and **Ant fades it to 65% opacity**.
+That is Ant's own behaviour, kept as it is — but it is worth knowing that a
+faded button is also what disabled looks like, and *busy* and *unavailable* are
+not the same thing. **Open: whether loading should keep its full colour.**
+
+## What is actually in the component
+
+Three things, and nothing else:
+
+- the Ant `type` each variant maps to — `primary`, `default`, `link`
+- the horizontal padding and the gap between an icon and its label, which Ant
+  does not add for plain children
+- `cn()`, so a `className` passed in **wins** over the variant. Two utilities
+  for one property otherwise resolve by stylesheet order, not by the order they
+  are written, and an override such as `h-9 py-0` would silently lose
+
+## Rules
+
+**Do**
+
+- give an icon 14px inline, 16px when it stands alone
+- let a disabled `text` button stay in the row rather than disappear — a button
+  that appears when the first filter is set shifts everything after it sideways
+- pass `htmlType="submit"` for a form's own submit; `type` is taken by the
+  variant
+
+**Don't**
+
+- hand-roll an outline button. It is this component, or an `IconButton`
+- hover a bordered button on its background. A bordered control darkens its
+  border; `surface.hover` is for menu rows, table rows and clickable cards
+- set a height or a radius on it. If 36 is wrong, the token is wrong
+
+## Props
+
+<Controls />
+
+## Decisions behind this
+
+- **D6, D33** — control height: 40, then 36
+- **D9** — the primary button gets *lighter* on press, not darker
+- **D11** — an interactive border is `border.interactive` at rest
+- **D20** — one focus ring colour for every component, at a tenth opacity
+- **D48** — `ghost` is renamed `outlined`; its label and border move together,
+  and the text button takes the same two state colours. Replaces **D28**
+- **D49** — focus and disabled, spelled out; the text button's ring gets 3px of
+  offset so it does not hug the word
+- **D50** — hover and press resolve to `interactive.hover` and
+  `interactive.pressed`, off the scale
+- **D51** — the state sheet is a static specimen, and the first state is called
+  Default
+- **D176** — the outlined button is filled in every state. Replaces **D52**
+- **D53** — icons as booleans, in `currentColor`; the button never wraps; and
+  an icon-only form
+- **D54** — icon-only is outlined or text; there is no primary icon button
+- **D55** — outlined and text share one label colour, `text.primary`
+- **D59** — the icon button is its own component; the Button keeps its label
+- **D56** — a loading state that keeps the label and the width
+- **D57** — destructive, filled and as text, from the error scale

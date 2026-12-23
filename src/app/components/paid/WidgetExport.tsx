@@ -1,10 +1,10 @@
 import type { Widget } from '../../types';
 import { ExportIcon } from '../shared/actionIcons';
-import { PaidControl, PaidCornerMark } from '../shared/PaidMark';
+import { IconButton } from '../shared/IconButton';
+import { PaidCornerMark } from '../shared/PaidMark';
 import { markFor } from '../shared/paidState';
 import { usePaid } from '../../contexts/PaidContext';
 import { useExports } from '../../contexts/ExportsContext';
-import { useActionsVariant } from '../../contexts/ActionsVariantContext';
 
 // Every widget exports, so every widget carries this — a KPI card, a chart and
 // a table alike. §5.1: "any card that exposes a download icon is a paid entry",
@@ -26,7 +26,6 @@ import { useActionsVariant } from '../../contexts/ActionsVariantContext';
 export function MetricExport({ widget }: { widget: Widget }) {
   const { state, runPaid } = usePaid();
   const { requestExport } = useExports();
-  const { glyph, lockAfterExpiry } = useActionsVariant();
 
   const handleClick = (e: React.MouseEvent) => {
     // The KPI card is clickable as a whole — it opens the metric's trend — so
@@ -41,34 +40,17 @@ export function MetricExport({ widget }: { widget: Widget }) {
     );
   };
 
-  const button = (children?: React.ReactNode) => (
-    <button
-      type="button"
+  // The badge shrinks to its crown and takes the control's corner, so an
+  // icon-only entry stops carrying a pill half as wide again as the button.
+  return (
+    <IconButton
+      icon={ExportIcon}
+      variant="text"
+      mark={markFor(state) !== 'none' ? <PaidCornerMark /> : undefined}
       aria-label={`Export ${widget.name}`}
       title={`Export ${widget.name}`}
       onClick={handleClick}
-      className="relative cursor-pointer w-9 h-9 flex items-center justify-center rounded-md hover:bg-gray-100 transition-colors"
-    >
-      <ExportIcon size={16} className="text-[#45556c]" />
-      {children}
-    </button>
-  );
-
-  // Under test: where the badge has a glyph of its own it shrinks to it and
-  // takes the control's corner, so an icon-only entry stops carrying a pill
-  // half as wide again as the button. The floated pill is what ships today.
-  if (glyph === 'crown') {
-    const raw = markFor(state);
-    const mark = !lockAfterExpiry && raw === 'lock' ? 'badge' : raw;
-    // Inside the button, so a click on the mark is a click on the control it
-    // marks rather than a dead 17px circle over its corner.
-    return button(mark !== 'none' ? <PaidCornerMark locked={mark === 'lock'} /> : null);
-  }
-
-  return (
-    <PaidControl state={state} float>
-      {button()}
-    </PaidControl>
+    />
   );
 }
 

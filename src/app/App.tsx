@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
+import { IconButton } from './components/shared/IconButton';
 import { AppProvider, useApp, firstListedDashboardId } from './store';
 import { SYSTEM_DASHBOARDS } from './data';
+import { Tabs } from './components/shared/Tabs';
 import { EnvironmentProvider } from './contexts/EnvironmentContext';
 import { PaidProvider, usePaid } from './contexts/PaidContext';
 import { AppTrialBanner } from './components/paid/AppTrialBanner';
@@ -15,7 +17,6 @@ import { WidgetLibrary } from './components/WidgetLibrary';
 import { DashboardToolbar } from './components/DashboardToolbar';
 import { DashboardCanvas } from './components/DashboardCanvas';
 import { UnsavedChangesDialog, DeleteConfirmDialog } from './components/UnsavedChangesDialog';
-import { Toast } from './components/Toast';
 import { DocsLayout } from './components/docs/DocsLayout';
 import { OrderManagementPage } from './components/orders/OrderManagementPage';
 import { SettingsPage } from './components/settings/SettingsPage';
@@ -26,9 +27,8 @@ import { GettingStartedCard } from './components/dashboard/GettingStartedCard';
 import { TestModeBadge } from './components/shared/TestModeBadge';
 import { PageShell } from './components/shared/PageShell';
 import { PageHeader } from './components/shared/PageHeader';
-import { Tabs, TabsList, TabsTrigger } from './components/ui/tabs';
 import { EmptyState } from './components/shared/EmptyState';
-import { BookOpen, Users, Plus } from 'lucide-react';
+import { BookOpen, Users, Plus } from '@phosphor-icons/react';
 import { DashboardActions } from './components/analytics/DashboardActions';
 import { SharedSnapshotPage } from './components/share/SharedSnapshotPage';
 import { ExportsProvider } from './contexts/ExportsContext';
@@ -46,7 +46,7 @@ function DashboardBuilder({ activeView, onNavigate }: { activeView: string; onNa
     return () => clearTimeout(t);
   }, []);
 
-  // Arriving as `analytics:new` — the + on the Analytics tab strip — starts a
+  // Arriving as `dashboards:new` — the + on the Analytics tab strip — starts a
   // dashboard straight away. Otherwise open the first one in the list, not
   // whichever was open when the page was last left.
   useEffect(() => {
@@ -55,7 +55,7 @@ function DashboardBuilder({ activeView, onNavigate }: { activeView: string; onNa
       dispatch({ type: 'CREATE_DASHBOARD' });
       return;
     }
-    // `analytics:edit:<id>` — the Edit dashboard button on an Analytics tab.
+    // `dashboards:edit:<id>` — the Edit dashboard button on an Analytics tab.
     if (intent === 'edit' && id) {
       dispatch({ type: 'SET_ACTIVE_DASHBOARD', payload: id });
       dispatch({ type: 'ENTER_EDIT_MODE' });
@@ -87,12 +87,12 @@ function DashboardBuilder({ activeView, onNavigate }: { activeView: string; onNa
       // tab to return to, so that case lands on the first one instead.
       const id = state.activeDashboardId;
       const hasTab = id && state.dashboards.some(d => d.id === id && !d.isDirty);
-      onNavigate(hasTab ? `dashboard:${id}` : 'dashboard');
+      onNavigate(hasTab ? `analytics:${id}` : 'analytics');
     }
   }, [state.isEditMode]);
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden bg-[#f9fafb]">
+    <div className="flex flex-col h-screen w-screen overflow-hidden bg-[color:var(--surface-page)]">
       <TopBar />
       <TestModeBanner />
       {/* Tenant scope, so it spans the window under the top bar rather than
@@ -114,7 +114,7 @@ function DashboardBuilder({ activeView, onNavigate }: { activeView: string; onNa
               <AnalyticsSkeleton />
             ) : (
               <div className="flex flex-col flex-1 overflow-auto w-full">
-                <DashboardToolbar onSaved={id => onNavigate(`dashboard:${id}`)} />
+                <DashboardToolbar onSaved={id => onNavigate(`analytics:${id}`)} />
                 <DashboardCanvas />
               </div>
             )}
@@ -124,8 +124,6 @@ function DashboardBuilder({ activeView, onNavigate }: { activeView: string; onNa
 
       <UnsavedChangesDialog />
       <DeleteConfirmDialog />
-      <Toast />
-
     </div>
   );
 }
@@ -135,9 +133,8 @@ function DashboardBuilder({ activeView, onNavigate }: { activeView: string; onNa
 // the divider once they are saved.
 const HOME_TABS = ['sys-overview', 'sys-engagement', 'sys-program', 'sys-financial', 'sys-supply'];
 
-const TAB_TRIGGER =
-  "flex-none rounded-none border-0 border-b-2 border-b-transparent data-[state=active]:border-b-[#0a2333] data-[state=active]:bg-transparent data-[state=active]:shadow-none focus-visible:ring-0 focus-visible:outline-none px-4 py-2.5 font-['Cabin',sans-serif] text-[13px] text-[#6a7282] hover:text-[#0a2333] data-[state=active]:text-[#0a2333] data-[state=active]:font-semibold";
-
+// The last shadcn import in the app was Tabs, used here only to hold a value
+// and mark one trigger active - there is no TabsContent; the dashboard is
 function HomePage({ activeView, onNavigate }: { activeView: string; onNavigate: (id: string) => void }) {
   const { state, dispatch } = useApp();
   const [loading, setLoading] = useState(true);
@@ -151,7 +148,7 @@ function HomePage({ activeView, onNavigate }: { activeView: string; onNavigate: 
   const customTabs = state.dashboards.filter(d => !d.isSystem && !d.isDirty);
   const tabs = [...systemTabs, ...customTabs];
 
-  // Saving in the builder returns here as `dashboard:<id>`, so the dashboard
+  // Saving in the builder returns here as `analytics:<id>`, so the dashboard
   // that was just saved is the tab on screen.
   const requestedTab = activeView.split(':')[1];
   const [activeTab, setActiveTab] = useState(requestedTab || HOME_TABS[0]);
@@ -169,7 +166,7 @@ function HomePage({ activeView, onNavigate }: { activeView: string; onNavigate: 
   const current = tabs.find(d => d.id === activeTab) ?? tabs[0];
   const widgets = current?.widgets ?? [];
 
-  const handleNewDashboard = () => onNavigate('analytics:new');
+  const handleNewDashboard = () => onNavigate('dashboards:new');
 
   // The date range belongs to the tab it was set on, so switching tabs brings
   // back that dashboard's own range instead of carrying this one over.
@@ -183,7 +180,7 @@ function HomePage({ activeView, onNavigate }: { activeView: string; onNavigate: 
   // nearest scrollable ancestor, which is the strip either way.
   useEffect(() => {
     tabStripRef.current
-      ?.querySelector('[role="tab"][data-state="active"]')
+      ?.querySelector('[role="tab"][aria-selected="true"]')
       ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }, [activeTab]);
 
@@ -207,47 +204,41 @@ function HomePage({ activeView, onNavigate }: { activeView: string; onNavigate: 
             <GettingStartedCard onNavigate={onNavigate} />
           </div>
           <div className="px-6 shrink-0">
-            <Tabs value={activeTab} onValueChange={setActiveTab}>
+            <>
               {/* The strip scrolls once there are more dashboards than fit, and
                   the + stays pinned past its end — a new dashboard is one click
                   away however many are already there. The underline runs the
                   full width, so it reads as one row rather than two. */}
-              <div ref={tabStripRef} className="flex items-stretch border-b border-[#e5e7eb]">
-                <TabsList className="no-scrollbar bg-transparent h-auto rounded-none min-w-0 justify-start gap-0 p-0 overflow-x-auto -mb-px">
-                  {systemTabs.map(tab => (
-                    <TabsTrigger key={tab.id} value={tab.id} className={TAB_TRIGGER}>
-                      {tab.name}
-                    </TabsTrigger>
-                  ))}
-                  <span aria-hidden className="shrink-0 self-center mx-2 h-4 w-px bg-[#e5e7eb]" />
-                  {customTabs.map(tab => (
-                    <TabsTrigger key={tab.id} value={tab.id} className={TAB_TRIGGER}>
-                      {tab.name}
-                    </TabsTrigger>
-                  ))}
-                </TabsList>
-                <button
-                  onClick={handleNewDashboard}
-                  title="New dashboard"
-                  aria-label="New dashboard"
-                  className="cursor-pointer shrink-0 self-center w-9 h-9 flex items-center justify-center rounded-md hover:bg-gray-100 transition-colors"
-                >
-                  <Plus size={16} className="text-[#45556c]" />
-                </button>
-              </div>
-            </Tabs>
+              <Tabs
+                ref={tabStripRef}
+                tabs={tabs.map(t => ({ id: t.id, label: t.name }))}
+                value={activeTab}
+                onChange={setActiveTab}
+                dividerAfter={systemTabs.length}
+                action={
+                  <IconButton
+                    icon={Plus}
+                    variant="text"
+                    onClick={handleNewDashboard}
+                    title="New dashboard"
+                    aria-label="New dashboard"
+                    className="self-center"
+                  />
+                }
+              />
+            </>
           </div>
           {/* The open tab's dashboard: its name, and everything that acts on it
               — the date range included, since each tab filters on its own. */}
           {current && (
             <div className="px-6 pt-4 shrink-0 flex items-center justify-between gap-4">
-              <h2 className="font-['Cabin',sans-serif] font-bold text-[15px] text-[#0a2333] truncate">
+              <h2 className="font-bold text-[16px] text-[color:var(--text-primary)] truncate">
                 {current.name}
               </h2>
               <DashboardActions
                 dashboard={current}
                 editable={!current.isSystem}
-                onEdit={() => onNavigate(`analytics:edit:${current.id}`)}
+                onEdit={() => onNavigate(`dashboards:edit:${current.id}`)}
               />
             </div>
           )}
@@ -268,7 +259,7 @@ function MembersPlaceholderPage({ activeView, onNavigate }: { activeView: string
         </PageHeader>
         <div className="flex-1">
           <EmptyState
-            icon={<Users size={28} className="text-[#6a7282]" />}
+            icon={<Users size={28} className="text-[color:var(--text-tertiary)]" />}
             title="Members — Coming Soon"
             description="Member management and engagement tools will be available in a future release."
           />
@@ -283,7 +274,7 @@ export function AppShell({ activeView, onNavigate }: { activeView: string; onNav
   switch (view) {
     case 'orders':
       return <OrderManagementPage activeView={activeView} onNavigate={onNavigate} />;
-    case 'analytics':
+    case 'dashboards':
       return <DashboardBuilder activeView={activeView} onNavigate={onNavigate} />;
     case 'entitlements':
       return activeView.split(':')[1] === 'activation'
@@ -326,7 +317,7 @@ export function PaidPaywall({ onNavigate }: { onNavigate: (id: string) => void }
 
 export default function App() {
   const [showDocs, setShowDocs] = useState(false);
-  const [activeView, setActiveView] = useState('dashboard');
+  const [activeView, setActiveView] = useState('analytics');
   // Read once: a share link is a page someone opened, not a route this app
   // navigates between.
   const [sharedLink] = useState(() => parseShareHash(window.location.hash));
@@ -358,11 +349,11 @@ export default function App() {
         />
         <button
           onClick={() => setShowDocs(true)}
-          className="fixed bottom-6 right-6 z-40 flex items-center gap-2 bg-[#0a2333] text-white rounded-xl px-4 py-3 shadow-lg hover:bg-[#152c3c] transition-colors cursor-pointer"
+          className="fixed bottom-6 right-6 z-40 flex items-center gap-2 bg-[color:var(--primary-default)] text-[color:var(--text-inverse)] rounded-xl px-4 py-3 shadow-[var(--effect-shadow-overlay)] hover:bg-[color:var(--primary-hover)] transition-colors cursor-pointer"
           title="View Developer Documentation"
         >
           <BookOpen size={16} />
-          <span className="font-['Cabin',sans-serif] font-medium text-[13px]">Dev Docs</span>
+          <span className="font-medium text-[14px]">Dev Docs</span>
         </button>
         <Toasts />
         <PaidPaywall onNavigate={setActiveView} />

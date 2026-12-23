@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<title>text.secondary → text.body</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family:'Cabin',sans-serif; background:#f8fafc; color:#0a2333; margin:0; padding:40px; }
+  h1 { font-size:22px; margin:0 0 8px; }
+  .lede { font-size:14px; color:#314158; max-width:760px; line-height:1.6; margin:0 0 28px; }
+  table { border-collapse:collapse; background:#fff; border:1px solid #e2e8f0; border-radius:12px;
+           overflow:hidden; margin-bottom:36px; font-size:13px; }
+  th { font-size:11px; color:#62748e; text-transform:uppercase; letter-spacing:.05em;
+        text-align:left; padding:10px 16px; border-bottom:1px solid #e2e8f0; }
+  td { padding:10px 16px; border-bottom:1px solid #e2e8f0; }
+  tr:last-child td { border-bottom:0; }
+  .sw { display:inline-block; width:20px; height:20px; border-radius:6px; border:1px solid #e2e8f0;
+         vertical-align:-5px; margin-right:8px; }
+  code { font-family:ui-monospace,Menlo,monospace; }
+  h2 { font-size:15px; margin:0 0 10px; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  figure { margin:0; }
+  figcaption { font-size:12px; color:#62748e; margin-bottom:6px; }
+  img { width:100%; display:block; border:1px solid #e2e8f0; border-radius:12px; background:#fff; }
+  section { margin-bottom:40px; }
+  .note { font-size:12px; color:#62748e; }
+</style></head><body>
+<h1>text.secondary прибрано, text.body став slate-700</h1>
+<p class="lede">Усе, що було <code>text.secondary</code>, тепер <code>text.body</code>.
+Неактивні іконки поїхали за текстом, тож slate-600 зник із продукту повністю —
+95 місць у 41 файлі. Змінились усі 25 екранів, від 583 до 30 585 пікселів із
+5 184 000; шум — до 305.</p>
+
+<table>
+  <tr><th>було</th><th>стало</th><th>де</th></tr>
+  <tr>
+    <td><span class="sw" style="background:#45556c"></span><code>text.secondary</code> slate-600</td>
+    <td><span class="sw" style="background:#314158"></span><code>text.body</code> slate-700</td>
+    <td>другорядний текст, лейбли контролів, речення в модалці</td>
+  </tr>
+  <tr>
+    <td><span class="sw" style="background:#45556c"></span><code>icon.default</code> slate-600</td>
+    <td><span class="sw" style="background:#314158"></span><code>icon.default</code> slate-700</td>
+    <td>34 неактивні іконки</td>
+  </tr>
+</table>
+
+  <section>
+    <h2>Paywall — найбільша різниця (0.59%)</h2>
+    <div class="pair">
+      <figure><figcaption>було &middot; slate-600 #45556c</figcaption>
+        <img src="../shots/final/25-paywall-modal.png" loading="lazy"></figure>
+      <figure><figcaption>стало &middot; slate-700 #314158</figcaption>
+        <img src="../shots/slate700/25-paywall-modal.png" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Меню дій дашборда (0.59%)</h2>
+    <div class="pair">
+      <figure><figcaption>було &middot; slate-600 #45556c</figcaption>
+        <img src="../shots/final/18-dashboard-actions-menu.png" loading="lazy"></figure>
+      <figure><figcaption>стало &middot; slate-700 #314158</figcaption>
+        <img src="../shots/slate700/18-dashboard-actions-menu.png" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Панель замовлення (0.26%)</h2>
+    <div class="pair">
+      <figure><figcaption>було &middot; slate-600 #45556c</figcaption>
+        <img src="../shots/final/22-orders-detail-panel.png" loading="lazy"></figure>
+      <figure><figcaption>стало &middot; slate-700 #314158</figcaption>
+        <img src="../shots/slate700/22-orders-detail-panel.png" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Orders (0.17%)</h2>
+    <div class="pair">
+      <figure><figcaption>було &middot; slate-600 #45556c</figcaption>
+        <img src="../shots/final/02-orders.png" loading="lazy"></figure>
+      <figure><figcaption>стало &middot; slate-700 #314158</figcaption>
+        <img src="../shots/slate700/02-orders.png" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Analytics (0.17%)</h2>
+    <div class="pair">
+      <figure><figcaption>було &middot; slate-600 #45556c</figcaption>
+        <img src="../shots/final/01-analytics-overview.png" loading="lazy"></figure>
+      <figure><figcaption>стало &middot; slate-700 #314158</figcaption>
+        <img src="../shots/slate700/01-analytics-overview.png" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Settings → Modules (0.07%)</h2>
+    <div class="pair">
+      <figure><figcaption>було &middot; slate-600 #45556c</figcaption>
+        <img src="../shots/final/10-settings-modules.png" loading="lazy"></figure>
+      <figure><figcaption>стало &middot; slate-700 #314158</figcaption>
+        <img src="../shots/slate700/10-settings-modules.png" loading="lazy"></figure>
+    </div>
+  </section>
+<p class="note">Знімки 1440×900 при DPR 2. Решта шкали тексту не рухалась:
+heading #0a2333, muted #62748e, light #90a1b9.</p>
+</body></html>

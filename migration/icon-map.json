@@ -1,0 +1,406 @@
+{
+  "AlertCircle": [
+    "WarningCircle",
+    "The circled exclamation. Phosphor splits the warning family the same way Lucide does: a circle for a message, a triangle for a hazard."
+  ],
+  "AlertTriangle": [
+    "Warning",
+    "Phosphor's bare `Warning` is the triangle; there is no `WarningTriangle`."
+  ],
+  "ArrowDownRight": [
+    "ArrowDownRight",
+    "Same name, same glyph."
+  ],
+  "ArrowDownUp": [
+    "ArrowsDownUp",
+    "Phosphor pluralises anything with two arrows in it."
+  ],
+  "ArrowLeft": [
+    "ArrowLeft",
+    "Same name, same glyph."
+  ],
+  "ArrowRight": [
+    "ArrowRight",
+    "Same name, same glyph."
+  ],
+  "ArrowUpRight": [
+    "ArrowUpRight",
+    "Same name, same glyph."
+  ],
+  "BarChart": [
+    "ChartBar",
+    "Phosphor puts the noun first across the whole chart family: ChartBar, ChartLine, ChartPie."
+  ],
+  "BarChart3": [
+    "ChartBar",
+    "Lucide's two bar charts differ only by an axis; Phosphor draws one, with the axis. The two collapse into one glyph."
+  ],
+  "Bell": [
+    "Bell",
+    "Same name, same glyph."
+  ],
+  "BookOpen": [
+    "BookOpen",
+    "Same name, same glyph."
+  ],
+  "Building2": [
+    "Buildings",
+    "Lucide numbers its second building; Phosphor pluralises it. Both are the two-tower block."
+  ],
+  "Cable": [
+    "Plugs",
+    "Two plug ends, which is what Lucide's Cable draws. PlugsConnected adds a spark burst between them that turns to mush at the 14px this is used at."
+  ],
+  "Calendar": [
+    "Calendar",
+    "Same name, same glyph."
+  ],
+  "CalendarDays": [
+    "CalendarDots",
+    "A calendar with its days marked. Lucide draws them as dashes, Phosphor as dots; it is the same icon doing the same job."
+  ],
+  "Car": [
+    "Car",
+    "Same name, same glyph."
+  ],
+  "Check": [
+    "Check",
+    "Same name, same glyph."
+  ],
+  "CheckCircle": [
+    "CheckCircle",
+    "Same name, same glyph."
+  ],
+  "CheckCircle2": [
+    "CheckCircle",
+    "Lucide's second tick-in-a-circle differs only in its stroke joins. Phosphor draws one."
+  ],
+  "ChevronDown": [
+    "CaretDown",
+    "Phosphor calls a chevron a caret. The glyph is the same bare angle."
+  ],
+  "ChevronLeft": [
+    "CaretLeft",
+    "As above."
+  ],
+  "ChevronRight": [
+    "CaretRight",
+    "As above."
+  ],
+  "Circle": [
+    "Circle",
+    "Same name, same glyph."
+  ],
+  "Clock": [
+    "Clock",
+    "Same name, same glyph."
+  ],
+  "Copy": [
+    "Copy",
+    "Same name, same glyph."
+  ],
+  "CreditCard": [
+    "CreditCard",
+    "Same name, same glyph."
+  ],
+  "Crown": [
+    "Crown",
+    "Phosphor's Crown carries the base band Lucide's does; CrownSimple drops it, so Crown is the match."
+  ],
+  "DollarSign": [
+    "CurrencyDollar",
+    "Phosphor names every currency mark Currency<Name>."
+  ],
+  "Download": [
+    "DownloadSimple",
+    "The bare arrow over a line, not the one dropping into a tray (Yana, 17 Dec). It keeps Download visibly apart from the Export glyph `FileArrowDown`, which is the document-with-an-arrow."
+  ],
+  "Edit2": [
+    "PencilSimple",
+    "Lucide's Edit2 is the plain pencil. Phosphor's Pencil carries a nib detail; PencilSimple is the plain one."
+  ],
+  "ExternalLink": [
+    "ArrowSquareOut",
+    "An arrow leaving a square — the same idea, named after what it draws."
+  ],
+  "Eye": [
+    "Eye",
+    "Same name, same glyph."
+  ],
+  "FileDown": [
+    "FileArrowDown",
+    "A document with a downward arrow. This is the Export glyph, and the pairing in actionIcons.ts survives the move."
+  ],
+  "FileSpreadsheet": [
+    "File",
+    "The plain sheet (Yana, 17 Dec). The modal takes .xlsx AND .csv, so FileXls or FileCsv would be wrong half the time and both are illegible letters at 15px. File claims nothing about the contents and the filename beside it names the format. Imported as `File as FileGlyph`: the DOM type of the same name is what the modal types its upload with."
+  ],
+  "FileText": [
+    "FileText",
+    "Same name, same glyph."
+  ],
+  "Gift": [
+    "Gift",
+    "Same name, same glyph."
+  ],
+  "Globe": [
+    "Globe / Translate",
+    "Two jobs wore one glyph. The **channel** H5 / Web portal keeps `Globe`. The **language** picker in the top bar takes `Translate` (Yana, 17 Dec) — a globe there read as a second channel control rather than as a choice of language."
+  ],
+  "GripVertical": [
+    "DotsSixVertical",
+    "The drag handle. Lucide names it after the grip, Phosphor after the six dots it is made of."
+  ],
+  "Hash": [
+    "Hash",
+    "Same name, same glyph."
+  ],
+  "Heart": [
+    "Heart",
+    "Same name, same glyph."
+  ],
+  "HelpCircle": [
+    "Question",
+    "Phosphor's Question is already the circled question mark; QuestionMark is the bare one."
+  ],
+  "Info": [
+    "Info",
+    "Same name, same glyph — the circled i."
+  ],
+  "Key": [
+    "Key",
+    "Same name, same glyph."
+  ],
+  "Layers": [
+    "Stack",
+    "Stacked sheets. Phosphor names the pile rather than what is in it."
+  ],
+  "LayoutDashboard": [
+    "SquaresFour",
+    "The four-panel grid, named after what it draws."
+  ],
+  "LineChart": [
+    "ChartLine",
+    "Noun first, as with the rest of the chart family."
+  ],
+  "Link2Off": [
+    "LinkBreak",
+    "A chain link coming apart."
+  ],
+  "Loader2": [
+    "CircleNotch",
+    "The spinner arc. Phosphor names the shape — a circle with a notch out of it — and it is the one its own docs spin."
+  ],
+  "Lock": [
+    "Lock",
+    "Same name, same glyph."
+  ],
+  "LogOut": [
+    "SignOut",
+    "An arrow leaving a door. Phosphor says sign out, which is what the item says in the rail."
+  ],
+  "Mail": [
+    "Envelope",
+    "Phosphor names the object, not the medium."
+  ],
+  "MapPin": [
+    "MapPin",
+    "Same name, same glyph."
+  ],
+  "MessageCircle": [
+    "ChatCircle",
+    "A speech bubble in a circle; Phosphor calls a message a chat."
+  ],
+  "MoreHorizontal": [
+    "DotsThree",
+    "Three dots lying down."
+  ],
+  "MoreVertical": [
+    "DotsThreeVertical",
+    "The same three dots stood up."
+  ],
+  "Package": [
+    "Package",
+    "Same name, same glyph."
+  ],
+  "Pause": [
+    "Pause",
+    "Same name, same glyph."
+  ],
+  "Percent": [
+    "Percent",
+    "Same name, same glyph."
+  ],
+  "PieChart": [
+    "ChartPie",
+    "Noun first, as with the rest of the chart family."
+  ],
+  "Plane": [
+    "AirplaneTilt",
+    "Lucide's Plane is tilted up and to the right. Phosphor's plain Airplane points straight up; AirplaneTilt is the one at the same angle."
+  ],
+  "Play": [
+    "Play",
+    "Same name, same glyph."
+  ],
+  "Plus": [
+    "Plus",
+    "Same name, same glyph."
+  ],
+  "Radio": [
+    "Broadcast",
+    "Concentric arcs around a dot — the fallback channel glyph. Phosphor names the signal rather than the set."
+  ],
+  "Receipt": [
+    "Receipt",
+    "Same name, same glyph."
+  ],
+  "RefreshCw": [
+    "ArrowsClockwise",
+    "Two arrows chasing each other. Phosphor names the direction instead of abbreviating it."
+  ],
+  "Rocket": [
+    "Rocket",
+    "Same name, same glyph. RocketLaunch adds exhaust, which Lucide's does not have."
+  ],
+  "RotateCcw": [
+    "ArrowCounterClockwise",
+    "One arrow going back round."
+  ],
+  "RotateCw": [
+    "ArrowClockwise",
+    "One arrow going forward round."
+  ],
+  "Save": [
+    "FloppyDisk",
+    "Phosphor names the object, not the verb."
+  ],
+  "Search": [
+    "MagnifyingGlass",
+    "Likewise: the object, not the verb."
+  ],
+  "Settings": [
+    "Gear",
+    "The cog. Phosphor's plain Gear has the same tooth count as Lucide's Settings; GearSix and GearFine are the other two."
+  ],
+  "Settings2": [
+    "SlidersHorizontal",
+    "Lucide's Settings2 is two horizontal lines with round knobs. Phosphor draws exactly that and calls it SlidersHorizontal — so the name moves, the glyph does not."
+  ],
+  "Share2": [
+    "ShareNetwork",
+    "Three nodes joined by two lines — Lucide's Share2, not its Share."
+  ],
+  "Shield": [
+    "Shield",
+    "Same name, same glyph."
+  ],
+  "ShieldCheck": [
+    "ShieldCheck",
+    "Same name, same glyph."
+  ],
+  "ShoppingCart": [
+    "ShoppingCart",
+    "Same name, same glyph."
+  ],
+  "Shuffle": [
+    "Shuffle",
+    "Same name, same glyph."
+  ],
+  "SlidersHorizontal": [
+    "FadersHorizontal",
+    "Lucide's SlidersHorizontal has tick knobs, not round ones. Phosphor's FadersHorizontal is that glyph; its own SlidersHorizontal is the round-knob one, which Settings2 takes."
+  ],
+  "Smartphone": [
+    "DeviceMobile",
+    "A phone. Phosphor names it as a device."
+  ],
+  "Sofa": [
+    "Couch",
+    "The lounge glyph. Same furniture, the other word for it."
+  ],
+  "Star": [
+    "Star",
+    "Same name, same glyph."
+  ],
+  "Table": [
+    "Table",
+    "Same name, same glyph."
+  ],
+  "Tag": [
+    "Tag",
+    "Same name, same glyph."
+  ],
+  "Ticket": [
+    "Ticket",
+    "Same name, same glyph."
+  ],
+  "ToggleLeft": [
+    "ToggleLeft",
+    "Same name, same glyph."
+  ],
+  "TrendingUp": [
+    "TrendUp",
+    "The rising line with an arrowhead."
+  ],
+  "Trash2": [
+    "Trash",
+    "Lucide's Trash2 is the bin with the lines down it — Phosphor's only bin, and its Trash."
+  ],
+  "Upload": [
+    "UploadSimple",
+    "The bare arrow, matching the DownloadSimple it sits beside."
+  ],
+  "UploadCloud": [
+    "CloudArrowUp",
+    "A cloud with an arrow going into it."
+  ],
+  "User": [
+    "User",
+    "Same name, same glyph."
+  ],
+  "UserPlus": [
+    "UserPlus",
+    "Same name, same glyph."
+  ],
+  "Users": [
+    "Users",
+    "Same name, same glyph."
+  ],
+  "UtensilsCrossed": [
+    "ForkKnife",
+    "A fork and a knife. Lucide crosses them, Phosphor stands them side by side; it is the dining glyph either way."
+  ],
+  "Webhook": [
+    "WebhooksLogo",
+    "The identical glyph. Lucide's Webhook is the webhooks.io mark; Phosphor files the same drawing under Logos. Keeping it is like-for-like — the prototype already draws that mark today."
+  ],
+  "X": [
+    "X",
+    "Same name, same glyph."
+  ],
+  "XCircle": [
+    "XCircle",
+    "Same name, same glyph."
+  ],
+  "Zap": [
+    "Lightning",
+    "The bolt. Phosphor names the thing, Lucide names the sound."
+  ],
+  "CircleCheck": [
+    "CheckCircle",
+    "Lucide's own newer name for CheckCircle. Same tick in a circle."
+  ],
+  "CircleAlert": [
+    "WarningCircle",
+    "Lucide's own newer name for AlertCircle. Same circled exclamation."
+  ],
+  "Pencil": [
+    "PencilSimple",
+    "The plain pencil, as with Edit2. Phosphor's Pencil carries a nib detail Lucide's does not."
+  ],
+  "Inbox": [
+    "Tray",
+    "An open tray. Phosphor names the object; the empty-state glyph is the same shape."
+  ]
+}

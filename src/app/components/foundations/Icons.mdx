@@ -1,0 +1,34 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { IconSizes } from './Blocks';
+
+<Meta title="Foundations/Icons" />
+
+# Icons
+
+**Phosphor, and nothing else.** One library means one stroke weight, one
+optical size and one set of names; mixing a second is visible immediately at
+14px.
+
+Phosphor draws every glyph at six weights. The product uses one of them, named
+once in `shared/IconDefaults.tsx` and handed to the whole app — and to
+Storybook — through `AntProvider`. Never pass `weight` on a usage: a glyph a
+shade heavier than the ones beside it is the thing one library was meant to
+prevent (D93).
+
+## Sizes and colours
+
+<IconSizes />
+
+## The rules
+
+- **An icon on a button is `currentColor`.** Pass the Phosphor component
+  (`icon={Trash}`), never an element with a colour class on it: the glyph has
+  to follow the label through rest, hover, press and disabled. A colour class
+  there is a utility of equal weight to the button's own, so it pins the glyph
+  and the control stops moving under the cursor.
+- **A dropdown trigger's chevron carries no colour of its own** (D63). Same
+  reason: it is an icon on a button.
+- **An icon-only control is `IconButton`**, never a `Button` with the label
+  left out. It is a fixed 36×36 square and takes a required `aria-label`.
+- The nav rail draws its icons at 20px, inactive in `icon.primary` and active
+  in `text.primary` on the selected surface.

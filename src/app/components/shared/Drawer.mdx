@@ -1,0 +1,69 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as DrawerStories from './Drawer.stories';
+
+<Meta of={DrawerStories} />
+
+# Drawer
+
+Every side panel in the product. Slides in from the right.
+
+<Canvas of={DrawerStories.Wide} />
+
+## The header goes to Ant — unlike the dialog
+
+This is the one place the two wrappers deliberately differ.
+
+A Drawer draws **no close button outside its own header**. Leave the header in
+the body, as `Modal` does, and the X disappears — so it would have to be
+hand-rolled back, and the two close buttons would start drifting apart
+immediately.
+
+So `header` is a prop, it goes to Ant's `title`, and `closable={{ placement:
+'end' }}` puts the X on the right where the sheets had it.
+
+## `size`, not `width`
+
+The prop here is called `width` because that is what it means to the caller —
+what `w-[Npx] sm:max-w-[Npx]` used to say. Internally it is Ant's `size`:
+the same prop is the *height* of a top or bottom drawer, and `width` is
+deprecated in Ant 6 and warns.
+
+| Width | For |
+|---|---|
+| 420 | settings on a single record |
+| 920 | a record with a table inside it |
+
+<Canvas of={DrawerStories.Narrow} />
+
+## Padding
+
+The header is `20px 60px 20px 20px`. The end is not arbitrary: 16px of corner
+plus a 36px button plus 8px of gap, because the close button is out of the flow
+and no longer makes room for itself.
+
+The **body padding is 0** — each panel lays out its own, as the dialogs do.
+
+Both are one rule each in `antd-overrides.css`. They have to be a single
+declaration: a `padding-inline-end` written before a `padding` shorthand is
+reset by it, which is how the title once ended up running under the X.
+
+## Rules
+
+**Do**
+
+- truncate a long title rather than wrap it. The header reserves 60px on its
+  end for the close button
+- give the body its own padding
+
+**Don't**
+
+- pass `width` straight to Ant. The wrapper translates it
+
+## Props
+
+<Controls />
+
+## Decisions behind this
+
+- **D43** — the Drawer wrapper replaces the shadcn sheet
+- **D44** — the close button is the dialog's, to the pixel

@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+ body{margin:0;padding:28px;background:#fff;font-family:'Cabin',sans-serif;width:1000px;color:#0a2333}
+ h1{font-size:20px;margin:0 0 4px}
+ .sub{font-size:13px;color:#45556c;margin:0 0 26px;max-width:720px;line-height:1.5}
+ h2{font-size:15px;margin:28px 0 4px}
+ .role{font-size:12px;color:#45556c;margin:0 0 12px}
+ table{border-collapse:collapse;width:100%;font-size:12px;margin-bottom:10px}
+ th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#45556c;border-bottom:1px solid #e2e8f0;padding:6px 8px}
+ td{border-bottom:1px solid #e2e8f0;padding:6px 8px;vertical-align:top}
+ td.n{width:48px;font-weight:700;font-variant-numeric:tabular-nums}
+ td.ex{color:#45556c}
+ img{width:100%;border:1px solid #e2e8f0;border-radius:10px;display:block;margin:10px 0 4px}
+ .cap{font-size:11px;color:#90a1b9;margin-bottom:18px}
+ .swatch{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(10,35,51,.1)}
+ .key{display:flex;gap:18px;font-size:12px;color:#45556c;margin:6px 0 16px}
+</style></head><body>
+<h1>Where the three off-scale greys are actually used</h1>
+<p class="sub">Every border and background in the product is slate. These three text greys are from the gray
+family and are not in <code>primitives.json</code>. The Ant theme already paints the same roles in slate, so
+both appear on the same screen.</p>
+
+<div class="key">
+  <span><span class="swatch" style="background:#e17100"></span>#6a7282 tertiary</span>
+  <span><span class="swatch" style="background:#155dfc"></span>#9ca3af caption / disabled</span>
+  <span><span class="swatch" style="background:#9810fa"></span>#586e7d secondary</span>
+</div>
+
+<h2>#6a7282 &mdash; gray-500 &mdash; 472 uses</h2>
+<p class="role">The workhorse. Anything that is not the main text on the screen.</p>
+<table>
+<tr><th>uses</th><th>what it is</th><th>example</th></tr>
+<tr><td class="n">238</td><td>12px &mdash; labels and supporting lines</td><td class="ex">a field&rsquo;s label, a card&rsquo;s subtitle, the page description</td></tr>
+<tr><td class="n">70</td><td>11px &mdash; captions, meta, table headers</td><td class="ex">MEMBER / ROLE / STATUS, the account&rsquo;s &ldquo;Admin&rdquo;</td></tr>
+<tr><td class="n">66</td><td>13px &mdash; body</td><td class="ex">the widget library&rsquo;s descriptions</td></tr>
+<tr><td class="n">50</td><td>14px</td><td class="ex">&ldquo;Requests today&rdquo;, &ldquo;Avg. resolution time&rdquo; in the top bar</td></tr>
+<tr><td class="n">23</td><td>a tab that is not open, and other states</td><td class="ex">Overview / User Engagement / Financial</td></tr>
+<tr><td class="n">21</td><td>an icon</td><td class="ex">the empty-state glyph, inline icons</td></tr>
+<tr><td class="n">4</td><td>a chart stroke, a 10px table header</td><td class="ex">the entitlement card&rsquo;s ring</td></tr>
+</table>
+<img src="./shots/grey/map-analytics.jpg">
+<p class="cap">Analytics &mdash; 28 elements on this screen</p>
+<img src="./shots/grey/map-orders.jpg">
+<p class="cap">Orders &mdash; every column header, plus the booking references under each order ref in #9ca3af</p>
+
+<h2>#9ca3af &mdash; gray-400 &mdash; 137 uses</h2>
+<p class="role">The quietest text. Not the placeholder colour, despite the name in the token table &mdash;
+Ant draws placeholders from the theme, in slate-400.</p>
+<table>
+<tr><th>uses</th><th>what it is</th><th>example</th></tr>
+<tr><td class="n">50</td><td>11px &mdash; captions and meta</td><td class="ex">the email under a team member&rsquo;s name, &ldquo;Invitation sent 18 Nov&rdquo;</td></tr>
+<tr><td class="n">20</td><td>something switched off or expired</td><td class="ex">an expired export row</td></tr>
+<tr><td class="n">16</td><td>an icon</td><td class="ex">the copy glyph on an API key</td></tr>
+<tr><td class="n">16</td><td>a 10px table header</td><td class="ex">the docs&rsquo; flow viewer</td></tr>
+<tr><td class="n">13</td><td>13px &mdash; body that cannot be used</td><td class="ex">a disabled action&rsquo;s label</td></tr>
+<tr><td class="n">22</td><td>12px, 14px, disabled text, two placeholders</td><td class="ex">&ldquo;(you)&rdquo; beside your own name</td></tr>
+</table>
+<img src="./shots/grey/map-team.jpg">
+<p class="cap">Team Management &mdash; 25 in #6a7282, 2 in #9ca3af</p>
+
+<h2>#586e7d &mdash; off every scale &mdash; 19 uses</h2>
+<p class="role">Barely in the product. The paywall and trial copy, the shared-snapshot page, the export
+flow, two lines on the entitlement detail page &mdash; and the user-test intro and the deck, which are not
+the product at all.</p>
+
+<h2>The argument</h2>
+<p class="sub" style="margin-top:8px">The Ant theme already says what these roles are:
+<code>colorTextSecondary #45556c</code> slate-600, <code>colorTextTertiary #62748e</code> slate-500,
+<code>colorTextPlaceholder #90a1b9</code> slate-400. Every Ant component in the product already draws
+them that way. The hand-rolled classes draw the same roles in gray. So this is not a new choice to make
+&mdash; it is the theme&rsquo;s own answer, applied to the half of the product that never got it.</p>
+<img src="./shots/grey/two-greys-one-screen.png" style="width:660px">
+<p class="cap">Team Management, untouched: &ldquo;Team members&rdquo;, &ldquo;Active users in your team&rdquo;
+and &ldquo;Admins&rdquo; are slate-500, from the theme. MEMBER / ROLE / INVITE RIGHTS, two lines below, are
+gray-500, hand-rolled. 6 elements against 24 on that one screen.</p>
+</body></html>

@@ -1,0 +1,71 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as FilterBarStories from './FilterBar.stories';
+
+<Meta of={FilterBarStories} />
+
+# FilterBar
+
+The row above a table: the search, the filters, and the one control that acts
+on the result rather than narrowing it.
+
+<Canvas of={FilterBarStories.Playground} />
+
+## How it breaks over
+
+**One line while everything fits** — search, then the filters, then the action
+pushed right.
+
+<Canvas of={FilterBarStories.OneLine} />
+
+**Once it does not, the filters go to the second line all together**, and the
+first line keeps the search on the left and the action on the right.
+
+<Canvas of={FilterBarStories.Stacked} />
+
+A plain `flex-wrap` sheds one filter at a time, so a single `Redemption time`
+ended up sitting under the search with Export stranded beside it. The filters
+are one group and they move as one (D112).
+
+Without an action, the search keeps the first line to itself.
+
+<Canvas of={FilterBarStories.NoAction} />
+
+## It is measured, not a breakpoint
+
+No CSS does this on its own. A flex container lays its items out in one order,
+and this needs two — the filters before the action on one line, after it on
+two. So the bar measures: search + filters + action against its own width.
+
+The sum is taken from the filters' **own** widths, never the group's rendered
+width. A trigger hugs its label and is the same size on either line, so the
+answer cannot change the measurement and the two modes cannot flip-flop.
+
+A `ResizeObserver` watches the bar *and* the filter group, because a filter's
+trigger grows when it is set — `Status` becomes `Status: Cancelled` — and that
+changes the width with no window movement at all.
+
+The switch therefore happens at whatever width those particular filters stop
+fitting at. Orders crosses over around 1350px; a page with two filters may
+never cross over at all.
+
+## Rules
+
+**Do**
+
+- pass Clear all inside `filters` — it belongs to them and travels with them
+- give the search its width (`w-[260px]`); the bar does not impose one
+- use `action` for Export, and for nothing that narrows the result
+
+**Don't**
+
+- put a filter behind a toggle, or render Clear all conditionally
+- hand `action` a second control; the right of the line is one thing
+
+## Props
+
+<Controls />
+
+## Decisions behind this
+
+- **D112** — the filters are one block and break to the second line together
+- **D106** — any menu this opens stops at 320px and scrolls

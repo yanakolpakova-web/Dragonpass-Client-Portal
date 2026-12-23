@@ -1,0 +1,100 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as DropdownButtonStories from './DropdownButton.stories';
+
+<Meta of={DropdownButtonStories} />
+
+# DropdownButton
+
+Every filter dropdown in the product. Never a bare `Select` in a fixed-width
+wrapper — that reads as a form field sitting where a filter should be.
+
+<Canvas of={DropdownButtonStories.InARow} />
+
+## How the trigger reads
+
+| State | Trigger says | Why |
+|---|---|---|
+| Unset | `Status` | the filter names itself, so a row of them is legible before anything is chosen |
+| Set | `Status: Failed` | the value is on screen without opening the menu |
+
+The trigger hugs its label, so filters in a row are different widths — that is
+correct. A fixed width would make them read as fields.
+
+## Unset is `''`, never `'all'`
+
+The option list holds only real values. The clearing row — `Any status` — is
+added by the component itself, on top.
+
+`''` is what Clear all restores, and what the *is anything filtered* check
+reads. An `'all'` option would be a value that means "no value", and every
+page would have to remember to special-case it.
+
+## The filter row
+
+Filters are part of the page, not a panel to open. No page has a Show / hide
+filters button and nothing starts collapsed: a filter the user cannot see is
+one they will not use.
+
+One row, `flex flex-wrap items-center gap-2`:
+
+1. the search field first, `w-[260px] shrink-0`
+2. the filter dropdowns
+3. Clear all
+4. anything that acts on the result rather than narrowing it — Export — pushed
+   right with `ml-auto`
+
+Clear all is always in the row, `disabled` while nothing is filtered — never
+rendered conditionally. A button that appears when the first filter is set
+shifts everything after it sideways, and the row should not move under the
+cursor.
+
+## How tall the menu gets
+
+**320px, and then it scrolls** — on this filter and on every other menu in the
+product (D106).
+
+That is eight rows of 36px — the control height, which is what a menu row is —
+plus two thirds of a ninth. The cut row is the point: a cap landing on a row
+boundary would look like the list ends there, with nothing to say it scrolls.
+
+<Canvas of={DropdownButtonStories.LongList} />
+
+Below the cap nothing is clipped — a four-row menu is 152px tall and does not
+scroll.
+
+<Canvas of={DropdownButtonStories.ShortList} />
+
+Ant leaves a menu as tall as its contents and only clips it against the
+viewport, so the Orders status filter opened 640px tall and covered most of the
+table it was meant to filter. A menu's height should be a decision, not a
+function of how many rows the data happens to have.
+
+The cap is one rule in `antd-overrides.css` on `--dp-menu-max-h`, so it reaches
+every `Dropdown` and every `Select` without a component having to remember it.
+`Select` also passes `listHeight`, because Ant sizes that virtual list from a
+prop rather than from CSS; the two are kept in step by `MENU_MAX_HEIGHT` in
+`fieldStyles.ts`.
+
+## Rules
+
+**Do**
+
+- name a date filter after its column. A record with two moments gets one
+  filter per moment: Booking date / Service date, not one "Date"
+- let the row wrap on a narrow window rather than scroll
+
+**Don't**
+
+- render Clear all conditionally
+- put a filter behind a toggle
+
+## Props
+
+<Controls />
+
+## Decisions behind this
+
+- **D11, D28** — the trigger is an outline button and takes the theme's border
+  states; its label does not move on hover
+- **D20** — the chevron turns over while the menu is open
+- **D106** — every menu stops at 320px and scrolls, one rule for all of them

@@ -1,35 +1,61 @@
-type BadgeVariant =
-  | 'confirmed' | 'entitlement' | 'discount'
-  | 'pending' | 'cancelled'
-  | 'active' | 'exhausted' | 'low' | 'unlimited' | 'inactive'
-  | 'requested' | 'available' | 'payg';
+import type { ReactNode } from 'react';
+import { Tag } from 'antd';
 
-const STYLES: Record<BadgeVariant, string> = {
-  confirmed:   'bg-[#dcfce7] text-[#166534]',
-  active:      'bg-[#dcfce7] text-[#166534]',
-  entitlement: 'bg-[#d1fae5] text-[#0a2333]',
-  discount:    'bg-[#ccfbf1] text-[#134e4a]',
-  pending:     'bg-[#fef9c3] text-[#854d0e]',
-  low:         'bg-[#fef9c3] text-[#854d0e]',
-  unlimited:   'bg-[#dbeafe] text-[#1e40af]',
-  inactive:    'bg-[#f3f4f6] text-[#6a7282]',
-  requested:   'bg-[#FEF3C7] text-[#92400E]',
-  cancelled:   'bg-[#fee2e2] text-[#991b1b]',
-  exhausted:   'bg-[#fee2e2] text-[#991b1b]',
-  available:   'bg-[#f3f4f6] text-[#374151]',
-  payg:       'bg-[#FEF3C7] text-[#92400E]',
+/**
+ * A badge says what state a record is in, and there are five such states.
+ *
+ * Yana, 11 Dec: the thirteen ad-hoc pairs this replaces named the same state
+ * more than once - Confirmed and Active were both success in two different
+ * greens, Pending, Low and Requested were three names for warning. A badge's
+ * colour now comes from what it means, so two records in the same state cannot
+ * look like two different states.
+ */
+export type BadgeTone = 'success' | 'warning' | 'info' | 'neutral' | 'error';
+
+// Every pair is <scale>-100 behind that scale's text step, read off the
+// approved primitives: -800 for the four states, slate-700 for neutral, which
+// is what `text.secondary` names (D71). One rule for all five, so a new state has
+// nowhere to drift to.
+//
+// The pairs are `badge.*`, named rather than written (D170). They sat here as
+// ten literal hexes until then: the colour went into `style`, not into a
+// class, so no sweep looking for `text-[#…]` ever saw them, and this was the
+// last shared component holding values of its own.
+export const TONES: Record<BadgeTone, [string, string]> = {
+  success: ['var(--badge-success-bg)', 'var(--badge-success-text)'],
+  warning: ['var(--badge-warning-bg)', 'var(--badge-warning-text)'],
+  info:    ['var(--badge-info-bg)',    'var(--badge-info-text)'],
+  neutral: ['var(--badge-neutral-bg)', 'var(--badge-neutral-text)'],
+  error:   ['var(--badge-error-bg)',   'var(--badge-error-text)'],
 };
 
 interface BadgeProps {
-  variant: BadgeVariant;
-  children: React.ReactNode;
+  tone: BadgeTone;
+  children: ReactNode;
   className?: string;
 }
 
-export function Badge({ variant, children, className = '' }: BadgeProps) {
+// The shape - 10px type, the pill radius, the line height - comes from the Tag
+// section of the theme. A badge is not a control, so controlHeight must not
+// reach it (D29): Ant sizes a Tag from fontSizeSM and lineHeightSM, which is
+// why those two are set there rather than the control tokens.
+// Yana, 11 Dec: every label is upper case. It is done here rather than at the
+// call sites, so the data keeps whatever casing it has and a badge cannot read
+// as ACTIVE on one page and Active on another.
+export function Badge({ tone, children, className = '' }: BadgeProps) {
+  const [bg, text] = TONES[tone];
   return (
-    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-['Cabin',sans-serif] ${STYLES[variant]} ${className}`}>
+    <Tag
+      variant="filled"
+      // No border, and the row centred by flex: Ant gives every Tag variant a
+      // 1px transparent border so filled and outlined line up, which took 2px
+      // of the pill as invisible border box, and block layout then dropped the
+      // line box to the top. Both go in `style`, since `.ant-tag` is a single
+      // class too and a utility would resolve by stylesheet order (Yana, 16 Dec).
+      style={{ background: bg, color: text, textTransform: 'uppercase', border: 'none', display: 'inline-flex', alignItems: 'center', height: 18 }}
+      className={`font-semibold ${className}`}
+    >
       {children}
-    </span>
+    </Tag>
   );
 }

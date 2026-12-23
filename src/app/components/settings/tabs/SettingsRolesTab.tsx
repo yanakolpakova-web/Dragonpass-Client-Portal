@@ -1,14 +1,16 @@
 import { useState } from 'react';
-import { Plus, Trash2 } from 'lucide-react';
+import { IconButton } from '../../shared/IconButton';
+import { Button } from '../../shared/Button';
+import { Plus, Trash } from '@phosphor-icons/react';
 import { SearchInput } from '../../shared/SearchInput';
+import { Badge } from '../../shared/Badge';
 import { CURRENT_ROLE, ALL_PERMISSION_IDS } from '../mockTeam';
 import { useTeam } from '../TeamContext';
-import { CONTROL_BASE } from '../../shared/fieldStyles';
 import type { RoleDefinition } from '../mockTeam';
 import { EditRoleModal } from '../EditRoleModal';
 import { DeleteRoleDialog } from '../DeleteRoleDialog';
-
-const COLUMNS = 'grid grid-cols-[1.2fr_2fr_1fr_1.2fr_1fr_110px] gap-4 px-4';
+import { BODY_STRONG } from '../../shared/typeStyles';
+import { Table, type Column } from '../../shared/Table';
 
 export function SettingsRolesTab() {
   const [search, setSearch] = useState('');
@@ -32,103 +34,92 @@ export function SettingsRolesTab() {
   // Members per role come from the team list, so the two tabs always agree.
   const memberCount = (role: string) => members.filter(m => m.role === role).length;
 
+  const columns: Column<RoleDefinition>[] = [
+    {
+      title: 'Role',
+      width: 136,
+      grow: 1.2,
+      pinned: 'left',
+      cell: role => <span className={BODY_STRONG}>{role.name}</span>,
+    },
+    { title: 'Description', width: 232, grow: 2, cell: role => <div className="pr-4">{role.description}</div> },
+    { title: 'Members', width: 116, cell: role => memberCount(role.name) },
+    {
+      title: 'Permissions',
+      width: 136,
+      grow: 1.2,
+      cell: role => (
+        <div className="pr-4">
+          {role.permissions.length === ALL_PERMISSION_IDS.length
+            ? 'All permissions'
+            : `${role.permissions.length} of ${ALL_PERMISSION_IDS.length} permissions`}
+        </div>
+      ),
+    },
+    // A role's type is a classification, not a state, so both sides are neutral
+    // and the word carries the difference (D137).
+    { title: 'Type', width: 116, cell: role => <Badge tone="neutral">{role.type}</Badge> },
+    ...(canManage
+      ? [{
+          title: '',
+          width: 126,
+          grow: 0,
+          pinned: 'right' as const,
+          cell: (role: RoleDefinition) => (
+            <div className="flex items-center justify-end gap-1">
+              <Button
+                variant="outlined"
+                onClick={() => setEditing(role)}
+                // -my-0.5: 36px of button in a row built around 32, so the row keeps its height.
+                className="-my-0.5 opacity-0 group-hover:opacity-100"
+              >
+                Edit
+              </Button>
+              {role.type === 'Custom' && (
+                <IconButton
+                  icon={Trash}
+                  variant="destructiveText"
+                  onClick={() => setDeleting(role)}
+                  title={`Delete the ${String(role.name)} role`}
+                  aria-label={`Delete the ${String(role.name)} role`}
+                  className="-my-0.5 opacity-0 group-hover:opacity-100"
+                />
+              )}
+            </div>
+          ),
+        }]
+      : []),
+  ];
+
   return (
     <div className="py-6">
       <div className="flex items-start justify-between gap-4 mb-4">
         <div>
-          <h2 className="font-['Cabin',sans-serif] font-bold text-[22px] text-[#0a2333]">Role Management</h2>
-          <p className="font-['Cabin',sans-serif] text-[13px] text-[#6a7282]">
+          <h2 className="font-bold text-[24px] text-[color:var(--text-primary)]">Role Management</h2>
+          <p className="text-[14px] text-[color:var(--text-tertiary)]">
             Manage roles within your tenant, configure role permissions and access control.
           </p>
         </div>
         {canManage && (
-          <button
-            onClick={() => setEditing(BLANK)}
-            className="cursor-pointer shrink-0 flex items-center gap-2 h-9 rounded-lg bg-[#0a2333] px-4 font-['Cabin',sans-serif] font-medium text-[14px] text-white hover:bg-[#152c3c] transition-colors"
-          >
-            <Plus size={14} />
+          <Button icon={Plus} iconLeft onClick={() => setEditing(BLANK)} className="shrink-0">
             Create role
-          </button>
+          </Button>
         )}
       </div>
 
       <div className="flex items-center justify-between gap-4 mb-3">
-        <h3 className="font-['Cabin',sans-serif] font-bold text-[15px] text-[#0a2333]">All roles</h3>
+        <h3 className="font-bold text-[16px] text-[color:var(--text-primary)]">All roles</h3>
         <div className="w-full max-w-xs">
           <SearchInput value={search} onChange={setSearch} placeholder="Search roles..." />
         </div>
       </div>
 
-      <div className="bg-white rounded-xl border border-[#e5e7eb] overflow-hidden">
-        <div className={`${COLUMNS} py-3 border-b border-[#e5e7eb] bg-[#f9fafb]`}>
-          {['Role', 'Description', 'Members', 'Permissions', 'Type', ''].map((h, i) => (
-            <span key={i} className="font-['Cabin',sans-serif] font-semibold text-[11px] text-[#6a7282] uppercase tracking-wider">
-              {h}
-            </span>
-          ))}
-        </div>
-
-        {roles.map(role => (
-          <div
-            key={role.id}
-            className={`${COLUMNS} py-3.5 border-b border-[#e5e7eb] last:border-b-0 items-center hover:bg-[#f9fafb] transition-colors group`}
-          >
-            <span className="font-['Cabin',sans-serif] font-medium text-[13px] text-[#0a2333]">
-              {role.name}
-            </span>
-
-            <span className="font-['Cabin',sans-serif] text-[13px] text-[#6a7282]">
-              {role.description}
-            </span>
-
-            <span className="font-['Cabin',sans-serif] text-[13px] text-[#0a2333]">
-              {memberCount(role.name)}
-            </span>
-
-            <span className="font-['Cabin',sans-serif] text-[13px] text-[#6a7282]">
-              {role.permissions.length === ALL_PERMISSION_IDS.length
-                ? 'All permissions'
-                : `${role.permissions.length} of ${ALL_PERMISSION_IDS.length} permissions`}
-            </span>
-
-            <span
-              className={`inline-flex w-fit items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-['Cabin',sans-serif] ${
-                role.type === 'Custom' ? 'bg-[#ccfbf1] text-[#134e4a]' : 'bg-[#f1f5f9] text-[#62748e]'
-              }`}
-            >
-              {role.type.toUpperCase()}
-            </span>
-
-            {canManage ? (
-              <div className="flex items-center justify-end gap-1">
-                <button
-                  onClick={() => setEditing(role)}
-                  className={`${CONTROL_BASE} cursor-pointer h-8 rounded-lg px-3 text-[13px] text-[#45556c] opacity-0 group-hover:opacity-100`}
-                >
-                  Edit
-                </button>
-                {role.type === 'Custom' && (
-                  <button
-                    onClick={() => setDeleting(role)}
-                    title={`Delete the ${String(role.name)} role`}
-                    className="cursor-pointer w-8 h-8 rounded-md flex items-center justify-center opacity-0 group-hover:opacity-100 hover:bg-gray-100 transition-all"
-                  >
-                    <Trash2 size={14} className="text-[#dc2626]" />
-                  </button>
-                )}
-              </div>
-            ) : (
-              <span />
-            )}
-          </div>
-        ))}
-
-        {roles.length === 0 && (
-          <p className="font-['Cabin',sans-serif] text-[13px] text-[#6a7282] px-4 py-6 text-center">
-            No roles match "{search}"
-          </p>
-        )}
-      </div>
+      <Table
+        columns={columns}
+        rows={roles}
+        rowKey={role => role.id}
+        empty={`No roles match "${search}"`}
+      />
 
       <EditRoleModal role={editing} onClose={() => setEditing(null)} onSave={saveRole} />
       <DeleteRoleDialog

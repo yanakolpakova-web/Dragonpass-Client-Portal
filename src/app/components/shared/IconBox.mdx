@@ -1,0 +1,50 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as IconBoxStories from './IconBox.stories';
+import { Token } from '../foundations/Token';
+
+<Meta of={IconBoxStories} />
+
+# IconBox
+
+The tile a product's glyph sits in. It marks what a card or a row is about.
+
+<Canvas of={IconBoxStories.Glyphs} />
+
+## One tile, one glyph
+
+40px square, `radius.md` 8px, an 18px glyph. There is no size and no colour to
+pass: the same mark was once drawn nine ways across six screens, and every one
+of them came through a prop (D122).
+
+`icon` takes the Phosphor **component**, never an element, so a usage has
+nowhere to put a colour of its own.
+
+<Canvas of={IconBoxStories.BesideAName} />
+
+## Colours
+
+| | Default | Disabled |
+|---|---|---|
+| Fill | <Token name="surface.tile" /> | the same |
+| Border | <Token name="border.default" /> | the same |
+| Glyph | <Token name="icon.primary" /> | <Token name="icon.disabled" /> |
+
+**Disabled** is for a tile whose *thing* is switched off — a product the tenant
+does not have. It is a token and never opacity (D169): fading the whole tile
+dims everything by one fraction, and what lands on screen belongs to no token.
+
+<Canvas of={IconBoxStories.States} />
+
+## It is not a button
+
+Nothing happens when it is clicked. A square you can press is an `IconButton`.
+
+## Props
+
+<Controls />
+
+## Decisions behind this
+
+- **D122** — one size, one glyph, no children
+- **D169** — the off state is a token, not opacity
+- **D177** — the glyph is `icon.primary`

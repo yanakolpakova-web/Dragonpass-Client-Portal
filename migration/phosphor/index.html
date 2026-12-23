@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<title>Lucide → Phosphor</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family:'Cabin',sans-serif; background:#f8fafc; color:#0a2333; margin:0; padding:40px; }
+  h1 { font-size:22px; margin:0 0 8px; }
+  h2 { font-size:15px; margin:44px 0 12px; padding-top:14px; border-top:1px solid #e2e8f0; }
+  h3 { font-size:13px; font-weight:600; margin:0 0 8px; color:#314158; }
+  .lede { font-size:14px; color:#314158; max-width:820px; line-height:1.6; margin:0 0 28px; }
+  table { border-collapse:collapse; background:#fff; border:1px solid #e2e8f0; border-radius:12px;
+           overflow:hidden; margin-bottom:12px; font-size:13px; }
+  th { font-size:11px; color:#62748e; text-transform:uppercase; letter-spacing:.05em;
+        text-align:left; padding:10px 16px; border-bottom:1px solid #e2e8f0; background:#f8fafc; }
+  td { padding:9px 16px; border-bottom:1px solid #e2e8f0; }
+  tr:last-child td { border-bottom:0; }
+  code { font-family:ui-monospace,Menlo,monospace; font-size:12px; }
+  section { margin-bottom:34px; }
+  figure { margin:0; }
+  figcaption { font-size:12px; color:#62748e; margin-bottom:6px; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .pair img { width:100%; display:block; border:1px solid #e2e8f0; border-radius:12px; background:#fff; }
+  .crops { display:flex; gap:20px; flex-wrap:wrap; align-items:flex-start; }
+  .crop { overflow:hidden; border:1px solid #e2e8f0; border-radius:12px; background:#fff; position:relative; }
+  .crop img { position:absolute; top:0; left:0; width:1440px; transform-origin:0 0; }
+  .note { font-size:12px; color:#62748e; max-width:820px; line-height:1.6; }
+  .ask { background:#fffbeb; border:1px solid #e2e8f0; border-radius:12px; padding:16px 20px; max-width:820px; }
+  .ask p { margin:0 0 8px; font-size:13px; color:#314158; line-height:1.6; }
+  .ask p:last-child { margin-bottom:0; }
+  .done { background:#f0fdf4; }
+</style></head><body>
+
+<h1>Іконки: Lucide → Phosphor</h1>
+<p class="lede">101 іконка, 74 файли. Назви не збігаються один-до-одного, тож кожна пара
+обрана за малюнком, а не за назвою — повна мапа з поясненнями в
+<code>migration/icon-map.md</code>. Розмір (14/16/20px) і колір
+(<code>currentColor</code>) не змінювались: жодна іконка не отримала класу кольору.
+Змінились усі 25 екранів — але рівно на самі гліфи, вирівнювання нікуди не поїхало.
+Вага штриха — <code>bold</code>.</p>
+
+<h2>Товщина штриха — вирішено: bold</h2>
+<p class="note">У Lucide товщина одна. У Phosphor їх шість, і жодна не збігається з
+Lucide. Виміряно на прямій перекладині <code>Minus</code>, як частка від габариту гліфа:</p>
+<table>
+  <tr><th>вага</th><th>частка габариту</th><th>у пікселях на іконці 16px</th><th></th></tr>
+  <tr><td>Lucide</td><td>2 / 24 = 8.33%</td><td>1.33px</td><td>як зараз</td></tr>
+  <tr><td>Phosphor <code>light</code></td><td>12 / 256 = 4.69%</td><td>0.75px</td><td>значно тонше</td></tr>
+  <tr><td>Phosphor <code>regular</code></td><td>16 / 256 = 6.25%</td><td>1.00px</td><td>на чверть тонше</td></tr>
+  <tr style="background:#f0fdf4"><td><b>Phosphor <code>bold</code></b></td><td>24 / 256 = 9.38%</td><td>1.50px</td><td><b>обрано</b></td></tr>
+</table>
+<p class="note"><b>Ставимо <code>bold</code></b> (Яна, 17 грудня). У рейці на 20px
+<code>regular</code> сидить помітно легше за свій підпис, а кутова корона PRO на 10px майже
+зникає; плата — найщільніші гліфи на 14px трохи запливають. Вага названа в одному місці,
+<code>shared/IconDefaults.tsx</code>, і доходить до застосунку й до Storybook через
+<code>AntProvider</code>. Зблизька — три колонки нижче; усі 25 екранів у двох вагах — у
+секції «Regular проти bold».</p>
+
+<section><h3>Рейка навігації — 20px</h3><div class="crops"><figure><figcaption>Lucide (зараз)</figcaption>
+      <div class="crop" style="width:420px;height:340px">
+        <img src="../shots/lucide/01-analytics-overview.png" loading="lazy"
+             style="transform:scale(2.0) translate(-12px,-78px)">
+      </div></figure><figure><figcaption>Phosphor regular</figcaption>
+      <div class="crop" style="width:420px;height:340px">
+        <img src="../shots/phosphor/01-analytics-overview.png" loading="lazy"
+             style="transform:scale(2.0) translate(-12px,-78px)">
+      </div></figure><figure><figcaption>Phosphor bold</figcaption>
+      <div class="crop" style="width:420px;height:340px">
+        <img src="../shots/phosphor-bold/01-analytics-overview.png" loading="lazy"
+             style="transform:scale(2.0) translate(-12px,-78px)">
+      </div></figure></div></section><section><h3>Верхня панель — 14/16px</h3><div class="crops"><figure><figcaption>Lucide (зараз)</figcaption>
+      <div class="crop" style="width:1216px;height:91px">
+        <img src="../shots/lucide/01-analytics-overview.png" loading="lazy"
+             style="transform:scale(1.9) translate(-196px,-10px)">
+      </div></figure><figure><figcaption>Phosphor regular</figcaption>
+      <div class="crop" style="width:1216px;height:91px">
+        <img src="../shots/phosphor/01-analytics-overview.png" loading="lazy"
+             style="transform:scale(1.9) translate(-196px,-10px)">
+      </div></figure><figure><figcaption>Phosphor bold</figcaption>
+      <div class="crop" style="width:1216px;height:91px">
+        <img src="../shots/phosphor-bold/01-analytics-overview.png" loading="lazy"
+             style="transform:scale(1.9) translate(-196px,-10px)">
+      </div></figure></div></section><section><h3>Контроли дашборда — 16px</h3><div class="crops"><figure><figcaption>Lucide (зараз)</figcaption>
+      <div class="crop" style="width:1152px;height:106px">
+        <img src="../shots/lucide/01-analytics-overview.png" loading="lazy"
+             style="transform:scale(2.4) translate(-950px,-208px)">
+      </div></figure><figure><figcaption>Phosphor regular</figcaption>
+      <div class="crop" style="width:1152px;height:106px">
+        <img src="../shots/phosphor/01-analytics-overview.png" loading="lazy"
+             style="transform:scale(2.4) translate(-950px,-208px)">
+      </div></figure><figure><figcaption>Phosphor bold</figcaption>
+      <div class="crop" style="width:1152px;height:106px">
+        <img src="../shots/phosphor-bold/01-analytics-overview.png" loading="lazy"
+             style="transform:scale(2.4) translate(-950px,-208px)">
+      </div></figure></div></section><section><h3>Іконки KPI-карток — 16px</h3><div class="crops"><figure><figcaption>Lucide (зараз)</figcaption>
+      <div class="crop" style="width:1232px;height:88px">
+        <img src="../shots/lucide/01-analytics-overview.png" loading="lazy"
+             style="transform:scale(2.2) translate(-240px,-272px)">
+      </div></figure><figure><figcaption>Phosphor regular</figcaption>
+      <div class="crop" style="width:1232px;height:88px">
+        <img src="../shots/phosphor/01-analytics-overview.png" loading="lazy"
+             style="transform:scale(2.2) translate(-240px,-272px)">
+      </div></figure><figure><figcaption>Phosphor bold</figcaption>
+      <div class="crop" style="width:1232px;height:88px">
+        <img src="../shots/phosphor-bold/01-analytics-overview.png" loading="lazy"
+             style="transform:scale(2.2) translate(-240px,-272px)">
+      </div></figure></div></section><section><h3>Рядки таблиці Orders — 14px</h3><div class="crops"><figure><figcaption>Lucide (зараз)</figcaption>
+      <div class="crop" style="width:1232px;height:418px">
+        <img src="../shots/lucide/02-orders.png" loading="lazy"
+             style="transform:scale(2.2) translate(-395px,-290px)">
+      </div></figure><figure><figcaption>Phosphor regular</figcaption>
+      <div class="crop" style="width:1232px;height:418px">
+        <img src="../shots/phosphor/02-orders.png" loading="lazy"
+             style="transform:scale(2.2) translate(-395px,-290px)">
+      </div></figure><figure><figcaption>Phosphor bold</figcaption>
+      <div class="crop" style="width:1232px;height:418px">
+        <img src="../shots/phosphor-bold/02-orders.png" loading="lazy"
+             style="transform:scale(2.2) translate(-395px,-290px)">
+      </div></figure></div></section>
+
+<h2>Regular проти bold — усі 25 екранів</h2>
+<p class="note">Ті самі екрани, та сама мапа іконок, різниця тільки у вазі штриха.</p>
+<section><h3>Analytics — огляд</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/01-analytics-overview.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/01-analytics-overview.png" loading="lazy"></figure>
+</div></section><section><h3>Orders</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/02-orders.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/02-orders.png" loading="lazy"></figure>
+</div></section><section><h3>Benefits usage</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/03-benefits-usage.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/03-benefits-usage.png" loading="lazy"></figure>
+</div></section><section><h3>Benefit activation</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/04-benefit-activation.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/04-benefit-activation.png" loading="lazy"></figure>
+</div></section><section><h3>Settings — General</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/05-settings-general.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/05-settings-general.png" loading="lazy"></figure>
+</div></section><section><h3>Settings — Plan</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/06-settings-plan.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/06-settings-plan.png" loading="lazy"></figure>
+</div></section><section><h3>Settings — Team</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/07-settings-team.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/07-settings-team.png" loading="lazy"></figure>
+</div></section><section><h3>Settings — Roles</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/08-settings-roles.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/08-settings-roles.png" loading="lazy"></figure>
+</div></section><section><h3>Settings — Channels</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/09-settings-channels.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/09-settings-channels.png" loading="lazy"></figure>
+</div></section><section><h3>Settings — Modules</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/10-settings-modules.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/10-settings-modules.png" loading="lazy"></figure>
+</div></section><section><h3>Settings — Developers</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/11-settings-developers.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/11-settings-developers.png" loading="lazy"></figure>
+</div></section><section><h3>Settings — Exports</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/12-settings-exports.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/12-settings-exports.png" loading="lazy"></figure>
+</div></section><section><h3>Dev Docs</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/13-dev-docs.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/13-dev-docs.png" loading="lazy"></figure>
+</div></section><section><h3>Конструктор дашборда</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/14-dashboard-builder.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/14-dashboard-builder.png" loading="lazy"></figure>
+</div></section><section><h3>Рейка згорнута</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/15-rail-collapsed.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/15-rail-collapsed.png" loading="lazy"></figure>
+</div></section><section><h3>Меню акаунта</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/16-account-menu.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/16-account-menu.png" loading="lazy"></figure>
+</div></section><section><h3>Меню проєктів</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/17-topbar-scope-menu.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/17-topbar-scope-menu.png" loading="lazy"></figure>
+</div></section><section><h3>Дії дашборда</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/18-dashboard-actions-menu.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/18-dashboard-actions-menu.png" loading="lazy"></figure>
+</div></section><section><h3>Вибір періоду</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/19-daterange-open.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/19-daterange-open.png" loading="lazy"></figure>
+</div></section><section><h3>Export options</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/20-export-options-modal.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/20-export-options-modal.png" loading="lazy"></figure>
+</div></section><section><h3>Test mode</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/21-test-mode.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/21-test-mode.png" loading="lazy"></figure>
+</div></section><section><h3>Панель замовлення</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/22-orders-detail-panel.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/22-orders-detail-panel.png" loading="lazy"></figure>
+</div></section><section><h3>Фільтр замовлень</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/23-orders-filter-open.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/23-orders-filter-open.png" loading="lazy"></figure>
+</div></section><section><h3>Запрошення в команду</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/24-team-invite-modal.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/24-team-invite-modal.png" loading="lazy"></figure>
+</div></section><section><h3>Paywall</h3><div class="pair">
+  <figure><figcaption>Phosphor regular</figcaption><img src="../shots/phosphor/25-paywall-modal.png" loading="lazy"></figure>
+  <figure><figcaption>Phosphor bold</figcaption><img src="../shots/phosphor-bold/25-paywall-modal.png" loading="lazy"></figure>
+</div></section>
+
+<h2>Останній гліф — вирішено: File</h2>
+<div class="ask">
+<p><b>FileSpreadsheet</b> — іконка біля назви завантаженого файлу в «Upload user list»,
+у кроці, який модалка показує <b>лише коли у файлі є браковані рядки</b>.
+У Lucide це документ із сіткою клітинок. У Phosphor такого немає: є
+<code>FileXls</code> і <code>FileCsv</code>, але це літери, а на 15px вони нечитабельні —
+і модалка приймає <b>і .xlsx, і .csv</b>, тож будь-яка з двох буде неправильною в
+половині випадків.</p>
+<p>Варіанти дивились не за назвами, а в тому самому рядку, у якому іконка живе:
+<a href="filespreadsheet.html" style="color:#0e5475">filespreadsheet.html</a>.
+<code>FileDashed</code> відпав за значенням — пунктир у Phosphor означає, що файлу
+немає, а тут він є; <code>Table</code> і <code>GridFour</code> — це сітки, а не файли.
+Лишались лінійчатий <code>FileText</code> і чистий аркуш <code>File</code>.</p>
+<p><b>Поставили <code>File</code></b> (Яна, 17 грудня) — на цьому розмірі чистий аркуш
+читається виразніше, нічого не заявляє про вміст, що правильно для модалки на два
+формати, а формат називає ім'я файлу поруч.</p>
+</div>
+
+<h2>Що вже вирішено</h2>
+<table>
+  <tr><th>де</th><th>Phosphor</th><th>чому</th></tr>
+  <tr><td>Вибір мови<br><span style="color:#62748e;font-size:12px">було <code>Globe</code></span></td>
+      <td><code>Translate</code> ✓</td>
+      <td>глобус уже називає <b>канал</b> — H5 і Web portal, і у верхній панелі, і в Settings → Channels. Другий глобус за два контроли читався як ще один вибір каналу, а не мови. Яна, 17 грудня</td></tr>
+  <tr><td>Download<br><span style="color:#62748e;font-size:12px">було <code>Download</code></span></td>
+      <td><code>DownloadSimple</code> ✓</td>
+      <td>гола стрілка, а не та, що падає в лоток. Export — це <code>FileArrowDown</code>, документ зі стрілкою; лоток поруч ставив другий контейнер того самого розміру. Гола стрілка <b>рухає</b> файл, документ зі стрілкою <b>робить</b> його (D6)</td></tr>
+  <tr><td>Upload<br><span style="color:#62748e;font-size:12px">було <code>Upload</code></span></td>
+      <td><code>UploadSimple</code> ✓</td>
+      <td>так само гола стрілка, у пару до Download поруч</td></tr>
+  <tr><td>Файл у Upload user list<br><span style="color:#62748e;font-size:12px">було <code>FileSpreadsheet</code></span></td>
+      <td><code>File</code> ✓</td>
+      <td>чистий аркуш. Літерні файли Phosphor (<code>FileXls</code>, <code>FileCsv</code>) на 15px нечитабельні, а модалка приймає обидва формати. Яна, 17 грудня</td></tr>
+  <tr><td><code>Webhook</code></td><td><code>WebhooksLogo</code> ✓</td>
+      <td>той самий малюнок. Lucide малює знак webhooks.io, Phosphor кладе те саме креслення в розділ Logos. Погоджено, Яна, 17 грудня</td></tr>
+  <tr><td><code>Cable</code></td><td><code>Plugs</code></td>
+      <td>два штекери, як у Lucide. У <code>PlugsConnected</code> між ними іскри, які на 14px перетворюються на кашу</td></tr>
+  <tr><td><code>Settings2</code></td><td><code>SlidersHorizontal</code></td>
+      <td>точний збіг: дві лінії з круглими повзунками. А те, що Lucide зве <code>SlidersHorizontal</code>, у Phosphor зветься <code>FadersHorizontal</code> — назви помінялись місцями, малюнки ні</td></tr>
+</table>
+<p class="note">Product Modules лишаємо як є: туди, найімовірніше, підуть кастомні
+іконки з другого продукту (Яна, 17 грудня).</p>
+
+<h2>Було проти стало — усі 25 екранів</h2>
+<section><h3>Analytics — огляд</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/01-analytics-overview.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/01-analytics-overview.png" loading="lazy"></figure>
+</div></section><section><h3>Orders</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/02-orders.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/02-orders.png" loading="lazy"></figure>
+</div></section><section><h3>Benefits usage</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/03-benefits-usage.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/03-benefits-usage.png" loading="lazy"></figure>
+</div></section><section><h3>Benefit activation</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/04-benefit-activation.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/04-benefit-activation.png" loading="lazy"></figure>
+</div></section><section><h3>Settings — General</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/05-settings-general.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/05-settings-general.png" loading="lazy"></figure>
+</div></section><section><h3>Settings — Plan</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/06-settings-plan.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/06-settings-plan.png" loading="lazy"></figure>
+</div></section><section><h3>Settings — Team</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/07-settings-team.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/07-settings-team.png" loading="lazy"></figure>
+</div></section><section><h3>Settings — Roles</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/08-settings-roles.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/08-settings-roles.png" loading="lazy"></figure>
+</div></section><section><h3>Settings — Channels</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/09-settings-channels.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/09-settings-channels.png" loading="lazy"></figure>
+</div></section><section><h3>Settings — Modules</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/10-settings-modules.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/10-settings-modules.png" loading="lazy"></figure>
+</div></section><section><h3>Settings — Developers</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/11-settings-developers.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/11-settings-developers.png" loading="lazy"></figure>
+</div></section><section><h3>Settings — Exports</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/12-settings-exports.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/12-settings-exports.png" loading="lazy"></figure>
+</div></section><section><h3>Dev Docs</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/13-dev-docs.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/13-dev-docs.png" loading="lazy"></figure>
+</div></section><section><h3>Конструктор дашборда</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/14-dashboard-builder.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/14-dashboard-builder.png" loading="lazy"></figure>
+</div></section><section><h3>Рейка згорнута</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/15-rail-collapsed.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/15-rail-collapsed.png" loading="lazy"></figure>
+</div></section><section><h3>Меню акаунта</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/16-account-menu.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/16-account-menu.png" loading="lazy"></figure>
+</div></section><section><h3>Меню проєктів</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/17-topbar-scope-menu.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/17-topbar-scope-menu.png" loading="lazy"></figure>
+</div></section><section><h3>Дії дашборда</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/18-dashboard-actions-menu.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/18-dashboard-actions-menu.png" loading="lazy"></figure>
+</div></section><section><h3>Вибір періоду</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/19-daterange-open.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/19-daterange-open.png" loading="lazy"></figure>
+</div></section><section><h3>Export options</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/20-export-options-modal.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/20-export-options-modal.png" loading="lazy"></figure>
+</div></section><section><h3>Test mode</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/21-test-mode.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/21-test-mode.png" loading="lazy"></figure>
+</div></section><section><h3>Панель замовлення</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/22-orders-detail-panel.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/22-orders-detail-panel.png" loading="lazy"></figure>
+</div></section><section><h3>Фільтр замовлень</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/23-orders-filter-open.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/23-orders-filter-open.png" loading="lazy"></figure>
+</div></section><section><h3>Запрошення в команду</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/24-team-invite-modal.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/24-team-invite-modal.png" loading="lazy"></figure>
+</div></section><section><h3>Paywall</h3><div class="pair">
+  <figure><figcaption>було · Lucide</figcaption><img src="../shots/lucide/25-paywall-modal.png" loading="lazy"></figure>
+  <figure><figcaption>стало · Phosphor bold</figcaption><img src="../shots/phosphor-bold/25-paywall-modal.png" loading="lazy"></figure>
+</div></section>
+
+</body></html>

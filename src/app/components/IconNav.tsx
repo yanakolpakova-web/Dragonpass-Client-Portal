@@ -1,20 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { TEAM, CURRENT_USER_ID, CURRENT_ROLE } from './settings/mockTeam';
 import { SETTINGS_SECTIONS } from './settings/settingsSections';
 import { useTestScope } from '../contexts/TestScopeContext';
+import { ActionMenu } from './shared/ActionMenu';
+import { Tooltip } from './shared/Tooltip';
 import { CONTROL_BASE } from './shared/fieldStyles';
-import {
-  LayoutDashboard,
-  ShoppingCart,
-  BarChart3,
-  Gift,
-  Users,
-  Settings,
-  ChevronLeft,
-  ChevronRight,
-  ChevronDown,
-  LogOut,
-} from 'lucide-react';
+import { SquaresFour, ShoppingCart, ChartBar, Gift, Users, Gear, CaretLeft, CaretRight, CaretDown, SignOut } from '@phosphor-icons/react';
+import { BODY_STRONG } from './shared/typeStyles';
 
 interface NavChild {
   label: string;
@@ -25,7 +17,7 @@ interface NavChild {
 }
 
 interface NavItem {
-  icon: typeof LayoutDashboard;
+  icon: typeof SquaresFour;
   label: string;
   id: string;
   hidden?: boolean;
@@ -53,15 +45,13 @@ const SETTINGS_CHILDREN: NavChild[] = SETTINGS_SECTIONS.map(section => ({
 }));
 
 const primaryNav: NavItem[] = [
-  // The ids predate the renames: 'dashboard' is the Analytics page, 'analytics'
-  // is the Dashboards page.
-  { icon: BarChart3, label: 'Analytics', id: 'dashboard' },
+  { icon: ChartBar, label: 'Analytics', id: 'analytics' },
   { icon: ShoppingCart, label: 'Orders', id: 'orders' },
   // Hidden for now: dashboards are reached through the tabs on Analytics, and
   // the standalone module is scope for a later release.
-  { icon: LayoutDashboard, label: 'Dashboards', id: 'analytics', hidden: true },
+  { icon: SquaresFour, label: 'Dashboards', id: 'dashboards', hidden: true },
   { icon: Gift, label: 'Benefits', id: 'entitlements', children: BENEFITS_CHILDREN },
-  { icon: Settings, label: 'Settings', id: 'settings', children: SETTINGS_CHILDREN },
+  { icon: Gear, label: 'Settings', id: 'settings', children: SETTINGS_CHILDREN },
   { icon: Users, label: 'Members', id: 'members', hidden: true },
 ];
 
@@ -87,18 +77,8 @@ function readStoredExpanded() {
   }
 }
 
-// The collapsed rail hides the labels, so hovering an item names it. Offset to
-// clear the rail's right edge rather than the button's.
-function NavTooltip({ label }: { label: string }) {
-  return (
-    <span className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-5 z-50 px-2 py-1 rounded-md bg-[#0a2333] font-['Cabin',sans-serif] text-[12px] text-white whitespace-nowrap shadow-md opacity-0 invisible transition-opacity group-hover:opacity-100 group-hover:visible">
-      {label}
-    </span>
-  );
-}
-
 interface NavButtonProps {
-  icon: typeof LayoutDashboard;
+  icon: typeof SquaresFour;
   label: string;
   active: boolean;
   expanded: boolean;
@@ -109,33 +89,36 @@ interface NavButtonProps {
 
 function NavButton({ icon: Icon, label, active, expanded, onClick, open }: NavButtonProps) {
   return (
-    <button
-      onClick={onClick}
-      className={`group relative cursor-pointer h-10 rounded-md flex items-center transition-colors ${
-        expanded ? 'w-full gap-3 px-4 justify-start' : 'w-[52px] justify-center'
-      } ${active ? 'bg-gray-100' : 'hover:bg-gray-100'}`}
-    >
-      <Icon size={16} className={`shrink-0 ${active ? 'text-[#0a2333]' : 'text-[#45556C]'}`} />
-      {expanded && (
-        <span
-          className={`text-[13px] font-['Cabin',sans-serif] whitespace-nowrap text-[#0a2333] ${
-            active ? 'font-semibold' : ''
-          }`}
-        >
-          {label}
-        </span>
-      )}
-      {expanded && open !== undefined && (
-        <>
-          <span className="flex-1" />
-          <ChevronDown
-            size={14}
-            className={`shrink-0 text-[#45556c] transition-transform ${open ? '' : '-rotate-90'}`}
-          />
-        </>
-      )}
-      {!expanded && <NavTooltip label={label} />}
-    </button>
+    // The collapsed rail hides the labels, so hovering an item names it.
+    <Tooltip content={expanded ? undefined : label} placement="right">
+      <button
+        onClick={onClick}
+        aria-label={expanded ? undefined : label}
+        className={`cursor-pointer h-10 rounded-md flex items-center transition-colors ${
+          expanded ? 'w-full gap-3 px-4 justify-start' : 'w-[52px] justify-center'
+        } ${active ? 'bg-[color:var(--surface-selected)]' : 'hover:bg-[color:var(--surface-hover)]'}`}
+      >
+        <Icon size={16} className={`shrink-0 ${active ? 'text-[color:var(--text-primary)]' : 'text-[color:var(--icon-primary)]'}`} />
+        {expanded && (
+          <span
+            className={`text-[14px] whitespace-nowrap text-[color:var(--text-primary)] ${
+              active ? 'font-semibold' : 'font-medium'
+            }`}
+          >
+            {label}
+          </span>
+        )}
+        {expanded && open !== undefined && (
+          <>
+            <span className="flex-1" />
+            <CaretDown
+              size={14}
+              className={`shrink-0 text-[color:var(--text-secondary)] transition-transform ${open ? '' : '-rotate-90'}`}
+            />
+          </>
+        )}
+      </button>
+    </Tooltip>
   );
 }
 
@@ -144,12 +127,12 @@ function SubNavButton({ label, active, onClick }: { label: string; active: boole
     <button
       onClick={onClick}
       className={`cursor-pointer h-10 rounded-md flex items-center px-3 transition-colors ${
-        active ? 'bg-gray-100' : 'hover:bg-gray-100'
+        active ? 'bg-[color:var(--surface-selected)]' : 'hover:bg-[color:var(--surface-hover)]'
       }`}
     >
       <span
-        className={`text-[13px] font-['Cabin',sans-serif] whitespace-nowrap text-[#0a2333] ${
-          active ? 'font-semibold' : ''
+        className={`text-[14px] whitespace-nowrap text-[color:var(--text-primary)] ${
+          active ? 'font-semibold' : 'font-medium'
         }`}
       >
         {label}
@@ -160,67 +143,55 @@ function SubNavButton({ label, active, onClick }: { label: string; active: boole
 
 function AccountSection({ expanded }: { expanded: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const accountRef = useRef<HTMLDivElement>(null);
-
-  // Close dropdown on outside click
-  useEffect(() => {
-    function handleClick(e: MouseEvent) {
-      if (accountRef.current && !accountRef.current.contains(e.target as Node)) {
-        setMenuOpen(false);
-      }
-    }
-    document.addEventListener('mousedown', handleClick);
-    return () => document.removeEventListener('mousedown', handleClick);
-  }, []);
 
   return (
     <div
-      ref={accountRef}
-      className={`absolute bottom-0 left-0 right-0 z-10 bg-white pb-3 ${
+      className={`absolute bottom-0 left-0 right-0 z-10 bg-[color:var(--surface-default)] pb-3 ${
         expanded ? 'px-2' : 'flex justify-center'
       }`}
     >
-      <button
-        onClick={() => setMenuOpen(!menuOpen)}
-        className={`group relative cursor-pointer h-[52px] rounded-md flex items-center transition-colors hover:bg-gray-100 ${
-          expanded ? 'w-full gap-3 px-2' : 'w-[52px] justify-center'
-        }`}
+      <Tooltip
+        content={expanded || menuOpen ? undefined : `${currentUser.name} — ${currentUser.role}`}
+        placement="right"
       >
-        <span className="relative shrink-0">
-          <span className="w-8 h-8 rounded-full bg-[#0a2333] flex items-center justify-center font-['Cabin',sans-serif] font-semibold text-[11px] text-white">
-            {currentUser.initials}
-          </span>
-          <span className="absolute bottom-0 right-0 w-[10px] h-[10px] rounded-full bg-[#34d399] border-2 border-white" />
-        </span>
-        {expanded && (
-          <>
-            <span className="flex-1 min-w-0 text-left">
-              <span className="block font-['Cabin',sans-serif] font-bold text-[13px] text-[#0a2333] truncate">
-                {currentUser.name}
-              </span>
-              <span className="block font-['Cabin',sans-serif] text-[11px] text-[#6a7282] truncate">
-                {currentUser.role}
-              </span>
-            </span>
-            <ChevronDown
-              size={14}
-              className={`text-[#45556c] shrink-0 transition-transform ${menuOpen ? 'rotate-180' : ''}`}
-            />
-          </>
-        )}
-        {!expanded && <NavTooltip label={`${currentUser.name} — ${currentUser.role}`} />}
-      </button>
-      {menuOpen && (
-        <div className="absolute left-2 right-2 bottom-full mb-1 bg-white rounded-lg border border-[#e5e7eb] shadow-lg py-1 z-50 min-w-[180px]">
-          <button
-            onClick={() => setMenuOpen(false)}
-            className="cursor-pointer w-full flex items-center gap-2 text-left px-3 py-2 text-[14px] font-['Cabin',sans-serif] text-[#0a2333] hover:bg-[#f9fafb] transition-colors"
+        {/* The span is what the tooltip hangs off: the button already belongs
+            to the menu. */}
+        <span className={expanded ? 'block' : 'inline-block'}>
+          <ActionMenu
+            placement="topLeft"
+            open={menuOpen}
+            onOpenChange={setMenuOpen}
+            items={[{ label: 'Log out', icon: SignOut, onClick: () => {} }]}
           >
-            <LogOut size={14} className="text-[#45556c]" />
-            Log out
-          </button>
-        </div>
-      )}
+            <button
+              aria-label={expanded ? undefined : currentUser.name}
+              className={`cursor-pointer h-[52px] rounded-md flex items-center transition-colors hover:bg-[color:var(--surface-hover)] ${
+                expanded ? 'w-full gap-3 px-2' : 'w-[52px] justify-center'
+              }`}
+            >
+              <span className="w-8 h-8 shrink-0 rounded-full bg-[color:var(--primary-default)] flex items-center justify-center font-semibold text-[12px] text-[color:var(--text-inverse)]">
+                {currentUser.initials}
+              </span>
+              {expanded && (
+                <>
+                  <span className="flex-1 min-w-0 text-left">
+                    <span className={`${BODY_STRONG} block truncate`}>
+                      {currentUser.name}
+                    </span>
+                    <span className="block font-normal text-[12px] text-[color:var(--text-tertiary)] truncate">
+                      {currentUser.role}
+                    </span>
+                  </span>
+                  <CaretDown
+                    size={14}
+                    className={`text-[color:var(--text-secondary)] shrink-0 transition-transform ${menuOpen ? 'rotate-180' : ''}`}
+                  />
+                </>
+              )}
+            </button>
+          </ActionMenu>
+        </span>
+      </Tooltip>
     </div>
   );
 }
@@ -232,7 +203,7 @@ interface IconNavProps {
 
 const groupOf = (activeView: string) => primaryNav.find(i => i.children?.some(c => c.active(activeView)));
 
-export function IconNav({ activeView = 'dashboard', onNavigate }: IconNavProps) {
+export function IconNav({ activeView = 'analytics', onNavigate }: IconNavProps) {
   // Out of a test's scope, a rail item is inert rather than hidden or
   // disabled: the rail a participant sees is the rail the product has.
   const { allows } = useTestScope();
@@ -275,19 +246,19 @@ export function IconNav({ activeView = 'dashboard', onNavigate }: IconNavProps) 
 
   return (
     <div
-      className={`relative bg-white flex flex-col border-r border-[rgba(0,0,0,0.04)] shrink-0 transition-[width] duration-200 ease-in-out ${
+      className={`relative bg-[color:var(--surface-default)] flex flex-col border-r border-[color:var(--border-default)] shrink-0 transition-[width] duration-200 ease-in-out ${
         expanded ? 'w-[216px]' : 'w-[73px]'
       }`}
     >
       <button
         onClick={toggleExpanded}
-        className={`${CONTROL_BASE} cursor-pointer absolute top-5 -right-[13px] z-10 w-[26px] h-[26px] rounded-full shadow-sm flex items-center justify-center`}
+        className={`${CONTROL_BASE} cursor-pointer absolute top-5 -right-[13px] z-10 w-[26px] h-[26px] rounded-full shadow-[var(--effect-shadow-subtle)] flex items-center justify-center`}
         title={expanded ? 'Collapse' : 'Expand'}
       >
         {expanded ? (
-          <ChevronLeft size={14} className="text-[#45556c]" />
+          <CaretLeft size={14} className="text-[color:var(--text-secondary)]" />
         ) : (
-          <ChevronRight size={14} className="text-[#45556c]" />
+          <CaretRight size={14} className="text-[color:var(--text-secondary)]" />
         )}
       </button>
       {/* Main nav group. The account block is pinned over the bottom of this
@@ -324,7 +295,7 @@ export function IconNav({ activeView = 'dashboard', onNavigate }: IconNavProps) 
                 }}
               />
               {asGroup && open && item.children && (
-                <div className="ml-[26px] pl-2 border-l border-[#e5e7eb] flex flex-col gap-0.5">
+                <div className="ml-[26px] pl-2 border-l border-[color:var(--border-default)] flex flex-col gap-0.5">
                   {item.children.map(child => (
                     <SubNavButton
                       key={child.view}

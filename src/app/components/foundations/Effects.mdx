@@ -1,0 +1,28 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Shadows } from './Blocks';
+
+<Meta title="Foundations/Shadows and effects" />
+
+# Shadows and effects
+
+Four shadow levels and a scrim, settled in D16. All of them are black at an
+alpha, measured in the running prototype — there is no coloured shadow and no
+second light source.
+
+<Shadows />
+
+## Reading it
+
+The level says **how far off the page** something is, and that follows what it
+does rather than how big it is:
+
+- **`shadow.subtle`** is a thing resting on the page.
+- **`shadow.raised`** is a thing lifted off it, under the cursor.
+- **`shadow.overlay`** is a menu or a popover — something that opened over the
+  page and will close again.
+- **`shadow.panel`** is a modal or a drawer, the furthest off the page
+  anything goes.
+- **`scrim`** is the backdrop behind those: black at 50%, nothing else.
+
+A card carries **no shadow at all**. Its border does that work, and
+`boxShadowTertiary` is `none` in the theme for exactly that reason.

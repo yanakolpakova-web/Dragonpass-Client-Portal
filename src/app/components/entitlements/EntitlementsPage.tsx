@@ -1,8 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
-import { ArrowDownUp, ChevronDown, Check } from 'lucide-react';
+import { ArrowsDownUp, CaretDown } from '@phosphor-icons/react';
+import { Dropdown } from 'antd';
+import { Button } from '../shared/Button';
 import { PageShell } from '../shared/PageShell';
-import { CONTROL_BASE, CONTROL_OPEN } from '../shared/fieldStyles';
-import { cn } from '../ui/utils';
+import { CONTROL_OPEN } from '../shared/fieldStyles';
+import { cn } from '../shared/cn';
 import { SearchInput } from '../shared/SearchInput';
 import { TestModeBadge } from '../shared/TestModeBadge';
 import { EntitlementCard, InactiveCategoryCard, PayAsYouGoCard } from './EntitlementCard';
@@ -85,46 +87,34 @@ type SortOption = typeof SORT_OPTIONS[number]['value'];
 
 function SortDropdown({ value, onChange }: { value: SortOption; onChange: (v: SortOption) => void }) {
   const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
   const current = SORT_OPTIONS.find(o => o.value === value)!;
 
-  useEffect(() => {
-    if (!open) return;
-    function handleClick(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
-    }
-    document.addEventListener('mousedown', handleClick);
-    return () => document.removeEventListener('mousedown', handleClick);
-  }, [open]);
-
+  // The same trigger and the same menu as DropdownButton — Ant's Dropdown and
+  // our outline button — so sorting and filtering read as one row of
+  // controls. Sorting is never unset, so there is no clearing row.
   return (
-    <div ref={ref} className="relative">
-      <button
-        onClick={() => setOpen(v => !v)}
-        className={cn(CONTROL_BASE, 'cursor-pointer flex items-center gap-1.5 h-9 px-3 rounded-lg text-[13px] text-[#45556c]', open && CONTROL_OPEN)}
+    <Dropdown
+      open={open}
+      onOpenChange={setOpen}
+      trigger={['click']}
+      menu={{
+        selectedKeys: [value],
+        items: SORT_OPTIONS.map(o => ({ key: o.value, label: o.label })),
+        onClick: ({ key }) => { onChange(key as SortOption); setOpen(false); },
+      }}
+    >
+      <Button
+        variant="outlined"
+        className={cn('whitespace-nowrap font-medium', open && CONTROL_OPEN)}
       >
-        <ArrowDownUp size={13} />
-        <span>Sort:</span>
-        <span className="text-[#0a2333] font-medium">{current.label}</span>
-        <ChevronDown size={12} className={`text-[#9ca3af] transition-transform ${open ? 'rotate-180' : ''}`} />
-      </button>
-      {open && (
-        <div className="absolute left-0 top-10 z-20 w-40 bg-white border border-[#e5e7eb] rounded-xl shadow-lg py-1 overflow-hidden">
-          {SORT_OPTIONS.map(opt => (
-            <button
-              key={opt.value}
-              onClick={() => { onChange(opt.value); setOpen(false); }}
-              className={`cursor-pointer w-full flex items-center justify-between px-3 py-2 font-['Cabin',sans-serif] text-[13px] hover:bg-[#f9fafb] transition-colors ${
-                opt.value === value ? 'text-[#0a2333] font-medium' : 'text-[#62748e]'
-              }`}
-            >
-              {opt.label}
-              {opt.value === value && <Check size={12} className="text-[#0a2333]" />}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
+        <ArrowsDownUp size={13} />
+        Sort: {current.label}
+        <CaretDown
+          size={14}
+          className={`shrink-0 transition-transform ${open ? 'rotate-180' : ''}`}
+        />
+      </Button>
+    </Dropdown>
   );
 }
 
@@ -259,10 +249,10 @@ export function EntitlementsPage({ activeView, onNavigate }: EntitlementsPagePro
           <div className="flex items-center justify-between">
             <div>
               <div className="flex items-center gap-3 mb-0.5">
-                <h1 className="font-['Cabin',sans-serif] font-bold text-[22px] text-[#0a2333]">Benefits Usage</h1>
+                <h1 className="font-bold text-[24px] text-[color:var(--text-primary)]">Benefits Usage</h1>
                 <TestModeBadge />
               </div>
-              <p className="font-['Cabin',sans-serif] text-[13px] text-[#6a7282]">
+              <p className="text-[14px] text-[color:var(--text-tertiary)]">
                 Manage your product entitlements and service allocations
               </p>
             </div>

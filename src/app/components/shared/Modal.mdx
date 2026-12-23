@@ -1,0 +1,94 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ModalStories from './Modal.stories';
+import { Token } from '../foundations/Token';
+
+<Meta of={ModalStories} />
+
+# Modal
+
+Every dialog in the product goes through this one wrapper.
+
+<Canvas of={ModalStories.Confirmation} />
+
+## A modal is not only a dialog
+
+A dialog asks something and waits for an answer. Most modals here do that, but
+not all of them — the same wrapper carries anything that takes the screen for
+one thing at a time:
+
+- a **confirmation**, which asks (<Canvas of={ModalStories.Confirmation} />)
+- a **record opened for reading**, which asks nothing
+
+<Canvas of={ModalStories.RecordDetail} />
+
+- a **paywall**, which offers
+
+<Canvas of={ModalStories.Paywall} />
+
+- a **metric opened from a dashboard**, where a KPI tile opens its own trend —
+  `charts/KpiTrendModal`, 680px. It is not storied here because it needs the
+  dashboard's own series; the shape is the record detail's, with a chart in
+  place of the rows.
+
+They differ in what fills them, never in the shell: one overlay, one close
+button, one way in and out. Anything that draws its own `fixed inset-0` and
+its own `✕` is drift — Orders did exactly that until D123, with a 28px close
+button in the wrong grey while every other modal wore the 36px one.
+
+## What Ant gives, and what stays ours
+
+Ant gives the mask, the portal, the close button, the focus trap and Escape.
+
+The **header stays in `children`**, not in Ant's `title`. These headers are
+rich — a tinted icon circle, a title, a line under it — and Ant's `title` takes
+a string. `label` is what a screen reader announces instead, so nothing is lost
+by keeping the visible header in the body.
+
+## The dialog brings no padding
+
+`contentPadding` is 0 in the theme. Each dialog lays out its own padding, and
+Ant's does not land underneath it and double up.
+
+That is why every story here writes `px-6 pt-6` or `p-6` itself.
+
+## The close button
+
+36×36, 16px from the top-right corner, 6px radius, a 16px glyph in
+<Token name="icon.secondary" />.
+
+**A dialog and a side panel wear the same one.** One rule in
+`antd-overrides.css` sets the corner, the size and the radius for both, so
+neither can drift (D44).
+
+## Width
+
+Pass a number. Ant's Modal `width` is **not** deprecated — the Drawer's is, and
+it is easy to conflate the two.
+
+| Width | For |
+|---|---|
+| 420–460 | a confirmation, a short form |
+| 560–640 | a form with sections |
+
+## Rules
+
+**Do**
+
+- give `label` a sentence that says what the dialog is for; it is the
+  accessible name
+- put the destructive action on the right, after Cancel
+
+**Don't**
+
+- build a dialog on anything else. There is one `Modal`
+- write a red on a delete button — `variant="destructive"` brings
+  <Token name="status.error.action.default" /> through the theme
+
+## Props
+
+<Controls />
+
+## Decisions behind this
+
+- **D42** — every dialog is an Ant Modal
+- **D44** — one close button, shared with the Drawer

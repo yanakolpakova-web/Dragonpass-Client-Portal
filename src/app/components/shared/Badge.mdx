@@ -1,0 +1,66 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as BadgeStories from './Badge.stories';
+import { Token } from '../foundations/Token';
+
+<Meta of={BadgeStories} />
+
+# Badge
+
+A badge says what state a record is in. There are five tones, and that is the
+whole vocabulary.
+
+<Canvas of={BadgeStories.EveryTone} />
+
+## The five tones
+
+| Tone | States it carries | Background | Text |
+|---|---|---|---|
+| `success` | Active, Confirmed, Completed, Live | <Token name="badge.success.bg" /> | <Token name="badge.success.text" /> |
+| `warning` | Pending, Low, Requested | <Token name="badge.warning.bg" /> | <Token name="badge.warning.text" /> |
+| `info` | Unlimited | <Token name="badge.info.bg" /> | <Token name="badge.info.text" /> |
+| `neutral` | Inactive, Available, Default | <Token name="badge.neutral.bg" /> | <Token name="badge.neutral.text" /> |
+| `error` | Cancelled, Exhausted | <Token name="badge.error.bg" /> | <Token name="badge.error.text" /> |
+
+Every pair is `badge.<tone>.bg` behind `badge.<tone>.text`. One rule for all
+five, so a new state has nowhere to drift to.
+
+## Why this exists
+
+The thirteen ad-hoc pairs this replaced named the same state more than once:
+Confirmed and Active were both success in two different greens; Pending, Low
+and Requested were three names for warning (Yana, 11 Dec).
+
+A badge's colour now comes from what it **means**, so two records in the same
+state cannot look like two different states.
+
+## Upper case is not the caller's job
+
+Every label is upper-cased inside the component. The data keeps whatever
+casing it has, and a badge cannot read as ACTIVE on one page and Active on
+another.
+
+## Not everything is a badge
+
+Some things that look like candidates are not states:
+
+- **ENTITLEMENT** and **DISCOUNT** in the Orders table are plain text. They
+  describe what a row is, not what state it is in
+- **PRO** and **ADD-ON** are commercial marks, not states — see `PaidMark`.
+  Violet is reserved for them precisely so a tier never reads as a state
+- a **count** is a number. In a segmented toggle it is plain text
+
+## Shape
+
+10px type, pill radius, from the Tag section of the theme. A badge is **not a
+control**, so `controlHeight` must not reach it (D29): Ant sizes a Tag from
+`fontSizeSM` and `lineHeightSM`, which is why those are set there instead.
+
+## Props
+
+<Controls />
+
+## Decisions behind this
+
+- **Yana, 11 Dec** — five tones from meaning; upper case in the component
+- **D20** — a status badge is a pill, not a rounded rectangle
+- **D29** — control tokens must not reach a badge

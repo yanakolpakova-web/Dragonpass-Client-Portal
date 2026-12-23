@@ -141,8 +141,6 @@ export interface DashboardTemplate {
   id: string;
   name: string;
   description: string;
-  color: string;
-  bgColor: string;
   widgetIds: string[];
 }
 
@@ -151,16 +149,12 @@ export const DASHBOARD_TEMPLATES: DashboardTemplate[] = [
     id: 'tmpl-executive',
     name: 'Executive Overview',
     description: 'High-level KPIs and trends',
-    color: '#008236',
-    bgColor: '#f0fdf4',
     widgetIds: ['w-eligible-members', 'w-active-members', 'w-engagement-rate', 'w-gmv', 'w-total-orders', 'w-entitlement-util', 'w-satisfaction'],
   },
   {
     id: 'tmpl-growth',
     name: 'Growth Tracking',
     description: 'User acquisition and retention',
-    color: '#8200DB',
-    bgColor: '#faf5ff',
     widgetIds: ['w-active-members', 'w-dau', 'w-retention', 'w-churn', 'w-engagement-funnel'],
   },
 ];

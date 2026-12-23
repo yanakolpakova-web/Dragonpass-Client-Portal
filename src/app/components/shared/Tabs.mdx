@@ -1,0 +1,61 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TabsStories from './Tabs.stories';
+import { Token } from '../foundations/Token';
+
+<Meta of={TabsStories} />
+
+# Tabs
+
+The strip above a page's content, where one tab is always open. Analytics is
+the canonical one: the five dashboards that ship with the product, then a
+divider, then the ones the tenant saved, then a `+`.
+
+<Canvas of={TabsStories.WithDividerAndAction} />
+
+## Why it is not Ant's Tabs
+
+Ant draws its own nav, ink bar and overflow menu. It could carry neither the
+divider between the two kinds of dashboard nor an action pinned *outside* the
+scrolling strip — Ant's overflow menu swallows whatever runs past the edge,
+and the `+` is the one thing that must never be swallowed. So the strip is its
+own buttons, and `aria-selected` says which tab is open.
+
+## The strip scrolls, the action does not
+
+<Canvas of={TabsStories.Scrolling} />
+
+The strip is the flex item that shrinks (`min-w-0 overflow-x-auto`) and the
+action is `shrink-0`. Two things follow:
+
+- reaching the `+` never depends on how many tabs there already are
+- with only a few tabs the `+` still sits right after the last one, rather than
+  against the far edge
+
+The rule underneath is on the **wrapper around both**, so it runs the full
+width as one line instead of stopping where the scrolling part ends.
+
+## The ref goes on the wrapper
+
+`Tabs` forwards its ref, and the ref lands on the wrapper rather than on the
+list. A caller uses it to scroll the open tab back into view — arriving at a
+dashboard that was saved a moment ago, or closing the builder — and
+`scrollIntoView` walks up to the nearest scrollable ancestor, which is the
+strip either way.
+
+A component that silently drops a ref leaves that effect dead with nothing on
+screen to say so (D96). This is why the shadcn `TabsList` it replaced could not
+hold it.
+
+## Weight
+
+| | Label | Rule under it |
+|---|---|---|
+| Open | <Token name="text.primary" />, `font-semibold` | <Token name="border.pressed" /> |
+| The rest | <Token name="text.tertiary" />, `control` 14/500 | none |
+| Under the cursor | <Token name="text.primary" /> | none |
+
+ **Both branches write the weight.** Until D119 the unselected tabs were
+500 only by inheriting shadcn's base `button` rule, so the strip looked right
+by accident.
+
+<Controls of={TabsStories.Playground} />

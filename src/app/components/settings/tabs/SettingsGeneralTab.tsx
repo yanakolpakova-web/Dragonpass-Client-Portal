@@ -1,8 +1,11 @@
 import { useState } from 'react';
+import { Button } from '../../shared/Button';
 import { Select } from '../../shared/Select';
-import { FIELD_BASE, FIELD_READONLY } from '../../shared/fieldStyles';
+import { FIELD_READONLY } from '../../shared/fieldStyles';
+import { Input } from '../../shared/Input';
 import { useTeam } from '../TeamContext';
 import { CURRENT_USER_ID } from '../mockTeam';
+import { Card } from '../../shared/Card';
 
 const TIME_ZONES = [
   'London (UTC+00:00)',
@@ -15,12 +18,12 @@ const TIME_ZONES = [
   'São Paulo (UTC-03:00)',
 ];
 
-const fieldClass = `${FIELD_BASE} h-11 w-full sm:flex-1 rounded-lg px-3 text-[14px]`;
-const readOnlyClass = `${FIELD_READONLY} h-11 w-full sm:flex-1 rounded-lg px-3 text-[14px]`;
+const fieldClass = 'w-full sm:flex-1';
+const readOnlyClass = `${FIELD_READONLY} h-9 w-full sm:flex-1 rounded-lg px-3 text-[14px]`;
 
 // Labels sit in a fixed column so every field starts at the same x.
 const labelClass =
-  "font-['Cabin',sans-serif] font-medium text-[14px] text-[#0a2333] sm:w-[200px] sm:shrink-0";
+  "font-medium text-[14px] text-[color:var(--text-primary)] sm:w-[200px] sm:shrink-0";
 
 function Field({
   label,
@@ -35,7 +38,7 @@ function Field({
   value: string;
   onChange?: (v: string) => void;
   placeholder?: string;
-  type?: string;
+  type?: 'text' | 'email' | 'tel' | 'number';
   readOnly?: boolean;
   hint?: string;
 }) {
@@ -51,11 +54,11 @@ function Field({
   return (
     <label className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
       <span className={labelClass}>{label}</span>
-      <input
+      <Input
         type={type}
         value={value}
         placeholder={placeholder}
-        onChange={e => onChange?.(e.target.value)}
+        onChange={value => onChange?.(value)}
         className={fieldClass}
       />
     </label>
@@ -78,17 +81,16 @@ export function SettingsGeneralTab() {
     <div className="py-6">
       <div className="flex items-start justify-between gap-4 mb-4">
         <div>
-          <h2 className="font-['Cabin',sans-serif] font-bold text-[22px] text-[#0a2333]">General Settings</h2>
-          <p className="font-['Cabin',sans-serif] text-[13px] text-[#6a7282]">
+          <h2 className="font-bold text-[24px] text-[color:var(--text-primary)]">General Settings</h2>
+          <p className="text-[14px] text-[color:var(--text-tertiary)]">
             Customize your branding and client account profile.
           </p>
         </div>
-        <button className="cursor-pointer shrink-0 h-9 rounded-lg bg-[#0a2333] px-4 font-['Cabin',sans-serif] font-medium text-[14px] text-white hover:bg-[#152c3c] transition-colors">
-          Save changes
-        </button>
+        <Button className="shrink-0">Save changes</Button>
       </div>
 
-      <div className="bg-white rounded-xl border border-[#e5e7eb] p-6">
+      <Card>
+        <div className="p-6">
         <div className="flex flex-col gap-5">
           <Field
             label="Organization Name"
@@ -130,13 +132,13 @@ export function SettingsGeneralTab() {
                 value={timeZone}
                 onChange={setTimeZone}
                 options={TIME_ZONES.map(tz => ({ value: tz, label: tz }))}
-                className="h-11 rounded-lg px-3 text-[14px]"
               />
             </div>
           </label>
         </div>
 
       </div>
+      </Card>
     </div>
   );
 }

@@ -63,8 +63,6 @@ export const RESULT_COLUMNS: ResultColumn[] = [
   { key: 'emailTriggered', label: 'Email Triggered', px: 140 },
 ];
 
-export const RESULT_TABLE_WIDTH = RESULT_COLUMNS.reduce((sum, c) => sum + c.px, 0) + 32;
-
 export const FILE_RULES = {
   maxBytes: 5 * 1024 * 1024,
   maxSizeLabel: '5MB',

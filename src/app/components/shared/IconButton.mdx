@@ -1,0 +1,143 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as IconButtonStories from './IconButton.stories';
+import { Token } from '../foundations/Token';
+
+<Meta of={IconButtonStories} />
+
+# IconButton
+
+A button that is only an icon. A fixed 36×36 square, two variants, and one
+thing to choose: which glyph.
+
+<Canvas of={IconButtonStories.InARow} />
+
+## Playground
+
+Pick any glyph in the Phosphor library. There is no label control — an icon
+button has no label, and that is the whole reason it is a component of its own.
+
+<Canvas of={IconButtonStories.Playground} />
+<Controls of={IconButtonStories.Playground} />
+
+## Why it is not a Button variant
+
+A `Button` is a label with optional icons beside it. Its width comes from what
+it holds, and its horizontal padding is part of the variant — `px-4` filled,
+`px-3` outlined.
+
+An icon button is the opposite: **the size is fixed first** and the glyph is
+centred in it. The padding is whatever is left over, not a decision. Wiring
+that into `Button` meant a boolean that switched off the label and quietly
+replaced the padding rule, which is two different components wearing one name.
+
+It also means the Button can no longer be emptied out: `children` is required
+there, and a button with nothing to say is this component instead.
+
+## No booleans
+
+| Prop | What it is |
+|---|---|
+| `icon` | which glyph, as the Phosphor component — `Trash`, not `<Trash />` |
+| `variant` | `outlined` or `text` |
+| `aria-label` | **required** — what the button does, in words |
+| `loading` | the state, not a setting |
+| `mark` | the crown in the corner of a paid action — `<PaidCornerMark />` |
+
+There is nothing to switch on or off. An icon button with the icon turned off
+is not a thing.
+
+### `aria-label` is required by the type
+
+There is no text to read the button's name from. Without the label it is a
+button that announces nothing, so the type does not let you leave it out.
+
+## The four variants
+
+Two shapes, each in two tones.
+
+| Variant | Shape | Where |
+|---|---|---|
+| `outlined` | bordered white square | the dashboard's Share, Export, Edit |
+| `text` | no border, no surface at rest | the rail, the top bar, a row's own actions |
+| `destructiveOutlined` | bordered square, neutral border, red glyph | Delete, in a row of bordered controls |
+| `destructiveText` | no border, red glyph | Delete, in a row that has no borders |
+
+<Canvas of={IconButtonStories.Outlined} />
+<Canvas of={IconButtonStories.Text} />
+<Canvas of={IconButtonStories.DestructiveOutlined} />
+<Canvas of={IconButtonStories.DestructiveText} />
+
+### A paid action carries its mark inside
+
+<Canvas of={IconButtonStories.WithMark} />
+
+Share and Export are paid, and the crown sits in the button's own corner. It is
+part of what the click hits: a mark placed beside the button would be a dead
+17px circle over its edge.
+
+### There is no filled icon button
+
+Not primary, and not destructive either. A 36px square filled solid, with a
+glyph and no word on it, stops being a control and becomes a sign — and a red
+one reads as a warning the page is giving you rather than a button you can
+press. The two destructive variants carry the red in the glyph and the border,
+where it says *this control deletes* rather than *something is wrong*.
+
+The red one for a filled destructive action still exists: it is
+`<Button variant="destructive">`, with a word on it (D57).
+
+### The bordered destructive keeps the neutral border
+
+Its border is the same one every square in the row wears, and it moves the
+same way — `interactive.hover`, then `interactive.pressed`. Only the glyph is red, and
+only the glyph moves down the error scale.
+
+The border is the shape the row shares; the glyph is what this one control
+does. A red border made Delete a different kind of object at rest, in a row
+that is meant to read as one family (D61, reversing D60's first answer).
+
+### Each shape hovers in its own tint
+
+| Variant | Hover surface |
+|---|---|
+| `text` | <Token name="surface.control.hover" /> |
+| `destructiveText` | red-50 |
+
+A destructive control that lit up slate on hover would be the one place in the
+system where the surface and the glyph disagree.
+
+## States
+
+<Canvas of={IconButtonStories.EveryState} />
+
+The outlined one moves exactly as the outlined Button does: border and glyph
+together, to <Token name="interactive.hover" /> on hover and
+<Token name="interactive.pressed" /> on press.
+
+**The borderless one also takes a surface**,
+<Token name="surface.control.hover" />. That is the one place this
+family differs from the Button, and the reason is ink: 16px of glyph on its own
+is too little for a colour change to register, where a word has enough.
+
+The glyph still moves with it, so the two variants are not saying different
+things — the borderless one is just saying it twice.
+
+## Rules
+
+- **Always give it an `aria-label`.** The type insists, but write a real one:
+  "Delete dashboard", not "Delete"
+- **Never put a word next to it.** A label beside an icon is a `Button` with
+  `iconLeft`
+- **Do not set a colour on the icon.** It draws in `currentColor` and follows
+  the button through every state on its own
+- It is 36×36 like every other control in a row — do not resize it to fit a
+  tight space; take something else out of the row instead
+
+## Decisions behind this
+
+- **D54** — there is no primary icon button, and none in either destructive
+  variant
+- **D59** — the icon button is its own component; the Button keeps its label
+- **D60** — the two destructive variants, from the error scale
+- **D61** — the bordered destructive keeps the neutral border
+- **D178** — `mark`, for the crown on a paid action

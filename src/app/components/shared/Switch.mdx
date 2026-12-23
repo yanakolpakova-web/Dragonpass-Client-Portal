@@ -1,0 +1,53 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as SwitchStories from './Switch.stories';
+import { Token } from '../foundations/Token';
+
+<Meta of={SwitchStories} />
+
+# Switch
+
+A setting that is on or off and takes effect at once — a usage alert, a
+channel. No Save, no confirmation.
+
+<Canvas of={SwitchStories.States} />
+
+## When it is the right control
+
+- **A switch** turns one thing on or off, and the change is immediate
+- **A `SegmentedToggle`** chooses between two or three ways of reading the same
+  screen. Both sides are named, and neither is "off"
+- **A `Checkbox`** is one thing in a set, and its change usually waits for a
+  Save
+
+If you cannot say what "off" means, it is not a switch.
+
+## Ant's, on purpose
+
+The track takes `colorPrimary` from the theme, so it is the same navy as a
+primary button, and the disabled, hover and focus states arrive with it.
+
+The one it replaced was a `<button>` with two hand-written fills and **no
+`role`**, so a screen reader announced a button with no name and no state
+(D128). This one is `role="switch"` with `aria-checked`.
+
+Two things changed when it moved across: it is Ant's 44×22 rather than the
+hand-rolled 36×20, and every colour in it is named in the theme (D143, D146).
+
+| | Track |
+|---|---|
+| On | <Token name="primary.default" /> |
+| On, under the cursor | <Token name="interactive.hover" /> |
+| Off | <Token name="surface.track.default" /> |
+| Off, under the cursor | <Token name="surface.track.hover" /> |
+
+The knob is <Token name="surface.default" />.
+
+## A paid switch carries no crown
+
+<Canvas of={SwitchStories.PaidSection} />
+
+A switch has no label beside it for a pill to sit against, so the `PaidMark`
+goes on the **section heading** and the switch itself calls `runPaid` (D101).
+Four crowns in one card would read as four separate paid things.
+
+<Controls of={SwitchStories.Playground} />

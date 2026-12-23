@@ -1,7 +1,10 @@
-import { X, Plane, Building2, Car, Sofa, Smartphone, Ticket, Zap, Heart, Info, Calendar, User, CreditCard, MapPin } from 'lucide-react';
+import { AirplaneTilt, Buildings, Car, Couch, SimCard, Ticket, Lightning, Heart, Info, Calendar, User, CreditCard, MapPin } from '@phosphor-icons/react';
+import { ORDER_STATUS } from './orderStatus';
 import type { Order, OrderType } from './orderData';
 import { PanelSection, PanelSectionHeader, DetailRow } from '../shared/PanelSection';
 import { Badge } from '../shared/Badge';
+import { Modal, MODAL_SM } from '../shared/Modal';
+import { BODY_STRONG } from '../shared/typeStyles';
 
 interface OrderDetailPanelProps {
   order: Order;
@@ -20,20 +23,14 @@ const typeLabels: Record<OrderType, string> = {
 };
 
 const typeIcons: Record<OrderType, React.ElementType> = {
-  'flight': Plane,
-  'hotel': Building2,
+  'flight': AirplaneTilt,
+  'hotel': Buildings,
   'airport-transfer': Car,
-  'airport-lounge': Sofa,
-  'esim': Smartphone,
+  'airport-lounge': Couch,
+  'esim': SimCard,
   'event-ticket': Ticket,
-  'fast-track': Zap,
+  'fast-track': Lightning,
   'health-wellness': Heart,
-};
-
-const STATUS_VARIANTS: Record<Order['status'], 'confirmed' | 'pending' | 'cancelled'> = {
-  CONFIRMED: 'confirmed',
-  PENDING: 'pending',
-  CANCELLED: 'cancelled',
 };
 
 export function OrderDetailPanel({ order, onClose }: OrderDetailPanelProps) {
@@ -44,37 +41,26 @@ export function OrderDetailPanel({ order, onClose }: OrderDetailPanelProps) {
     amount === null ? '—' : `£${amount.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
-      {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/20 cursor-pointer" onClick={onClose} />
-
-      {/* Modal */}
-      <div className="relative w-[480px] max-h-[85vh] bg-white flex flex-col shadow-2xl rounded-xl border border-[#e5e7eb]">
-        {/* Header */}
-        <div className="px-5 py-4 border-b border-[#e5e7eb] shrink-0">
-          <div className="flex items-center justify-between mb-2">
+    <Modal open onClose={onClose} width={MODAL_SM} label={`${typeLabel} detail`}>
+      <div className="max-h-[85vh] flex flex-col">
+        {/* The right padding clears the close button, which the dialog draws
+            in the corner itself (D44). */}
+        <div className="px-5 py-4 pr-14 border-b border-[color:var(--border-default)] shrink-0">
+          <div className="flex items-center justify-between gap-3 mb-2">
             <div className="flex items-center gap-2">
-              <TypeIcon size={16} className="text-[#0a2333]" />
-              <span className="font-['Cabin',sans-serif] font-bold text-[15px] text-[#0a2333]">
+              <TypeIcon size={16} className="text-[color:var(--text-primary)]" />
+              <span className="font-bold text-[20px] text-[color:var(--text-primary)]">
                 {typeLabel}
               </span>
             </div>
-            <div className="flex items-center gap-2">
-              <Badge variant={STATUS_VARIANTS[order.status]} className="text-[11px]">
-                {order.status}
-              </Badge>
-              <button
-                onClick={onClose}
-                className="cursor-pointer w-7 h-7 flex items-center justify-center rounded-md hover:bg-gray-100 transition-colors"
-              >
-                <X size={15} className="text-[#45556c]" />
-              </button>
-            </div>
+            <Badge tone={ORDER_STATUS[order.status].tone} className="text-[12px]">
+              {ORDER_STATUS[order.status].label}
+            </Badge>
           </div>
 
           {/* Sub-header */}
           {order.serviceDescription && (
-            <p className="font-['Cabin',sans-serif] text-[12px] text-[#45556c] mb-3">
+            <p className="text-[12px] text-[color:var(--text-secondary)] mb-3">
               {order.serviceDescription}
             </p>
           )}
@@ -82,12 +68,12 @@ export function OrderDetailPanel({ order, onClose }: OrderDetailPanelProps) {
           {/* Price summary */}
           <div className="flex justify-between items-center">
             <div>
-              <div className="font-['Cabin',sans-serif] text-[11px] text-[#6a7282] uppercase tracking-wider">Total Price</div>
-              <div className="font-['Cabin',sans-serif] font-bold text-[16px] text-[#0a2333]">{fmt(order.total)}</div>
+              <div className="text-[12px] text-[color:var(--text-tertiary)] uppercase tracking-wider">Total Price</div>
+              <div className="font-bold text-[16px] text-[color:var(--text-primary)]">{fmt(order.total)}</div>
             </div>
             <div className="text-right">
-              <div className="font-['Cabin',sans-serif] text-[11px] text-[#6a7282] uppercase tracking-wider">Customer Purchase</div>
-              <div className="font-['Cabin',sans-serif] font-bold text-[16px] text-[#0a2333]">{fmt(order.paid)}</div>
+              <div className="text-[12px] text-[color:var(--text-tertiary)] uppercase tracking-wider">Customer Purchase</div>
+              <div className="font-bold text-[16px] text-[color:var(--text-primary)]">{fmt(order.paid)}</div>
             </div>
           </div>
         </div>
@@ -100,8 +86,8 @@ export function OrderDetailPanel({ order, onClose }: OrderDetailPanelProps) {
             <DetailRow label="Order ID" value={order.orderRef} />
             <DetailRow label="Type" value={typeLabel} />
             <DetailRow label="Status" value={
-              <Badge variant={STATUS_VARIANTS[order.status]} className="text-[11px]">
-                {order.status}
+              <Badge tone={ORDER_STATUS[order.status].tone} className="text-[12px]">
+                {ORDER_STATUS[order.status].label}
               </Badge>
             } />
             <DetailRow label="Service Date" value={order.serviceDate} />
@@ -135,26 +121,26 @@ export function OrderDetailPanel({ order, onClose }: OrderDetailPanelProps) {
 
           {/* Itinerary — Flights */}
           {order.type === 'flight' && (order.outboundSegment || order.inboundSegment) && (
-            <div className="px-5 py-4 border-t border-[#e5e7eb]">
+            <div className="px-5 py-4 border-t border-[color:var(--border-default)]">
               <PanelSectionHeader icon={MapPin} title="Itinerary" />
               {order.outboundSegment && (
                 <div className="mb-4">
-                  <div className="font-['Cabin',sans-serif] font-semibold text-[11px] text-[#0a2333] uppercase mb-2">Outbound</div>
-                  <div className="bg-[#f9fafb] rounded-lg p-3 space-y-1.5">
+                  <div className="font-semibold text-[12px] text-[color:var(--text-primary)] uppercase mb-2">Outbound</div>
+                  <div className="bg-[color:var(--surface-subtle)] rounded-lg p-3 space-y-1.5">
                     <div className="flex justify-between">
-                      <span className="font-['Cabin',sans-serif] font-bold text-[13px] text-[#0a2333]">
+                      <span className={BODY_STRONG}>
                         {order.outboundSegment.fromCode} → {order.outboundSegment.toCode}
                       </span>
-                      <span className="font-['Cabin',sans-serif] text-[11px] text-[#45556c]">{order.outboundSegment.duration}</span>
+                      <span className="text-[12px] text-[color:var(--text-secondary)]">{order.outboundSegment.duration}</span>
                     </div>
-                    <div className="font-['Cabin',sans-serif] text-[11px] text-[#45556c]">
+                    <div className="text-[12px] text-[color:var(--text-secondary)]">
                       {order.outboundSegment.airline} · {order.outboundSegment.flightNumber}
                     </div>
-                    <div className="flex justify-between font-['Cabin',sans-serif] text-[12px] text-[#0a2333]">
+                    <div className="flex justify-between text-[12px] text-[color:var(--text-primary)]">
                       <span>{order.outboundSegment.departure}</span>
                       <span>{order.outboundSegment.arrival}</span>
                     </div>
-                    <div className="font-['Cabin',sans-serif] text-[11px] text-[#6a7282]">
+                    <div className="text-[12px] text-[color:var(--text-tertiary)]">
                       Class: {order.outboundSegment.class}
                     </div>
                   </div>
@@ -162,22 +148,22 @@ export function OrderDetailPanel({ order, onClose }: OrderDetailPanelProps) {
               )}
               {order.inboundSegment && (
                 <div>
-                  <div className="font-['Cabin',sans-serif] font-semibold text-[11px] text-[#0a2333] uppercase mb-2">Inbound</div>
-                  <div className="bg-[#f9fafb] rounded-lg p-3 space-y-1.5">
+                  <div className="font-semibold text-[12px] text-[color:var(--text-primary)] uppercase mb-2">Inbound</div>
+                  <div className="bg-[color:var(--surface-subtle)] rounded-lg p-3 space-y-1.5">
                     <div className="flex justify-between">
-                      <span className="font-['Cabin',sans-serif] font-bold text-[13px] text-[#0a2333]">
+                      <span className={BODY_STRONG}>
                         {order.inboundSegment.fromCode} → {order.inboundSegment.toCode}
                       </span>
-                      <span className="font-['Cabin',sans-serif] text-[11px] text-[#45556c]">{order.inboundSegment.duration}</span>
+                      <span className="text-[12px] text-[color:var(--text-secondary)]">{order.inboundSegment.duration}</span>
                     </div>
-                    <div className="font-['Cabin',sans-serif] text-[11px] text-[#45556c]">
+                    <div className="text-[12px] text-[color:var(--text-secondary)]">
                       {order.inboundSegment.airline} · {order.inboundSegment.flightNumber}
                     </div>
-                    <div className="flex justify-between font-['Cabin',sans-serif] text-[12px] text-[#0a2333]">
+                    <div className="flex justify-between text-[12px] text-[color:var(--text-primary)]">
                       <span>{order.inboundSegment.departure}</span>
                       <span>{order.inboundSegment.arrival}</span>
                     </div>
-                    <div className="font-['Cabin',sans-serif] text-[11px] text-[#6a7282]">
+                    <div className="text-[12px] text-[color:var(--text-tertiary)]">
                       Class: {order.inboundSegment.class}
                     </div>
                   </div>
@@ -203,17 +189,17 @@ export function OrderDetailPanel({ order, onClose }: OrderDetailPanelProps) {
         </div>
 
         {/* Footer */}
-        <div className="shrink-0 border-t border-[#e5e7eb] bg-[#f9fafb] rounded-b-xl px-5 py-3 flex items-center justify-between">
+        <div className="shrink-0 border-t border-[color:var(--border-default)] bg-[color:var(--surface-subtle)] rounded-b-xl px-5 py-3 flex items-center justify-between">
           <div>
-            <div className="font-['Cabin',sans-serif] text-[10px] text-[#6a7282] uppercase tracking-wider">Benefit Funded</div>
-            <div className="font-['Cabin',sans-serif] font-bold text-[14px] text-[#0a2333]">{fmt(order.funded)}</div>
+            <div className="font-semibold text-[10px] text-[color:var(--text-tertiary)] uppercase tracking-wider">Benefit Funded</div>
+            <div className={BODY_STRONG}>{fmt(order.funded)}</div>
           </div>
           <div className="text-right">
-            <div className="font-['Cabin',sans-serif] text-[10px] text-[#6a7282] uppercase tracking-wider">Customer Pays</div>
-            <div className="font-['Cabin',sans-serif] font-bold text-[14px] text-[#0a2333]">{fmt(order.paid)}</div>
+            <div className="font-semibold text-[10px] text-[color:var(--text-tertiary)] uppercase tracking-wider">Customer Pays</div>
+            <div className={BODY_STRONG}>{fmt(order.paid)}</div>
           </div>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }

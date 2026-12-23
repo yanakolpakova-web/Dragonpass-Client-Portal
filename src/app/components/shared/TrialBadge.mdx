@@ -1,0 +1,45 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TrialBadgeStories from './TrialBadge.stories';
+import { Token } from '../foundations/Token';
+
+<Meta of={TrialBadgeStories} />
+
+# TrialBadge
+
+The trial marker — and while a trial runs, the **only** commercial mark left in
+the product.
+
+<Canvas of={TrialBadgeStories.LastDays} />
+
+## Why it is alone
+
+During a trial every paid control drops its PRO badge and behaves as bought.
+So this is the one place a tenant reads "everything is open" at a glance, and
+it carries the clock.
+
+## Where it goes
+
+Exactly two places: the **page header**, and **Settings → Plan**.
+
+Never on an individual button. Never repeated per card — a countdown on every
+card is explicitly forbidden (§4.2). That is why there is no `size` and no
+`placement` prop: there are only two places it may go.
+
+## Amber, from the approved scale
+
+<Token name="badge.warning.bg" /> behind <Token name="badge.warning.text" /> — the
+same pair the warning badges carry. A trial is
+exactly that: real access with a clock on it.
+
+## The number does not reflow
+
+`tabular-nums` with a fixed margin, so 9 and 67 occupy the same width and the
+badge does not shift as the trial counts down.
+
+## Props
+
+<Controls />
+
+## Decisions behind this
+
+- **§4.2, §6.2** of the paid-flow spec — placement, and the no-reflow rule

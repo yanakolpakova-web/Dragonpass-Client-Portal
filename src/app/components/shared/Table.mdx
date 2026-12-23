@@ -1,0 +1,123 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TableStories from './Table.stories';
+import { Token } from '../foundations/Token';
+
+<Meta of={TableStories} />
+
+# Table
+
+Records of one kind, one to a row. **Every table in the product is this one**:
+Orders, Benefit Activation, a batch's failed rows, Recent activity, Swappable
+Entitlements, Team, Roles, API keys, Export Management and the tables on a
+dashboard.
+
+<Canvas of={TableStories.Playground} />
+
+## How wide a column is
+
+`width` is the longest thing in the column plus 16, in pixels. The 16 is the
+gap to the next column. Sometimes the header is the longest thing.
+
+That width is the least a column is. Whatever room is left over is **shared
+equally**, so no single column reads as too wide.
+
+- `grow: 0` for a value of fixed length: a timestamp, a pair of icon buttons
+- `grow: 2` for a column whose content uses the room, such as a description
+
+## When it does not fit
+
+The table scrolls sideways inside its own surface and the page stays where it
+is. The first column and the actions are `pinned`: a row without its name is
+anonymous. A divider marks their edge only while something runs under it. There
+is no shadow.
+
+<Canvas of={TableStories.Narrow} />
+
+## A row that opens something
+
+Pass `onOpen`, and `openLabel` for a screen reader. The whole row is clicked, it
+takes focus with Tab, and Enter or Space opens it. End it in a `RowCaret`, which
+is a marker and not a button.
+
+<Canvas of={TableStories.RowsThatOpen} />
+
+## Actions in a row
+
+Only what a click on the row does not already do. An action that is not ready is
+switched off rather than hidden, so the row keeps its shape.
+
+<Canvas of={TableStories.WithAnAction} />
+
+## What a cell is written in
+
+A cell is `body` without saying so: a date, an amount and a name all read alike.
+Four things differ.
+
+| | Style |
+|---|---|
+| The record's name, in the first column | `strong`, 14/600 |
+| A second line under a value | `caption`, 12px |
+| A state | `Badge` |
+| No value | `—` in <Token name="text.tertiary" /> |
+
+Print a label, never a backend code.
+
+## Nothing to show
+
+`empty` is for a filter that matched nothing. A list that has never had a row is
+an `EmptyState`, in place of the table.
+
+<Canvas of={TableStories.Empty} />
+
+## Pages
+
+A `footer` sits on the table's own surface. `Pagination` can also stand under
+the table, on the page.
+
+<Canvas of={TableStories.WithAFooter} />
+
+## Two smaller forms
+
+`size="small"` is for a table inside a panel: 10px above and below a row instead
+of 14.
+
+<Canvas of={TableStories.Small} />
+
+`bare` is for a table inside a card. The card is the surface, so the table draws
+no border and no header fill, and its columns take the width of what they hold.
+
+<Canvas of={TableStories.InsideACard} />
+
+## Colours
+
+| | Token |
+|---|---|
+| Surface and row | <Token name="surface.default" /> |
+| Behind the header | <Token name="surface.table.header" /> |
+| Header text | <Token name="text.tertiary" /> |
+| Row under the cursor | <Token name="surface.hover" /> |
+| Border, rules, the pinned divider | <Token name="border.default" /> |
+| Keyboard focus | <Token name="border.pressed" /> |
+
+The header is `tableHeader`, 12/600 in capitals, and it does not wrap. The
+corner is 12px.
+
+## What is Ant's
+
+The `<table>` itself, the sideways scroll and the pinned columns are Ant's
+`Table`. Three things are ours: the equal shares, the divider in place of Ant's
+shadow, and the rows that open from the keyboard.
+
+Ant can also sort, tick rows and hold the header in place. None of these is
+switched on, because no screen asks for them yet.
+
+## Props
+
+<Controls />
+
+## Decisions behind this
+
+- **D193**: every table on Ant's, one component
+- **D95, D110, D111**: a column's width, and who gets the rest
+- **D99, D109, D187, D188**: the row that opens, and the pinned columns
+- **D113**: what a cell is written in

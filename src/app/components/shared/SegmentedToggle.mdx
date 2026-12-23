@@ -1,0 +1,78 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as SegmentedToggleStories from './SegmentedToggle.stories';
+import { Token } from '../foundations/Token';
+
+<Meta of={SegmentedToggleStories} />
+
+# SegmentedToggle
+
+Two or three ways of reading the same screen. Daily / Weekly / Monthly on a
+dashboard is the canonical one.
+
+<Canvas of={SegmentedToggleStories.Grain} />
+
+## When it is the right control
+
+It is for a **fixed set with one always chosen**. Never for a filter that can
+be off — that is a `DropdownButton`, which has a way back to "any". A segmented
+toggle has no off, so if "neither" is a legitimate answer, this is the wrong
+control.
+
+Never a row of pills, either. Pills are independent of each other; segments are
+one choice.
+
+## The selection reads like the rail
+
+The container is a bordered white control — `h-9 rounded-lg`, 3px of padding.
+The selected segment takes the **nav active surface**,
+<Token name="surface.selected" />, with <Token name="text.primary" /> text at
+`control` 14/500 — the same weight as the others (D120). A selection means the same thing here as it does in the
+nav rail, so it only has to be learned once.
+
+The container is *not* a control and must not light up on hover, press or
+focus. Only a segment responds. That is why the border here is a plain rule and
+not `CONTROL_BASE`.
+
+## Counts
+
+A segment may carry a count, as plain text after the label in
+<Token name="text.tertiary" /> and
+`tabular-nums`.
+
+<Canvas of={SegmentedToggleStories.WithCounts} />
+
+**Never a badge.** A segment is 30px tall and a pill with its own padding
+leaves nothing around it. And a count is a number, not a state — the badge
+vocabulary is for states (Yana, 14 Dec).
+
+## A toggle with no `onChange`
+
+`onChange` is optional, for a toggle still standing in for behaviour that is
+not built. The segments then do not respond.
+
+That is a placeholder, not a feature. Orders had a Today / Upcoming 7 days
+toggle of that kind — fixed counts, neither segment filtering anything — and it
+came off the page until it does something.
+
+## Rules
+
+**Do**
+
+- keep it to two or three segments
+- give it an `ariaLabel`; the segments alone do not say what is being chosen
+
+**Don't**
+
+- let the range decide the grain. Any range can be read daily, weekly or
+  monthly, and it is Daily until the user says otherwise — 90 days of daily
+  points is a legitimate thing to ask for
+- use it where "none of these" is a valid answer
+
+## Props
+
+<Controls />
+
+## Decisions behind this
+
+- **D33** — 36px control height
+- **Yana, 14 Dec** — the shadow came off; a count is text, not a badge

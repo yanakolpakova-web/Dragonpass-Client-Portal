@@ -1,3 +1,10 @@
+// The one file in src/ that keeps raw hex on purpose. A logo is a fixed mark,
+// not a themed surface: #0A2333 here matches text.primary by coincidence of
+// value, not by role, and tokenising it would mean a later change to that token
+// silently repainting the brand. Listed in migration/token-exemptions.json so
+// the stage-5 guard skips this folder rather than being argued with each time
+// (Yana, 22 Dec).
+//
 // Exported from the Component Library Figma file, "Brand Logo" component set:
 // Full Logo = 1107:34349 (150x23), Brand Mark = 1745:14079 (36x32), both Mode=Light.
 // Size them with a height class and `w-auto` so the two line up at equal height.

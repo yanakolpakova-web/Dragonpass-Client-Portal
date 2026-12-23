@@ -1,0 +1,64 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as CardStories from './Card.stories';
+import { Token } from '../foundations/Token';
+
+<Meta of={CardStories} />
+
+# Card
+
+The surface content sits on.
+
+| | |
+|---|---|
+| Surface | <Token name="surface.default" /> |
+| Border | <Token name="border.default" />, 1px |
+| Corner | `radius.lg`, 12px |
+
+<Canvas of={CardStories.Default} />
+
+## Where the title goes
+
+This is the question worth asking before anything else, and it is not a matter
+of taste.
+
+**Above the card**, as a section heading, with any controls for that block on
+the same row — the search field on Team members, All roles, Export tasks,
+Recent activity. The card is the surface the content sits on, not the thing
+being named, and a section may hold more than one card.
+
+**Inside the card**, only when the card *is* the thing being named, so the
+title has to travel with it:
+
+- a dashboard widget — it gets dragged across the canvas, previewed in the
+  widget library, and removed by the X in its own corner
+- an item card standing for one record — a channel, a product module, an
+  entitlement, a role
+
+**The test:** would the title still make sense if the card were lifted out of
+the page? Yes → inside. No → above.
+
+## Padding
+
+| `padding` | Use |
+|---|---|
+| `md` | the default — a card holding content |
+| `sm` | a dense card, a tile, a card in a grid of many |
+
+`sm` is Ant's own `size="small"`: the same step down the 4px scale the
+prototype used, so it needs no value of its own.
+
+## `className` goes to the body
+
+Not to the card. The only caller that passes anything passes a layout for the
+contents — `flex items-start justify-between` — and on the card that would sit
+outside `.ant-card-body` and lay out nothing.
+
+## Props
+
+<Controls />
+
+## Decisions behind this
+
+- **D22** — card head and body spacing, and one focus-ring colour
+- **D11** — `border.default` here is a *static* border; a control's is
+  `border.interactive`

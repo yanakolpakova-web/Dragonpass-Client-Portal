@@ -1,7 +1,12 @@
 import { useState } from 'react';
-import { Copy, Check, Download } from 'lucide-react';
+import { Badge } from '../../shared/Badge';
+import { IconButton } from '../../shared/IconButton';
+import { Copy, Check, DownloadSimple } from '@phosphor-icons/react';
 import type { ApiKey } from '../../../types/portalTypes';
 import { copyToClipboard } from '../../shared/copyToClipboard';
+import { BODY_STRONG } from '../../shared/typeStyles';
+import { cn } from '../../shared/cn';
+import { Table, type Column } from '../../shared/Table';
 
 interface ApiKeysTableProps {
   keys: ApiKey[];
@@ -19,17 +24,14 @@ function CopyButton({ value }: { value: string }) {
   };
 
   return (
-    <button
-      onClick={handleCopy}
-      className="cursor-pointer p-1.5 rounded hover:bg-[#f3f4f6] transition-colors"
+    <IconButton
+      variant="text"
+      icon={copied ? Check : Copy}
+      aria-label={copied ? 'Copied' : 'Copy to clipboard'}
       title={copied ? 'Copied!' : 'Copy to clipboard'}
-    >
-      {copied ? (
-        <Check size={13} className="text-green-600" />
-      ) : (
-        <Copy size={13} className="text-[#9ca3af]" />
-      )}
-    </button>
+      onClick={handleCopy}
+      className={copied ? 'text-[color:var(--status-success-text)]' : undefined}
+    />
   );
 }
 
@@ -51,14 +53,14 @@ function DownloadButton({ apiKey }: { apiKey: ApiKey }) {
   };
 
   return (
-    <button
-      onClick={handleDownload}
+    <IconButton
+      variant="text"
+      icon={DownloadSimple}
+      aria-label="Download key"
       disabled={disabled}
-      className="p-1.5 rounded hover:bg-[#f3f4f6] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       title={disabled ? 'Key not available for download' : 'Download key'}
-    >
-      <Download size={13} className="text-[#9ca3af]" />
-    </button>
+      onClick={handleDownload}
+    />
   );
 }
 
@@ -70,64 +72,57 @@ function formatDate(iso: string): string {
     : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
+// A revoked key's row reads as switched off, name included.
+const tone = (key: ApiKey) =>
+  key.status === 'revoked' ? 'text-[color:var(--text-disabled)]' : 'text-[color:var(--text-primary)]';
+
+const COLUMNS: Column<ApiKey>[] = [
+  {
+    title: 'Name',
+    width: 126,
+    pinned: 'left',
+    cell: key => <span className={cn(BODY_STRONG, tone(key))}>{key.name}</span>,
+  },
+  {
+    title: 'Key',
+    width: 252,
+    grow: 2,
+    cell: key => <code className={`block font-mono truncate pr-4 ${tone(key)}`}>{key.maskedKey}</code>,
+  },
+  { title: 'Created', width: 126, cell: key => <span className={tone(key)}>{formatDate(key.createdAt)}</span> },
+  { title: 'Last Used', width: 126, cell: key => <span className={tone(key)}>{key.lastUsedAt || 'Never'}</span> },
+  {
+    title: 'Status',
+    width: 116,
+    grow: 0,
+    cell: key => (
+      <Badge tone={key.status === 'active' ? 'success' : 'error'}>
+        {key.status === 'active' ? 'Active' : 'Revoked'}
+      </Badge>
+    ),
+  },
+  {
+    title: '',
+    // 1px divider + 16 + two 36px buttons and the 4 between them + 16.
+    width: 109,
+    grow: 0,
+    pinned: 'right',
+    cell: key => (
+      <div className="flex items-center gap-1 justify-end">
+        <CopyButton value={key.fullKey || key.maskedKey} />
+        <DownloadButton apiKey={key} />
+      </div>
+    ),
+  },
+];
+
 export function ApiKeysTable({ keys }: ApiKeysTableProps) {
   return (
-    <div className="bg-white rounded-xl border border-[#e5e7eb]">
-      <div className="border-b border-[#e5e7eb] bg-[#f9fafb]">
-        <div className="grid grid-cols-[1fr_2fr_1fr_1fr_100px_80px] gap-4 px-4 py-3">
-          {['Name', 'Key', 'Created', 'Last Used', 'Status', ''].map(h => (
-            <span key={h} className="font-['Cabin',sans-serif] font-semibold text-[11px] text-[#6a7282] uppercase tracking-wider">
-              {h}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {keys.map(apiKey => (
-        <div
-          key={apiKey.id}
-          className={`grid grid-cols-[1fr_2fr_1fr_1fr_100px_80px] gap-4 px-4 py-3.5 border-b border-[#e5e7eb] items-center ${
-            apiKey.status === 'revoked' ? 'opacity-50' : ''
-          }`}
-        >
-          <span className="font-['Cabin',sans-serif] text-[13px] text-[#0a2333] font-medium">
-            {apiKey.name}
-          </span>
-
-          <div className="flex items-center gap-2 min-w-0">
-            <code className="font-mono text-[12px] text-[#45556c] truncate">
-              {apiKey.maskedKey}
-            </code>
-          </div>
-
-          <span className="font-['Cabin',sans-serif] text-[13px] text-[#6a7282]">
-            {formatDate(apiKey.createdAt)}
-          </span>
-
-          <span className="font-['Cabin',sans-serif] text-[13px] text-[#6a7282]">
-            {apiKey.lastUsedAt || 'Never'}
-          </span>
-
-          <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-['Cabin',sans-serif] w-fit ${
-            apiKey.status === 'active'
-              ? 'bg-[#dcfce7] text-[#166534]'
-              : 'bg-[#fee2e2] text-[#991b1b]'
-          }`}>
-            {apiKey.status === 'active' ? 'Active' : 'Revoked'}
-          </span>
-
-          <div className="flex items-center gap-1 justify-end">
-            <CopyButton value={apiKey.fullKey || apiKey.maskedKey} />
-            <DownloadButton apiKey={apiKey} />
-          </div>
-        </div>
-      ))}
-
-      {keys.length === 0 && (
-        <div className="px-4 py-8 text-center font-['Cabin',sans-serif] text-[14px] text-[#9ca3af]">
-          No API keys for this environment.
-        </div>
-      )}
-    </div>
+    <Table
+      columns={COLUMNS}
+      rows={keys}
+      rowKey={key => key.id}
+      empty="No API keys for this environment."
+    />
   );
 }

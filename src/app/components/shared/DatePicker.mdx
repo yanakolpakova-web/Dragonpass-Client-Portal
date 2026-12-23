@@ -1,0 +1,51 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import { Token } from '../foundations/Token';
+import * as Stories from './DatePicker.stories';
+
+<Meta of={Stories} />
+
+# DatePicker
+
+One day. The calendar is Ant's, in our colours, type and icons, so a date is
+chosen the same way in every browser.
+
+<Canvas of={Stories.Playground} />
+
+Never `<input type="date">`: the calendar it opens belongs to the browser and
+takes none of our styles.
+
+## How it reads
+
+The field shows `7 Dec 2026`, as every date in the product does. A date can
+also be typed: `7 Dec 2026`, `07/12/2026` and `2026-12-07` all work. The week
+starts on Monday.
+
+## The calendar
+
+| Part | Token |
+|---|---|
+| Chosen day | <Token name="primary.default" /> with <Token name="text.inverse" /> |
+| Today | an outline in <Token name="primary.default" /> |
+| Day under the cursor | <Token name="surface.hover" /> |
+| Weekday names, days of the next month | <Token name="text.tertiary" /> |
+| Day that cannot be chosen | <Token name="text.disabled" /> on <Token name="surface.disabled" /> |
+
+<Canvas of={Stories.Limits} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+The field takes the states every field has, from the theme.
+
+## A pair of dates
+
+`DateRangeFields` is From and To together. Choosing one narrows the other, so
+the range cannot run backwards.
+
+<Canvas of={Stories.FromAndTo} />
+
+It is what `DateRangeFilter` and `DateRangeSelector` open. Use it directly only
+in a form.
+
+<Controls of={Stories.Playground} />

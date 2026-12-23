@@ -1,0 +1,68 @@
+{
+  "_source": "Captured from the real product's stylesheets at https://client-portal-uat.dragonpass.com/tenant/login on 9 Dec 2026. Read-only: the login page loads the full token file without an account.",
+  "_note": "These are the DECLARED custom properties. Several of them (--btn-height, --card-radius, --input-height) are not what the rendered Ant components actually use — see measured.",
+
+  "color_primitives": {
+    "gray":   {"50":"#f8fafc","100":"#f1f5f9","200":"#e2e8f0","300":"#cad5e2","400":"#90a1b9","500":"#62748e","600":"#45556c","700":"#314158","800":"#1f2937","900":"#0f172b"},
+    "blue":   {"50":"#eff6ff","100":"#dbeafe","700":"#1d4ed8"},
+    "green":  {"50":"#f0fdf4","100":"#dcfce7","700":"#15803d"},
+    "red":    {"50":"#fef2f2","100":"#fee2e2","600":"#dc2626","700":"#b91c1c"},
+    "teal":   {"50":"#f0fdfa","100":"#ccfbf1","700":"#0f766e"},
+    "orange": {"50":"#fff7ed","100":"#ffedd5","200":"#fed7aa","700":"#c2410c"},
+    "yellow": {"50":"#fefce8","100":"#fef9c3","700":"#a16207"}
+  },
+
+  "color_semantic": {
+    "text":    {"heading":"#0a2333","body":"#314158","secondary":"#45556c","muted":"#62748e","light":"#90a1b9","dark":"#0f172b"},
+    "bg":      {"page":"#f8fafc","subtle":"#f1f5f9","white":"#ffffff"},
+    "primary": {"dark":"#0a2333","darker":"#0d2d42"},
+    "success":  {"bg":"#ecfdf5","border":"#a4f4cf","text":"#007a55"},
+    "warning":  {"bg":"#fef9c3","border":"#fde68a","text":"#a16207"},
+    "error":    {"bg":"#fff1f2","border":"#ffccd3","text":"#c70036"},
+    "info":     {"bg":"#eff6ff","border":"#bedbff","text":"#1447e6"},
+    "featured": {"bg":"#eef2ff","border":"#e0e7ff","text":"#432dd7"},
+    "accent":  {"orange":"#e4642d","purple":"#8200db","teal":"#007595","green-success":"#008236"}
+  },
+
+  "border": {"color":"var(--color-gray-200)","color-light":"var(--color-gray-100)","color-dark":"var(--color-gray-300)","width":"1px","width-thick":"2px"},
+  "radius": {"xs":"4px","sm":"6px","md":"8px","lg":"12px","xl":"14px","full":"9999px"},
+  "space":  {"0":"0px","0-5":"2px","1":"4px","2":"8px","3":"12px","4":"16px","5":"20px","6":"24px","8":"32px","10":"40px","12":"48px","16":"64px"},
+
+  "type": {
+    "family": "\"Cabin\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "size": {"h1":"32px","h2":"24px","h3":"20px","h4":"16px","body-lg":"16px","body":"14px","caption":"12px","label":"10px"},
+    "weight": {"regular":"400","medium":"500","semibold":"600","bold":"700"},
+    "line-height": {"tight":"1.25","normal":"1.5","relaxed":"1.75"}
+  },
+
+  "shadow": {
+    "sm": "0 1px 2px 0 rgba(0,0,0,.05)",
+    "md": "0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1)",
+    "lg": "0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1)"
+  },
+
+  "component": {
+    "btn":      {"height":"40px","font-size":"14px","font-weight":"medium","padding-x":"20px","padding-y":"12px","radius":"md"},
+    "input":    {"height":"40px","font-size":"14px","padding-x":"12px","radius":"md","border-color":"gray-300"},
+    "card":     {"padding":"24px","radius":"xl","border-color":"gray-200","shadow":"sm"},
+    "table":    {"cell-padding-x":"24px","cell-padding-y":"16px","header-bg":"gray-50","row-hover-bg":"gray-50","border-color":"gray-200"},
+    "tab":      {"font-size":"14px","font-weight":"medium","padding-y":"12px","gap":"24px","border-width":"2px"},
+    "badge":    {"font-size":"10px","font-weight":"bold","letter-spacing":"1px","padding-x":"10px","padding-y":"4px","radius":"full"},
+    "dropdown": {"radius":"md","shadow":"md","item-padding-x":"12px","item-padding-y":"8px","item-radius":"sm"},
+    "modal":    {"padding":"24px","radius":"lg","shadow":"lg","backdrop":"rgba(0,0,0,.5)"},
+    "sidebar":  {"icon-size":"20px","item-padding-x":"12px","item-padding-y":"8px","item-radius":"md"}
+  },
+
+  "transition": {"fast":".15s ease","normal":".2s ease","slow":".3s ease"},
+  "z": {"dropdown":100,"sticky":200,"modal-backdrop":300,"modal":400,"tooltip":500},
+
+  "measured": {
+    "_note": "Computed values read off the rendered login page — what the product actually looks like, as opposed to what its token file declares.",
+    "login_button": {"height":"36px","font":"14px","weight":"500","radius":"8px","bg":"#0a2333","color":"#ffffff","padding":"0 20px","shadow":"none"},
+    "email_input":  {"height":"44px","font":"14px","radius":"8px","border":"#cad5e2","padding":"7px 11px"},
+    "ant_card":     {"radius":"8px","shadow":"none"},
+    "heading":      {"font":"24px","weight":"600","color":"#0a2333"},
+    "label":        {"font":"14px","weight":"500","color":"#314158"},
+    "body":         {"font":"14px","weight":"400","color":"#314158","family":"Cabin"}
+  }
+}

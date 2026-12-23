@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react';
+import { CircleNotch } from '@phosphor-icons/react';
 import { Badge } from '../shared/Badge';
 import type { ExportTask } from './exportTasks';
 
@@ -9,14 +9,14 @@ import type { ExportTask } from './exportTasks';
 export function ExportStatusBadge({ status }: { status: ExportTask['status'] }) {
   if (status === 'processing') {
     return (
-      <Badge variant="unlimited" className="gap-1">
-        <Loader2 size={10} className="animate-spin" />
+      <Badge tone="info" className="gap-1">
+        <CircleNotch size={10} className="animate-spin" />
         Processing
       </Badge>
     );
   }
   return (
-    <Badge variant={status === 'success' ? 'confirmed' : 'cancelled'}>
+    <Badge tone={status === 'success' ? 'success' : 'error'}>
       {status === 'success' ? 'Success' : 'Failed'}
     </Badge>
   );

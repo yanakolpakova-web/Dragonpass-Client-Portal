@@ -1,0 +1,54 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TextareaStories from './Textarea.stories';
+
+<Meta of={TextareaStories} />
+
+# Textarea
+
+More than a line of text — a note on an order, a description, a reason.
+
+<Canvas of={TextareaStories.Default} />
+
+`Input`'s taller twin: the same label, the same helper line, the same border
+out of the theme. Use it when the answer is prose. A name, an address or a
+number is an `Input`, however long the value happens to get.
+
+It starts at four rows and stays there. A box that grows as it is typed in
+moves everything below it, and a form that reflows under the cursor is hard to
+fill in.
+
+## The count
+
+<Canvas of={TextareaStories.WithCount} />
+
+`showCount` with a `maxLength` puts `55 / 200` at the right-hand end of the
+helper row. Ant's own count is positioned absolutely and lands on top of the
+helper line, so it is drawn in the flow here instead.
+
+Only where the limit is real — a count under a field with no limit is a
+reminder that nothing is being counted.
+
+## Validation
+
+<Canvas of={TextareaStories.Helper} />
+
+The same three helper lines a field has, for the same reasons.
+
+## Every state
+
+<Canvas of={TextareaStories.EveryState} />
+
+## Rules
+
+**Do**
+
+- give it a width; it fills what it is given
+- keep `rows` to what the answer needs — three for a reason, four for a
+  description
+
+**Don't**
+
+- use it for a value that is not prose
+- turn on `showCount` without a `maxLength`
+
+<Controls of={TextareaStories.Playground} />

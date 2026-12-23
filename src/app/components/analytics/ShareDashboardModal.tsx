@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Copy, ExternalLink } from 'lucide-react';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../ui/dialog';
+import { DateRangeFields } from '../shared/DatePicker';
+import { Copy, ArrowSquareOut } from '@phosphor-icons/react';
+import { Modal, MODAL_SM } from '../shared/Modal';
 import { Button } from '../shared/Button';
 import { Select } from '../shared/Select';
-import { FIELD_BASE, FIELD_READONLY } from '../shared/fieldStyles';
+import {FIELD_READONLY} from '../shared/fieldStyles';
 import { copyToClipboard } from '../shared/copyToClipboard';
 import { useTestScope } from '../../contexts/TestScopeContext';
 import { dateRangeLabel } from '../../timeSeries';
@@ -58,8 +59,6 @@ export function ShareDashboardFields({ dashboard, onClose, preview }: ShareDashb
     );
   };
 
-  const setBound = (key: 'from' | 'to', v: string) => setRange({ ...range, [key]: v });
-
   // A custom range with an end missing would make a link to no period at all.
   const incomplete = range.value === 'custom' && !(range.from && range.to);
 
@@ -84,67 +83,49 @@ export function ShareDashboardFields({ dashboard, onClose, preview }: ShareDashb
   };
 
   return (
-    <div className="flex flex-col gap-4 min-w-0 font-['Cabin',sans-serif]">
+    <div className="flex flex-col gap-4 min-w-0">
       <div className="grid grid-cols-2 gap-3">
-        <label className="flex flex-col gap-1.5 font-['Cabin',sans-serif] text-[12px] text-[#6a7282]">
+        <label className="flex flex-col gap-1.5 text-[12px] text-[color:var(--text-tertiary)]">
           Date range
           <Select
             value={range.value}
             onChange={selectRange}
             options={DATE_RANGES}
-            className="h-9 rounded-lg pl-3 text-[13px]"
           />
         </label>
 
-        <label className="flex flex-col gap-1.5 font-['Cabin',sans-serif] text-[12px] text-[#6a7282]">
+        <label className="flex flex-col gap-1.5 text-[12px] text-[color:var(--text-tertiary)]">
           Link expiration
           <Select
             value={expiry}
             onChange={v => setExpiry(v as ExpiryOption)}
             options={EXPIRY_OPTIONS}
-            className="h-9 rounded-lg pl-3 text-[13px]"
           />
         </label>
       </div>
 
       {/* Both ends, the same way the dashboard's own selector asks for them. */}
       {range.value === 'custom' && (
-        <div className="grid grid-cols-2 gap-3">
-          <label className="flex flex-col gap-1.5 font-['Cabin',sans-serif] text-[12px] text-[#6a7282]">
-            From
-            <input
-              type="date"
-              value={range.from ?? ''}
-              max={range.to || undefined}
-              onChange={e => setBound('from', e.target.value)}
-              className={`${FIELD_BASE} h-9 w-full rounded-lg px-3 text-[13px]`}
-            />
-          </label>
-          <label className="flex flex-col gap-1.5 font-['Cabin',sans-serif] text-[12px] text-[#6a7282]">
-            To
-            <input
-              type="date"
-              value={range.to ?? ''}
-              min={range.from || undefined}
-              onChange={e => setBound('to', e.target.value)}
-              className={`${FIELD_BASE} h-9 w-full rounded-lg px-3 text-[13px]`}
-            />
-          </label>
-        </div>
+        <DateRangeFields
+          from={range.from ?? ''}
+          to={range.to ?? ''}
+          onChange={next => setRange({ ...range, ...next })}
+          className="grid grid-cols-2 gap-3"
+        />
       )}
 
       <div className="flex flex-col gap-1.5">
-        <span className="font-['Cabin',sans-serif] text-[12px] text-[#6a7282]">Link</span>
+        <span className="text-[12px] text-[color:var(--text-tertiary)]">Link</span>
         {/* Copy belongs beside the thing it copies, not in the footer: it acts
             on the link, while the footer acts on the modal. */}
         <div className="flex items-center gap-2">
-          <div className={`${FIELD_READONLY} h-9 flex-1 min-w-0 rounded-lg px-3 text-[13px]`}>
+          <div className={`${FIELD_READONLY} h-9 flex-1 min-w-0 rounded-lg px-3 text-[14px]`}>
             {/* A flex child only ellipsises once it is allowed to shrink;
                 without this the URL sets the modal's width. */}
             <span className="min-w-0 truncate">{link}</span>
           </div>
           <Button
-            variant="ghost"
+            variant="outlined"
             onClick={handleCopy}
             disabled={incomplete}
             aria-label="Copy link"
@@ -154,17 +135,17 @@ export function ShareDashboardFields({ dashboard, onClose, preview }: ShareDashb
             Copy
           </Button>
         </div>
-        <span className="font-['Cabin',sans-serif] text-[11px] text-[#9ca3af]">
+        <span className="text-[12px] text-[color:var(--text-tertiary)]">
           Anyone with the link can see this snapshot without signing in.
         </span>
       </div>
 
       <div className="flex justify-end gap-2 pt-1">
-        <Button variant="ghost" onClick={onClose}>
+        <Button variant="outlined" onClick={onClose}>
           Cancel
         </Button>
         <Button onClick={handleOpen} disabled={incomplete}>
-          <ExternalLink size={14} />
+          <ArrowSquareOut size={14} />
           Open shared link
         </Button>
       </div>
@@ -179,16 +160,15 @@ export function ShareDashboardFields({ dashboard, onClose, preview }: ShareDashb
  */
 export function ShareDashboardModal({ dashboard, onClose }: ShareDashboardModalProps) {
   return (
-    <Dialog open onOpenChange={o => !o && onClose()}>
-      <DialogContent className="sm:max-w-[480px] p-0 bg-white border border-[#e5e7eb] rounded-xl overflow-hidden">
-        <DialogHeader className="px-6 pt-6 pb-0">
-          <DialogTitle className="font-['Cabin',sans-serif] font-bold text-[18px] text-[#0a2333]">
+    <Modal open onClose={() => onClose()} width={MODAL_SM} label="Share dashboard">
+        <div className="px-6 pt-6 pb-0">
+          <h2 className="font-bold text-[20px] text-[color:var(--text-primary)]">
             {shareTitle(dashboard.name)}
-          </DialogTitle>
-          <DialogDescription className="font-['Cabin',sans-serif] text-[13px] text-[#586e7d] pt-1">
+          </h2>
+          <p className="text-[14px] text-[color:var(--text-secondary)] pt-1">
             {SHARE_SUBTITLE}
-          </DialogDescription>
-        </DialogHeader>
+          </p>
+        </div>
 
         {/* The dialog is a grid, so this item keeps its automatic minimum width
             unless told otherwise — and the link inside, one unbreakable string,
@@ -196,7 +176,6 @@ export function ShareDashboardModal({ dashboard, onClose }: ShareDashboardModalP
         <div className="px-6 pb-6 pt-4 min-w-0">
           <ShareDashboardFields dashboard={dashboard} onClose={onClose} />
         </div>
-      </DialogContent>
-    </Dialog>
+    </Modal>
   );
 }

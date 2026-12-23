@@ -1,0 +1,38 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as CheckboxStories from './Checkbox.stories';
+
+<Meta of={CheckboxStories} />
+
+# Checkbox
+
+One thing in a set, where any number may be chosen — a permission on a role.
+
+<Canvas of={CheckboxStories.States} />
+
+## When it is the right control
+
+- **A checkbox** takes any number of a set, including none
+- **A `SegmentedToggle`** takes exactly one, from a short set
+- **A `DropdownButton`** takes one from a long set
+- **A `Switch`** is not a set at all: it is one thing, on or off, now
+
+## The label is part of the control
+
+Clicking the text toggles it, and Tab reaches it. The one this replaced did
+neither: the click sat on the box alone, and it held no `<input>` — so the
+keyboard walked straight past all sixteen permissions in the role editor
+(D128). Both faults come free with Ant's, which is a real input inside a
+label.
+
+## A group
+
+<Canvas of={CheckboxStories.Group} />
+
+`indeterminate` is for the heading of a group where some below it are chosen
+and some are not. It is a state of the summary, never of a leaf: a single
+checkbox is either checked or not.
+
+It wears the ticked box's own fill, `primary.default`, and only the glyph
+differs: a bar instead of a tick (D183).
+
+<Controls of={CheckboxStories.Playground} />

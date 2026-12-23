@@ -6,13 +6,13 @@
 // the session starts. Scenario and think-aloud instruction only.
 export function IntroScreen({ onStart }: { onStart: () => void }) {
   return (
-    <div className="flex items-center justify-center min-h-screen w-screen bg-[#f9fafb] px-6">
-      <div className="w-full max-w-[560px] bg-white rounded-xl border border-[#e5e7eb] px-10 py-9">
-        <h1 className="font-['Cabin',sans-serif] font-bold text-[22px] text-[#0a2333]">
+    <div className="flex items-center justify-center min-h-screen w-screen bg-[color:var(--surface-page)] px-6">
+      <div className="w-full max-w-[560px] bg-[color:var(--surface-default)] rounded-xl border border-[color:var(--border-default)] px-10 py-9">
+        <h1 className="font-bold text-[24px] text-[color:var(--text-primary)]">
           Before you start
         </h1>
 
-        <div className="mt-5 space-y-4 font-['Cabin',sans-serif] text-[14px] leading-relaxed text-[#0a2333]">
+        <div className="mt-5 space-y-4 text-[14px] leading-relaxed text-[color:var(--text-primary)]">
           <p>
             You look after the airport lounge programme your company offers its
             customers. Part of your job is keeping an eye on how the programme
@@ -24,7 +24,7 @@ export function IntroScreen({ onStart }: { onStart: () => void }) {
           </p>
         </div>
 
-        <div className="mt-5 pt-5 border-t border-[#e5e7eb] font-['Cabin',sans-serif] text-[13px] leading-relaxed text-[#586e7d]">
+        <div className="mt-5 pt-5 border-t border-[color:var(--border-default)] text-[14px] leading-relaxed text-[color:var(--text-secondary)]">
           <p>
             Please keep talking as you go — what you're looking at, what you
             expect to happen, and anything that surprises you.
@@ -39,7 +39,7 @@ export function IntroScreen({ onStart }: { onStart: () => void }) {
         <button
           type="button"
           onClick={onStart}
-          className="cursor-pointer mt-7 h-9 px-4 rounded-lg bg-[#0a2333] text-white font-['Cabin',sans-serif] font-medium text-[13px] hover:bg-[#152c3c] transition-colors"
+          className="cursor-pointer mt-7 h-9 px-4 rounded-lg bg-[color:var(--primary-default)] text-[color:var(--text-inverse)] font-medium text-[14px] hover:bg-[color:var(--primary-hover)] transition-colors"
         >
           Start
         </button>

@@ -1,0 +1,34 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import { Token } from '../foundations/Token';
+import * as Stories from './Tooltip.stories';
+
+<Meta of={Stories} />
+
+# Tooltip
+
+A few words about the thing under the cursor. It names an icon that has no
+label, or carries a rule too long to print beside a field.
+
+<Canvas of={Stories.Playground} />
+
+## How it looks
+
+The fill is <Token name="primary.default" />, the text is
+<Token name="text.inverse" /> at 12px, the shadow is `effect.shadow.overlay`.
+It wraps at 280px.
+
+<Canvas of={Stories.LongText} />
+
+## Rules
+
+**Do**
+
+- name the control in the collapsed rail, where the label is hidden
+- pass one element that takes a ref: a button, or a `span` around a glyph
+
+**Don't**
+
+- say something only here. A tooltip does not exist on a touch screen
+- put a link or a button inside. Reach for a `Modal` or print the text
+
+<Controls of={Stories.Playground} />

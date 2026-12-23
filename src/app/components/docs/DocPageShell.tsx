@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { TopBar } from '../TopBar';
 import { IconNav } from '../IconNav';
 import { TestModeBanner } from '../shared/TestModeBanner';
-import { Toast } from '../Toast';
+import { Toasts } from '../shared/Toasts';
 
 interface DocPageShellProps {
   activeView: string;
@@ -12,7 +12,7 @@ interface DocPageShellProps {
 
 export function DocPageShell({ activeView, onNavigate, children }: DocPageShellProps) {
   return (
-    <div className="flex flex-col overflow-hidden bg-[#f9fafb]" style={{ width: 1440, height: 900 }}>
+    <div className="flex flex-col overflow-hidden bg-[color:var(--surface-page)]" style={{ width: 1440, height: 900 }}>
       <TopBar />
       <TestModeBanner />
       <div className="flex flex-1 overflow-hidden">
@@ -23,7 +23,7 @@ export function DocPageShell({ activeView, onNavigate, children }: DocPageShellP
           </div>
         </main>
       </div>
-      <Toast />
+      <Toasts />
     </div>
   );
 }

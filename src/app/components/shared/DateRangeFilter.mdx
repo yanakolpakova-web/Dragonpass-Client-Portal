@@ -1,0 +1,43 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './DateRangeFilter.stories';
+
+<Meta of={Stories} />
+
+# DateRangeFilter
+
+A filter on one of a record's dates. It sits in the filter row with the other
+filters and can be cleared like them.
+
+<Canvas of={Stories.Playground} />
+
+## What the trigger says
+
+| Chosen | Trigger |
+|---|---|
+| nothing | `Booking date` |
+| both ends | `Booking date: 1 Dec 2026 – 15 Dec 2026` |
+| only From | `Booking date: From 1 Dec 2026` |
+| only To | `Booking date: Until 15 Dec 2026` |
+
+<Canvas of={Stories.Trigger} />
+
+Either end can stand alone: From with no To is "everything after".
+
+## When the list changes
+
+When the panel closes, by Apply, by Escape or by a click outside. While it is
+open the dates stay in the panel, so the row of filters does not move under it.
+
+## Rules
+
+**Do**
+
+- name it after its column. Orders has two: Booking date and Service date
+- treat a record without that date as outside any range that is set
+
+**Don't**
+
+- use it to choose the period of a chart. That is a `DateRangeSelector`, which
+  is never empty
+
+<Controls of={Stories.Playground} />

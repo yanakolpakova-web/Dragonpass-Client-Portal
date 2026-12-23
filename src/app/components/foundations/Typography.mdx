@@ -1,0 +1,44 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TypeScale } from './Blocks';
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+One typeface, **Cabin**, set once on `html` from `--font-sans` — which
+`gen-theme.py` writes from the same constant it gives Ant's theme (D82). Every
+component inherits it.
+
+**Never write `font-['Cabin',sans-serif]` on a component.** All 647 of those
+were swept out in D83; a new one would be the only place the typeface is said
+twice.
+
+## The scale
+
+Ten steps over seven sizes. A size is not a style: several steps share a size
+and are told apart by weight alone. At 14px there are three — `body` 400,
+`label`/`control` 500, `strong` 600 — because the label above a field is the
+same size as the value in it, and being a label is said with weight, not
+scale. At 12px there are two, `caption` 400 and `tableHeader` 600.
+
+<TypeScale />
+
+## Reading it
+
+- **`h1` is for large figures**, not for a page title. A KPI's number is the
+  largest thing on the screen; a page title is `h2`.
+- **`caption` is the second line under a value** — the email under a name, a
+  sub-reference under an order number, meta and supporting text.
+- **`tableHeader` is a table's column header, and nothing else** — caption's
+  size and colour at 600, always uppercase with tracking. It is its own step
+  rather than caption wearing three extra utilities, which is what 24 places
+  were writing out by hand (D114). Use `TABLE_HEADER` from
+  `shared/typeStyles.ts`.
+- **`strong` is the one emphasis step** — the name of a record or a thing: a
+  table's first column, the title inside a card, the account in the rail, a
+  small figure. 600, never 700; a second emphasis weight would be a
+  discrepancy rather than a louder option.
+- **`badge` is 10px and only ever uppercase** — status badges, the PRO and
+  trial marks, overlines. All of them at **600**: the token said 700 and the
+  product drew 600 everywhere, so the token moved (D115). Nothing is set at
+  10px in a sentence.

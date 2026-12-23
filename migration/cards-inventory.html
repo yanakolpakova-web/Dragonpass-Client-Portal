@@ -1,0 +1,119 @@
+<!doctype html><meta charset="utf-8"><title>Картки в продукті</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:40px;background:#fff;font-family:'Cabin',sans-serif;color:#0a2333;max-width:900px}
+h1{font-size:22px;font-weight:700;margin:0 0 8px}
+.lede{font-size:13px;color:#45556c;line-height:1.6;margin:0 0 6px;max-width:720px}
+.base{margin:22px 0 30px;padding:16px 18px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px}
+.base h2{font-size:13px;font-weight:700;margin:0 0 6px}
+.base code{font-family:ui-monospace,monospace;font-size:12px;color:#45556c}
+.job{margin-bottom:26px;padding-bottom:26px;border-bottom:1px solid #e2e8f0}
+.job:last-of-type{border-bottom:0}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.n{width:20px;height:20px;border-radius:999px;background:#0a2333;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.name{font-size:15px;font-weight:700}
+.cnt{font-size:11px;color:#62748e;background:#f1f5f9;padding:2px 8px;border-radius:999px}
+.grid{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start}
+.demo{min-width:0}
+.meta p{margin:0 0 8px;font-size:12px;line-height:1.6}
+.where{color:#62748e}
+.adds{color:#0a2333}
+.adds b{font-weight:600}
+.note{color:#45556c}
+.c{background:#fff;border:1px solid #e2e8f0;border-radius:12px}
+.click{cursor:pointer}
+.click:hover{border-color:rgba(10,35,51,.3);background:#f8fafc}
+.lbl{font-size:12px;color:#62748e}
+.big{font-size:22px;font-weight:700;margin-top:2px}
+.spark{height:28px;margin-top:10px;border-radius:4px;background:linear-gradient(90deg,#cbfbf1,#00d5be)}
+.row{display:flex;gap:12px;align-items:flex-start}
+.box{width:40px;height:40px;border-radius:8px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#45556c}
+.ttl{font-size:14px;font-weight:600}
+.sub{font-size:12px;color:#62748e;margin-top:2px}
+.th{display:flex;justify-content:space-between;padding:10px 16px;border-bottom:1px solid #e2e8f0;font-size:11px;font-weight:600;color:#62748e;letter-spacing:.05em}
+.tr{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #e2e8f0;font-size:13px}
+.tr.last{border-bottom:0}
+.foot{margin-top:30px;padding:18px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc}
+.foot h2{font-size:14px;font-weight:700;margin:0 0 10px}
+.foot p{font-size:13px;color:#45556c;line-height:1.65;margin:0 0 10px}
+.foot p:last-child{margin:0}
+.foot b{color:#0a2333}
+.pad{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
+.pad span{font-family:ui-monospace,monospace;font-size:11px;padding:3px 8px;border-radius:6px;border:1px solid #cad5e2;color:#45556c}
+.pad .has{background:#dcfce7;border-color:#b9f8cf;color:#016630}
+.pad .no{background:#ffe2e2;border-color:#ffc9c9;color:#9f0712}
+</style>
+<h1>Картки в продукті</h1>
+<p class="lede">Їх не багато різних. Це <b>одна поверхня</b>, яка виконує чотири роботи. Нижче — кожна робота, з живим прикладом і тим, що саме вона додає до спільної бази.</p>
+
+<div class="base">
+  <h2>Спільна база — не змінюється ніде, у всіх 29 картках</h2>
+  <code>bg-white &middot; rounded-xl (12px) &middot; border 1px #e2e8f0</code>
+</div>
+
+<section class="job">
+  <div class="head"><span class="n">1</span><span class="name">Віджет дашборда</span><span class="cnt">2 обгортки на всі типи віджетів</span></div>
+  <div class="grid">
+    <div class="demo"><div class="c" style="padding:16px">
+        <div class="lbl">Eligible members</div><div class="big">12.4K</div>
+        <div class="spark"></div></div></div>
+    <div class="meta">
+      <p class="where">DashboardCanvas.tsx — KPI, графік і таблиця йдуть через один і той самий wrapper</p>
+      <p class="adds"><b>Додає до бази:</b> p-4 (16px) + стани: перетягування, вибір, клік на тренд</p>
+      <p class="note">Єдина картка, що має власні інтерактивні стани. Заголовок усередині — бо віджет тягають по канвасу.</p>
+    </div>
+  </div>
+</section>
+<section class="job">
+  <div class="head"><span class="n">2</span><span class="name">Картка-запис</span><span class="cnt">7 карток, з них 2 клікабельні</span></div>
+  <div class="grid">
+    <div class="demo"><div class="c click" style="padding:24px">
+        <div class="row"><div class="box">&#9992;</div><div><div class="ttl">Airport Lounge</div>
+        <div class="sub">Premium airport lounge access</div></div></div></div></div>
+    <div class="meta">
+      <p class="where">EntitlementCard, ProductCard, Channels, Product Modules, EntitlementsSummaryBanner</p>
+      <p class="adds"><b>Додає до бази:</b> p-6 (24px) або p-5 (20px); клікабельна додає cursor-pointer, hover:border #0a2333/30, hover:bg #f8fafc</p>
+      <p class="note">Заголовок усередині — картка <b>є</b> тим записом. Клікабельність — єдина відмінність між двома підвидами.</p>
+    </div>
+  </div>
+</section>
+<section class="job">
+  <div class="head"><span class="n">3</span><span class="name">Контейнер таблиці</span><span class="cnt">6 карток</span></div>
+  <div class="grid">
+    <div class="demo"><div class="c" style="padding:0;overflow:hidden">
+        <div class="th">NAME<span>ROLE</span></div>
+        <div class="tr">Alex Morgan<span>Admin</span></div>
+        <div class="tr last">Sam Lee<span>Viewer</span></div></div></div>
+    <div class="meta">
+      <p class="where">Team Management, Role Management, Orders, API Keys, Export Management</p>
+      <p class="adds"><b>Додає до бази:</b> падінгу немає взагалі + overflow-hidden</p>
+      <p class="note">Падінг тут був би помилкою: рядок малює свій власний, і бордер рядка має доходити до краю картки.</p>
+    </div>
+  </div>
+</section>
+<section class="job">
+  <div class="head"><span class="n">4</span><span class="name">Панель на сторінці</span><span class="cnt">14 карток</span></div>
+  <div class="grid">
+    <div class="demo"><div class="c" style="padding:24px">
+        <div class="ttl">Production Access</div>
+        <div class="sub" style="margin-top:6px">Request production access when you&rsquo;re ready to go live.</div></div></div>
+    <div class="meta">
+      <p class="where">GettingStartedCard, ApiDocsCard, EntitlementDetailPage (10 штук), SettingsGeneralTab</p>
+      <p class="adds"><b>Додає до бази:</b> p-6, p-5 або p-4 — три різні значення без правила</p>
+      <p class="note">Заголовок усередині або над карткою — за правилом CLAUDE.md. Саме тут падінг розходиться найбільше.</p>
+    </div>
+  </div>
+</section>
+<div class="foot">
+  <h2>Де зараз розходиться</h2>
+  <p>Компонент <b>Card</b> вживається у <b>3 місцях із 29</b>. Решта 26 — це рукописний <code>div</code> з тими самими трьома класами, переписаними щоразу наново.</p>
+  <p>І <b>Card моделює лише падінг</b>, причому не всі значення, які продукт реально вживає:</p>
+  <div class="pad">
+    <span class="has">16px &mdash; padding="sm"</span>
+    <span class="has">20px &mdash; padding="md"</span>
+    <span class="no">24px &mdash; немає</span>
+    <span class="no">0 + overflow-hidden &mdash; немає</span>
+  </div>
+  <p style="margin-top:12px">А три речі, які насправді відрізняють картки одну від одної &mdash; <b>клікабельна чи ні</b>, <b>тримає таблицю чи вміст</b>, <b>має власні стани чи ні</b> &mdash; Card не виражає взагалі.</p>
+</div>

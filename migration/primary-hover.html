@@ -1,0 +1,15 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Ховер праймарі-кнопки</title><style>
+body{font-family:'Cabin',system-ui,sans-serif;background:#f8fafc;color:#0a2333;margin:0;padding:34px 40px}
+h1{font-size:19px;margin:0 0 4px}p{color:#62748e;font-size:13px;margin:0 0 22px;max-width:66ch;line-height:1.5}
+.row{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.lab{width:62px;font-size:12px;color:#62748e}
+.btn{height:36px;border-radius:8px;padding:0 16px;display:inline-flex;align-items:center;color:#fff;font-size:14px;font-weight:500}
+.meta{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#62748e}
+.tag{font-size:11px;color:#90a1b9;margin-left:4px}
+</style></head><body>
+<h1>Ховер праймарі-кнопки</h1>
+<p>Зліва — спокій, праворуч — під курсором. Нижній рядок це значення токена <code>primary.hover</code> (navy-700), яке тема вже віддавала Ant-кнопкам, поки наші світлішали інакше.</p>
+<div class="row"><span class="lab">Було</span><span class="btn" style="background:#0a2333">Invite member</span><span class="btn" style="background:#152c3c">Invite member</span><span class="meta">#152c3c</span><span class="tag">ручна кнопка</span></div>
+<div class="row"><span class="lab">Стало</span><span class="btn" style="background:#0a2333">Invite member</span><span class="btn" style="background:#0e5475">Invite member</span><span class="meta">#0e5475</span><span class="tag">ручна кнопка + Ant, однаково</span></div>
+<p style="margin-top:22px">Виміряно живцем на Settings → Developers, де є обидві кнопки одразу: під курсором Ant-ова «Request Production Access» і наша «Dev Docs» дають <code>rgb(14, 84, 117)</code>.</p>
+</body></html>

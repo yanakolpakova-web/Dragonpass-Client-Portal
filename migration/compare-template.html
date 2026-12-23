@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Міграція на Ant — до і після</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a2333;--sec:#45556c;--mut:#62748e;--line:#e2e8f0;--bg:#f8fafc;--amber:#fef3c6;--amberT:#7b3306;--green:#dcfce7;--greenT:#0d542b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:400 14px/1.6 Cabin,sans-serif;color:var(--navy)}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:28px;font-weight:700;margin:0 0 8px}
+.lede{color:var(--sec);margin:0 0 28px;max-width:70ch}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-bottom:28px}
+.panel h3{margin:0 0 10px;font-size:16px;font-weight:700}
+.panel ol{margin:0;padding-left:20px;color:var(--sec)} .panel li{margin:6px 0}
+.bar{display:flex;gap:8px;align-items:center;margin-bottom:20px;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5}
+button.f{font:500 13px Cabin,sans-serif;height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--sec);cursor:pointer}
+button.f[aria-pressed=true]{background:#f1f5f9;color:var(--navy);font-weight:600;border-color:#cad5e2}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:20px}
+.card header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+h2{font-size:16px;font-weight:700;margin:0}
+.t{font:600 10px Cabin,sans-serif;padding:2px 8px;border-radius:9999px}
+.t-ok{background:var(--green);color:var(--greenT)} .t-ch{background:var(--amber);color:var(--amberT)}
+.meta{margin-left:auto;font-size:11px;color:#90a1b9}
+.note{margin:0 0 14px;font-size:13px;color:var(--mut);max-width:80ch}
+.cmp{position:relative;aspect-ratio:2880/1800;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:ew-resize;user-select:none;background:#fff}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.clip{position:absolute;inset:0;width:50%;overflow:hidden;border-right:2px solid var(--navy)}
+.clip img{height:100%;width:auto;max-width:none}
+.handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--navy);pointer-events:none}
+.handle::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:9999px;background:var(--navy)}
+.box{position:absolute;border:2px solid #e7000b;border-radius:3px;pointer-events:none;box-shadow:0 0 0 9999px rgba(231,0,11,.04)}
+.lbl{position:absolute;bottom:8px;font:600 10px Cabin,sans-serif;padding:3px 8px;border-radius:9999px;background:rgba(10,35,51,.75);color:#fff;pointer-events:none}
+.lbl-l{left:8px} .lbl-r{right:8px}
+</style></head><body><div class="wrap">
+<h1>Міграція на Ant Design — до і після</h1>
+<p class="lede">Ліворуч від лінії — прототип до міграції. Праворуч — зараз.
+Тягни лінію, щоб порівняти. Обидва набори зняті тим самим скриптом, тими самими кроками,
+з вимкненими анімаціями, тож різниця — це різниця в коді, а не в тому, як знімали.</p>
+
+<div class="panel">
+<h3>Що саме перевіряти</h3>
+<p style="margin:0 0 10px;font-size:13px;color:#62748e">
+  Ліворуч — прототип до міграції. Тож тут видно всю міграцію разом, а не лише
+  останні правки. Найсвіжіше вгорі.
+</p>
+<ol>
+<li><b>Сегментований перемикач</b> (Аналітика, Daily / Weekly / Monthly) —
+    36px заввишки, текст 14, такий самий, як у вибору періоду поруч. Контейнер
+    більше не підсвічується на ховер і фокус.</li>
+<li><b>Корона PRO</b> — по центру відносно слова, а не на базовій лінії.
+    Дивитись на кнопках Share і Export праворуч над дашбордом.</li>
+<li><b>Скелетон таблиці</b> видно лише під час завантаження: тепер це сітка з
+    однаковими колонками. На знімках його немає.</li>
+<li><b>Orders</b> — Entitlement і Discount більше не бейджі, а звичайний текст
+    у колонці BENEFIT. Статуси лишились бейджами.</li>
+<li><b>Settings · Team</b> — ролі (Admin, Manager, Viewer) тепер усі сірі.
+    Раніше кожна мала свій колір: колір тепер означає стан, а роль — не стан.</li>
+<li><b>Кольори бейджів</b> скрізь інші: пари <code>-100</code>/<code>-800</code>
+    зі шкал у <code>primitives.json</code>, а не старі значення Tailwind.
+    Підписи великими літерами.</li>
+<li><b>Тестовий режим</b> — смужка стала Ant Alert і на 2px вища, тож усе під
+    нею трохи зсунулось.</li>
+<li>Повний розклад тонів і всі перенесені компоненти — на сторінці
+    <code>theme-check.html</code>.</li>
+</ol>
+</div>
+
+<div class="bar">
+  <button class="f" id="all" aria-pressed="true">Усі 25</button>
+  <button class="f" id="only" aria-pressed="false">Тільки змінені ({{N_CHANGED}})</button>
+</div>
+{{CARDS}}
+</div>
+<script>
+document.querySelectorAll('.cmp').forEach(c=>{
+  const clip=c.querySelector('.clip'), h=c.querySelector('.handle');
+  const set=e=>{const r=c.getBoundingClientRect();
+    let p=((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width;
+    p=Math.max(0,Math.min(1,p));
+    clip.style.width=(p*100)+'%'; h.style.left=(p*100)+'%';};
+  let on=false;
+  c.addEventListener('mousedown',e=>{on=true;set(e)});
+  c.addEventListener('mousemove',e=>{if(on)set(e)});
+  c.addEventListener('touchstart',set,{passive:true});
+  c.addEventListener('touchmove',set,{passive:true});
+  addEventListener('mouseup',()=>on=false);
+});
+const all=document.getElementById('all'), only=document.getElementById('only');
+const show=f=>{document.querySelectorAll('.card').forEach(c=>{
+    c.style.display=(f&&c.dataset.changed!=='true')?'none':'';});
+  all.setAttribute('aria-pressed',!f); only.setAttribute('aria-pressed',f);};
+all.onclick=()=>show(false); only.onclick=()=>show(true);
+</script></body></html>

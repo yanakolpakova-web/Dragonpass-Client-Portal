@@ -1,0 +1,40 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import { Token } from '../foundations/Token';
+import * as Stories from './ActionMenu.stories';
+
+<Meta of={Stories} />
+
+# ActionMenu
+
+A menu of things to do: a row's `⋮` in Team, the account in the rail.
+
+<Canvas of={Stories.Open} />
+
+## Which menu
+
+| It… | Component |
+|---|---|
+| does something and closes | `ActionMenu` |
+| chooses one value and shows which | `DropdownButton` |
+| chooses a period | `DateRangeSelector` or `DateRangeFilter` |
+
+## The destructive row
+
+`danger` puts a line above the row and draws it in
+<Token name="status.error.action.default" />. Under the cursor it takes
+<Token name="surface.hover" /> like every other row: the red stays in the
+words. It comes last.
+
+## Rules
+
+**Do**
+
+- give every row a glyph, or none of them
+- leave out a row that cannot apply, such as Resend invitation for an active
+  member
+
+**Don't**
+
+- hide the only action a row has in here. One action is an `IconButton`
+
+<Controls of={Stories.Playground} />

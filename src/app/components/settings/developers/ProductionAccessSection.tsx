@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { Lock, CheckCircle } from 'lucide-react';
-import {
-  Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter,
-} from '../../ui/dialog';
+import { Lock, CheckCircle } from '@phosphor-icons/react';
+import { Modal, MODAL_SM } from '../../shared/Modal';
 import { SectionHeading } from '../../shared/SectionHeading';
 import { IconBox } from '../../shared/IconBox';
 import { Button } from '../../shared/Button';
 import type { ProductionAccessRequest } from '../../../types/portalTypes';
+import { BODY_STRONG } from '../../shared/typeStyles';
 
 export function ProductionAccessSection() {
   const [accessState, setAccessState] = useState<ProductionAccessRequest>({
@@ -27,16 +26,14 @@ export function ProductionAccessSection() {
       <SectionHeading className="mb-4">Production Access</SectionHeading>
 
       {accessState.status === 'not_requested' && (
-        <div className="bg-[#f9fafb] border border-[#e5e7eb] rounded-xl p-5">
+        <div className="bg-[color:var(--surface-default)] border border-[color:var(--border-default)] rounded-xl p-5">
           <div className="flex items-start gap-3">
-            <IconBox>
-              <Lock size={18} className="text-[#6a7282]" />
-            </IconBox>
+            <IconBox icon={Lock} />
             <div className="flex-1">
-              <h4 className="font-['Cabin',sans-serif] font-semibold text-[14px] text-[#0a2333]">
+              <h4 className={BODY_STRONG}>
                 Production keys require approval
               </h4>
-              <p className="font-['Cabin',sans-serif] text-[13px] text-[#6a7282] mt-1">
+              <p className="text-[14px] text-[color:var(--text-tertiary)] mt-1">
                 Request production access when you're ready to go live. Your account manager will review and provision your production credentials.
               </p>
               <Button variant="primary" className="mt-4" onClick={() => setShowRequestModal(true)}>
@@ -48,40 +45,37 @@ export function ProductionAccessSection() {
       )}
 
       {accessState.status === 'pending' && (
-        <div className="bg-[#FFFBEB] border border-[#F59E0B] rounded-xl p-5">
+        <div className="bg-[color:var(--surface-default)] border border-[color:var(--border-default)] rounded-xl p-5">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-lg bg-[#FEF3C7] flex items-center justify-center shrink-0">
-              <Lock size={18} className="text-[#D97706]" />
+            <div className="w-10 h-10 rounded-lg bg-[color:var(--status-warning-bg-default)] flex items-center justify-center shrink-0">
+              <Lock size={18} className="text-[color:var(--status-warning-action-hover)]" />
             </div>
             <div className="flex-1">
-              <h4 className="font-['Cabin',sans-serif] font-semibold text-[14px] text-[#92400E]">
+              <h4 className={BODY_STRONG}>
                 Production access requested
               </h4>
-              <p className="font-['Cabin',sans-serif] text-[13px] text-[#92400E]/80 mt-1">
+              <p className="text-[14px] text-[color:var(--text-tertiary)] mt-1">
                 Requested on {accessState.requestedAt}. Your account manager will reach out to manage this.
               </p>
-              <button
-                disabled
-                className="mt-4 px-4 py-2 rounded-lg bg-[#D97706]/20 text-[#92400E] font-['Cabin',sans-serif] font-medium text-[13px] cursor-not-allowed opacity-50"
-              >
+              <Button variant="primary" className="mt-4" disabled>
                 Pending Review
-              </button>
+              </Button>
             </div>
           </div>
         </div>
       )}
 
       {accessState.status === 'approved' && (
-        <div className="bg-[#f0fdf4] border border-[#86efac] rounded-xl p-5">
+        <div className="bg-[color:var(--surface-default)] border border-[color:var(--border-default)] rounded-xl p-5">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-lg bg-[#dcfce7] flex items-center justify-center shrink-0">
-              <CheckCircle size={18} className="text-[#166534]" />
+            <div className="w-10 h-10 rounded-lg bg-[color:var(--status-success-bg-default)] flex items-center justify-center shrink-0">
+              <CheckCircle size={18} className="text-[color:var(--status-success-text)]" />
             </div>
             <div>
-              <h4 className="font-['Cabin',sans-serif] font-semibold text-[14px] text-[#166534]">
+              <h4 className={BODY_STRONG}>
                 Production access is active
               </h4>
-              <p className="font-['Cabin',sans-serif] text-[13px] text-[#166534]/80 mt-1">
+              <p className="text-[14px] text-[color:var(--text-tertiary)] mt-1">
                 Your production API keys are available. Switch to the Production environment to view them.
               </p>
             </div>
@@ -90,20 +84,26 @@ export function ProductionAccessSection() {
       )}
 
       {/* Request confirmation modal */}
-      <Dialog open={showRequestModal} onOpenChange={setShowRequestModal}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle className="font-['Cabin',sans-serif] text-[#0a2333]">Request Production Access?</DialogTitle>
-            <DialogDescription className="font-['Cabin',sans-serif]">
-              Your account manager will be notified and will reach out to provision your production credentials. This typically takes 1-2 business days.
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="ghost" onClick={() => setShowRequestModal(false)}>Cancel</Button>
-            <Button variant="primary" onClick={handleSubmitRequest}>Submit Request</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <Modal
+        open={showRequestModal}
+        onClose={() => setShowRequestModal(false)}
+        width={MODAL_SM}
+        label="Request production access"
+      >
+        <div className="px-6 pt-6">
+          <h2 className="font-bold text-[20px] text-[color:var(--text-primary)]">
+            Request Production Access?
+          </h2>
+          <p className="text-[14px] text-[color:var(--text-tertiary)] mt-1">
+            Your account manager will be notified and will reach out to provision your production
+            credentials. This typically takes 1-2 business days.
+          </p>
+        </div>
+        <div className="flex justify-end gap-3 px-6 py-5 mt-5">
+          <Button variant="outlined" onClick={() => setShowRequestModal(false)}>Cancel</Button>
+          <Button variant="primary" onClick={handleSubmitRequest}>Submit Request</Button>
+        </div>
+      </Modal>
     </div>
   );
 }

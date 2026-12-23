@@ -7,7 +7,7 @@ interface SectionHeadingProps {
 
 export function SectionHeading({ children, className = '' }: SectionHeadingProps) {
   return (
-    <h3 className={`font-['Cabin',sans-serif] font-bold text-[15px] text-[#0a2333] mb-1 ${className}`}>
+    <h3 className={`font-bold text-[16px] text-[color:var(--text-primary)] mb-1 ${className}`}>
       {children}
     </h3>
   );

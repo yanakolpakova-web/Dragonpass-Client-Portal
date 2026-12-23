@@ -1,12 +1,15 @@
+import { Tag } from 'antd';
 import { useEnvironment } from '../../contexts/EnvironmentContext';
 
+// Amber, from the approved scale: test data is a real but temporary state, the
+// same reading the warning badges carry.
 export function TestModeBadge() {
   const { isTestMode } = useEnvironment();
   if (!isTestMode) return null;
 
   return (
-    <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold font-['Cabin',sans-serif] bg-[#FEF3C7] text-[#92400E] uppercase tracking-wide">
+    <Tag variant="filled" style={{ background: 'var(--badge-warning-bg)', color: 'var(--badge-warning-text)', border: 'none', display: 'inline-flex', alignItems: 'center', height: 18 }} className="font-semibold">
       TEST
-    </span>
+    </Tag>
   );
 }

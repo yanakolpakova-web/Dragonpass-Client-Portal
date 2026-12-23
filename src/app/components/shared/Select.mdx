@@ -1,0 +1,68 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as SelectStories from './Select.stories';
+
+<Meta of={SelectStories} />
+
+# Select
+
+A choice inside a form. One value, a fixed list, and a menu we draw ourselves.
+
+<Canvas of={SelectStories.Chosen} />
+
+## Select or DropdownButton?
+
+They look similar and are not interchangeable.
+
+| | `Select` | `DropdownButton` |
+|---|---|---|
+| What it is | a form field | a filter |
+| Width | fills its container | hugs its label |
+| When empty | shows a placeholder | shows the filter's name |
+| Clearing | there is nothing to clear — a form field holds a value | the first row of the menu, `Any status` |
+| Where | inside a dialog, a panel, a settings form | in the filter row above a table |
+
+If the user is *telling* the system something, it is a `Select`. If they are
+narrowing what they can already see, it is a `DropdownButton`.
+
+## Why not a plain `<select>`
+
+A native `<select>` hands its menu to the operating system, which draws it in
+its own position, at its own size, and ignores our styling entirely. The same
+screen then looks different on a Mac, on Windows and on a phone — and the one
+element we cannot theme sits in the middle of a form we can.
+
+## How tall the menu gets
+
+**320px, and then it scrolls** — the same cap every menu in the product takes
+(D106): eight rows of 36px plus two thirds of a ninth, so the cut row says
+there is more below.
+
+The cap is one rule in `antd-overrides.css` on `--dp-menu-max-h`. `Select` also
+passes `listHeight`, because Ant sizes its virtual list from that prop rather
+than from CSS — `MENU_MAX_HEIGHT` in `fieldStyles.ts` keeps the two in step.
+There is nothing to pass on a usage.
+
+## Rules
+
+**Do**
+
+- give it a width through `className` — the component fills what it is given
+- write a placeholder that names the field, not the action: `Select…` is the
+  default, `Any status` belongs to the filter
+
+**Don't**
+
+- wrap it in a fixed-width `div` to make it look like a filter. That is what
+  `DropdownButton` is
+- use `'all'` as an option value. An unset filter is `''`
+
+## Props
+
+<Controls />
+
+## Decisions behind this
+
+- **D11** — the border is `border.interactive` at rest, `border.pressed` once
+  you touch it
+- **D20** — the chevron turns over while the menu is open, and every component
+  shares one focus-ring colour

@@ -1,0 +1,67 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as PaginationStories from './Pagination.stories';
+import { Token } from '../foundations/Token';
+
+<Meta of={PaginationStories} />
+
+# Pagination
+
+The row under a table that is longer than one page: where in the list you are,
+and the way to the rest of it. **Every page switcher in the product is this
+one** — the dashboard tables, Benefit Activation, a batch's failed rows,
+Settings → Exports.
+
+<Canvas of={PaginationStories.FewPages} />
+
+## The count is always there
+
+It says which rows are on screen and how many there are, `11–20 of 48 uploads`.
+`noun` names what a row is; without it the numbers stand alone.
+
+When everything fits on one page the count stays and the pages go. Two dead
+arrows either side of a 1 are three controls that do nothing.
+
+<Canvas of={PaginationStories.OnePage} />
+
+## A long list folds
+
+The first and the last page never leave, so either end is one click away.
+
+<Canvas of={PaginationStories.ManyPages} />
+
+## Rows per page
+
+Only where the reader has a reason to change it — today, the activity table on
+a dashboard. It is a `DropdownButton`, like every other menu in a row of
+controls.
+
+<Canvas of={PaginationStories.WithPageSize} />
+
+## Colours
+
+The page you are on is a **chosen thing**, so it wears what every chosen thing
+wears — the rail's open item, a selected segment.
+
+| | Surface | Number or arrow |
+|---|---|---|
+| At rest | <Token name="surface.default" /> | <Token name="text.primary" /> |
+| The page you are on | <Token name="surface.selected" /> | <Token name="text.primary" /> |
+| Under the cursor | <Token name="surface.hover" /> | <Token name="text.primary" /> |
+| Pressed | <Token name="surface.pressed" /> | <Token name="text.primary" /> |
+| An arrow with nowhere to go | none | <Token name="text.disabled" /> |
+
+The count is `caption`, <Token name="text.tertiary" />. Each square is
+`control.height`, 36px, and every number is `control` 14/500.
+
+## What is Ant's
+
+The folding, the arrows switching off, the keyboard — it is Ant's `Pagination`
+underneath, with Phosphor's carets and values from the theme.
+
+## Props
+
+<Controls />
+
+## Decisions behind this
+
+- **D184** — one component for the four that each drew their own

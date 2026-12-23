@@ -18,17 +18,20 @@ export default defineConfig({
     },
   },
 
-  // Three entries, all sharing every component so none can drift from the
+  // Four entries, all sharing every component so none can drift from the
   // others: the prototype, the build a usability-test participant opens
   // (usertest.html → src/usertest/), and the printable deck of a Dev Docs tab
   // (deck.html?tab=<id> → src/deck/), which renders each frame at its true
-  // 1440x900 instead of scaling it to fit a viewport.
+  // 1440x900 instead of scaling it to fit a viewport, and theme-check.html,
+  // a dev-only harness showing each themed Ant component beside the Tailwind
+  // one it will replace.
   build: {
     rollupOptions: {
       input: {
         main: path.resolve(__dirname, 'index.html'),
         usertest: path.resolve(__dirname, 'usertest.html'),
         deck: path.resolve(__dirname, 'deck.html'),
+        themeCheck: path.resolve(__dirname, 'theme-check.html'),
       },
     },
   },

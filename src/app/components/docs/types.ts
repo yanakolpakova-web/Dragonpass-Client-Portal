@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { LucideIcon } from 'lucide-react';
+import type { Icon as PhosphorIcon } from '@phosphor-icons/react';
 
 export interface Frame {
   id: string;
@@ -12,6 +12,6 @@ export interface Frame {
 export interface FlowTab {
   id: string;
   label: string;
-  icon: LucideIcon;
+  icon: PhosphorIcon;
   frames: Frame[];
 }

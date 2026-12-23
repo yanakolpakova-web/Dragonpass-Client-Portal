@@ -1,0 +1,58 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as AlertStories from './Alert.stories';
+import { Token } from '../foundations/Token';
+
+<Meta of={AlertStories} />
+
+# Alert
+
+A message that stays on screen beside the thing it is about.
+
+<Canvas of={AlertStories.Tones} />
+
+## It is not a toast
+
+A **toast** reports what just happened and removes itself after three seconds.
+An **alert** states a condition and stays until the condition does — usage data
+lags by a day, these are test credentials, the batch will email users when it
+finishes.
+
+If missing it would cost the reader something, it is an alert.
+
+## The fill is the panel step
+
+| Tone | Fill | Border | Glyph |
+|---|---|---|---|
+| `info` | <Token name="status.info.panel" /> | <Token name="status.info.border.default" /> | <Token name="status.info.text" /> |
+| `success` | <Token name="status.success.panel" /> | <Token name="status.success.border.default" /> | <Token name="status.success.text" /> |
+| `warning` | <Token name="status.warning.panel" /> | <Token name="status.warning.border.default" /> | <Token name="status.warning.text" /> |
+| `error` | <Token name="status.error.panel" /> | <Token name="status.error.border.default" /> | <Token name="status.error.text" /> |
+
+The words are `text.primary`. A badge wears `badge.<tone>.bg`, one step
+stronger, because a badge
+is a label the size of a word and an alert is a surface carrying a sentence.
+
+The three hand-rolled strips this replaced had drifted apart on every one of
+those: two radii (8 and 12), two text sizes (12 and 14), and two different
+blues on the border (D144). All three are now 14px on an 8px corner, the
+same radius every control in the row beside them wears.
+
+<Canvas of={AlertStories.WithDescription} />
+
+## A second line, and something to do
+
+`description` adds a line under the first. `action` puts a control on the
+right, and `onClose` adds the dismiss cross — without it there is none, because
+an alert the reader cannot act on should not pretend to be dismissible.
+
+<Canvas of={AlertStories.WithActions} />
+
+## Across the whole window
+
+`banner` draws the same alert as a strip: full width, square corners, a rule
+under it instead of a border around it. It is for a condition of the whole
+product rather than of one block — today that is test mode, and nothing else.
+
+<Canvas of={AlertStories.Banner} />
+
+<Controls of={AlertStories.Playground} />

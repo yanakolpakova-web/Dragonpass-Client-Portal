@@ -1,14 +1,19 @@
 import { useState } from 'react';
-import { Check, FileText, X } from 'lucide-react';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../ui/dialog';
+import { FileText, X } from '@phosphor-icons/react';
+import { Modal, MODAL_SM } from '../shared/Modal';
 import { Button } from '../shared/Button';
+import { Checkbox } from '../shared/Checkbox';
+import { IconButton } from '../shared/IconButton';
+import { IconBox } from '../shared/IconBox';
 import { SegmentedToggle } from '../shared/SegmentedToggle';
+import type { Segment } from '../shared/SegmentedToggle';
 import { ExportIcon } from '../shared/actionIcons';
 import { ExportStatusBadge } from '../settings/ExportStatusBadge';
 import { useExports } from '../../contexts/ExportsContext';
 import type { ExportFormat, ExportRequest } from '../../contexts/ExportsContext';
+import { BODY_STRONG } from '../shared/typeStyles';
 
-const FORMATS: { value: ExportFormat; label: string }[] = [
+const FORMATS: Segment<ExportFormat>[] = [
   { value: 'csv', label: '.csv' },
   { value: 'xls', label: '.xls' },
 ];
@@ -29,22 +34,20 @@ function ExportOptionsModal() {
 function ExportOptions({ request }: { request: ExportRequest }) {
   const { cancelRequest, confirmExport } = useExports();
   return (
-    <Dialog open onOpenChange={o => !o && cancelRequest()}>
-      <DialogContent className="sm:max-w-[440px] p-0 bg-white border border-[#e5e7eb] rounded-xl overflow-hidden">
-        <DialogHeader className="px-6 pt-6 pb-0">
-          <DialogTitle className="font-['Cabin',sans-serif] font-bold text-[18px] text-[#0a2333]">
+    <Modal open onClose={() => cancelRequest()} width={MODAL_SM} label="Export">
+        <div className="px-6 pt-6 pb-0">
+          <h2 className="font-bold text-[20px] text-[color:var(--text-primary)]">
             {request.title}
-          </DialogTitle>
-          <DialogDescription className="font-['Cabin',sans-serif] text-[13px] text-[#586e7d] pt-1">
+          </h2>
+          <p className="text-[14px] text-[color:var(--text-secondary)] pt-1">
             {EXPORT_SUBTITLE}
-          </DialogDescription>
-        </DialogHeader>
+          </p>
+        </div>
 
         <div className="px-6 pb-6 pt-4 min-w-0">
           <ExportOptionsBody onCancel={cancelRequest} onConfirm={confirmExport} />
         </div>
-      </DialogContent>
-    </Dialog>
+    </Modal>
   );
 }
 
@@ -62,13 +65,16 @@ export function ExportOptionsBody({
   const [formatted, setFormatted] = useState(true);
 
   return (
-        <div className="flex flex-col gap-4 min-w-0 font-['Cabin',sans-serif]">
-          <label className="flex flex-col gap-1.5 font-['Cabin',sans-serif] text-[12px] text-[#6a7282]">
+        <div className="flex flex-col gap-4 min-w-0">
+          <label className="flex flex-col gap-1.5 text-[12px] text-[color:var(--text-tertiary)]">
             File type
             {/* self-start, or the column stretches it to the modal's width:
                 every other toggle in the product hugs its segments. */}
             <span className="self-start">
-              <SegmentedToggle
+              {/* The type argument is written out: inferring it from
+                  `onChange` would widen T to `string`, since a setState
+                  accepts an updater function as well as a value (D75). */}
+              <SegmentedToggle<ExportFormat>
                 options={FORMATS}
                 value={format}
                 onChange={setFormat}
@@ -77,34 +83,22 @@ export function ExportOptionsBody({
             </span>
           </label>
 
-          {/* The box is hand-rolled, as it is in the project selector: the
-              shadcn checkbox is drawn from a CSS-variable palette this product
-              does not define. */}
-          <button
-            type="button"
-            role="checkbox"
-            aria-checked={formatted}
-            onClick={() => setFormatted(v => !v)}
-            className="flex items-start gap-2.5 text-left cursor-pointer"
-          >
-            <span
-              className={`mt-0.5 w-4 h-4 shrink-0 rounded border flex items-center justify-center transition-colors ${
-                formatted ? 'bg-[#0a2333] border-[#0a2333]' : 'bg-white border-[#e5e7eb]'
-              }`}
-            >
-              {formatted && <Check size={12} className="text-white" />}
-            </span>
-            <span className="font-['Cabin',sans-serif]">
-              <span className="block text-[13px] text-[#0a2333]">Keep the data formatted</span>
-              <span className="block text-[12px] text-[#6a7282] mt-0.5">
-                E.g. 8 December 2026 or £187.50, as they read on screen. Unticked, dates and
-                amounts come out raw for a spreadsheet to work on.
-              </span>
-            </span>
-          </button>
+          <Checkbox
+            checked={formatted}
+            onChange={setFormatted}
+            label={
+              <>
+                <span className="block text-[14px] text-[color:var(--text-primary)]">Keep the data formatted</span>
+                <span className="block text-[12px] text-[color:var(--text-tertiary)] mt-0.5">
+                  E.g. 8 December 2026 or £187.50, as they read on screen. Unticked, dates and
+                  amounts come out raw for a spreadsheet to work on.
+                </span>
+              </>
+            }
+          />
 
           <div className="flex justify-end gap-2 pt-1">
-            <Button variant="ghost" onClick={onCancel}>
+            <Button variant="outlined" onClick={onCancel}>
               Cancel
             </Button>
             <Button onClick={() => onConfirm({ format, formatted })}>
@@ -137,39 +131,32 @@ export function ExportReadyTray({
 
   return (
     <div
-      className={`${className} w-[320px] rounded-xl border border-[#e5e7eb] bg-white shadow-lg font-['Cabin',sans-serif]`}
+      className={`${className} w-[320px] rounded-xl border border-[color:var(--border-default)] bg-[color:var(--surface-default)] shadow-[var(--effect-shadow-overlay)]`}
     >
       <div className="flex items-start gap-3 px-4 pt-4">
-        <span className="mt-0.5 w-8 h-8 shrink-0 rounded-lg bg-[#f3f4f6] flex items-center justify-center">
-          <FileText size={16} className="text-[#45556c]" />
-        </span>
+        <IconBox icon={FileText} />
         <div className="min-w-0 flex-1">
-          <p className="font-semibold text-[13px] text-[#0a2333]">
+          <p className={BODY_STRONG}>
             {done ? 'Export ready' : 'Preparing your export'}
           </p>
-          <p className="text-[12px] text-[#6a7282] truncate" title={`${tray.name}.${tray.format}`}>
+          <p className="text-[12px] text-[color:var(--text-tertiary)] truncate" title={`${tray.name}.${tray.format}`}>
             {tray.name}.{tray.format}
           </p>
           <div className="flex items-center gap-2 mt-1.5">
             <ExportStatusBadge status={tray.status} />
-            <span className="text-[11px] text-[#9ca3af]">
+            <span className="text-[12px] text-[color:var(--text-tertiary)]">
               {done ? tray.fileSize : 'This can take a moment'}
             </span>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={dismissTray}
-          aria-label="Dismiss"
-          className="cursor-pointer w-6 h-6 shrink-0 flex items-center justify-center rounded-md text-[#6a7282] hover:bg-gray-100 transition-colors"
-        >
-          <X size={14} />
-        </button>
+        {/* -m-1.5: the 36px button in the 24px the cross always took, so the
+            glyph and the text beside it stay where they were. */}
+        <IconButton icon={X} variant="text" onClick={dismissTray} aria-label="Dismiss" className="-m-1.5" />
       </div>
 
       <div className="px-4 pb-4 pt-3">
         <Button
-          variant="ghost"
+          variant="outlined"
           className="w-full"
           onClick={() => {
             dismissTray();

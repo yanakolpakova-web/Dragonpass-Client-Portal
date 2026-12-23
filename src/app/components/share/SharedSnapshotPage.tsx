@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { CalendarDays, Eye, Link2Off } from 'lucide-react';
+import { CalendarDots, Eye, LinkBreak } from '@phosphor-icons/react';
 import { DragonpassLogo } from '../brand/DragonpassLogo';
 import { DashboardCanvas } from '../DashboardCanvas';
 import { useApp } from '../../store';
@@ -48,19 +48,19 @@ export function SharedSnapshotView({ link }: { link: SharedLink }) {
   }
 
   return (
-    <div className="flex flex-col h-full w-full overflow-hidden bg-[#f9fafb] font-['Cabin',sans-serif]">
+    <div className="flex flex-col h-full w-full overflow-hidden bg-[color:var(--surface-page)]">
       <SnapshotBar />
 
       <div className="flex-1 overflow-auto">
         <div className="mx-auto w-full max-w-[1280px]">
           <div className="px-6 pt-6">
-            <h1 className="font-bold text-[22px] text-[#0a2333]">{dashboard.name}</h1>
-            <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-[#586e7d]">
+            <h1 className="font-bold text-[24px] text-[color:var(--text-primary)]">{dashboard.name}</h1>
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-[color:var(--text-secondary)]">
               <span className="inline-flex items-center gap-1.5">
-                <CalendarDays size={14} className="text-[#6a7282]" />
+                <CalendarDots size={14} className="text-[color:var(--text-tertiary)]" />
                 {dateRangeLabel(link.range)}
               </span>
-              <span className="text-[#e5e7eb]">·</span>
+              <span className="text-[color:var(--text-tertiary)]">·</span>
               <span>{dashboard.description}</span>
             </div>
           </div>
@@ -68,7 +68,7 @@ export function SharedSnapshotView({ link }: { link: SharedLink }) {
           {/* The same widgets the account sees, with nothing to act on them. */}
           <DashboardCanvas widgetIds={dashboard.widgets} layout={dashboard.layout} readOnly />
 
-          <p className="px-6 pb-8 text-[11px] text-[#9ca3af]">
+          <p className="px-6 pb-8 text-[12px] text-[color:var(--text-tertiary)]">
             {link.expires
               ? `This link expires on ${expiryLabel(link.expires)}.`
               : 'This link does not expire.'}
@@ -85,10 +85,10 @@ export function SharedSnapshotView({ link }: { link: SharedLink }) {
  */
 function SnapshotBar({ pill = true }: { pill?: boolean }) {
   return (
-    <header className="shrink-0 h-14 bg-white border-b border-[#e2e8f0] px-6 flex items-center justify-between">
+    <header className="shrink-0 h-14 bg-[color:var(--surface-default)] border-b border-[color:var(--border-default)] px-6 flex items-center justify-between">
       <DragonpassLogo className="h-[18px] w-auto" />
       {pill && (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f3f4f6] text-[11px] font-semibold text-[#45556c]">
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[color:var(--badge-neutral-bg)] text-[12px] font-semibold text-[color:var(--text-secondary)]">
           <Eye size={12} />
           VIEW ONLY
         </span>
@@ -104,15 +104,15 @@ function SnapshotBar({ pill = true }: { pill?: boolean }) {
  */
 function DeadLink({ title, body }: { title: string; body: string }) {
   return (
-    <div className="flex flex-col h-full w-full overflow-hidden bg-[#f9fafb] font-['Cabin',sans-serif]">
+    <div className="flex flex-col h-full w-full overflow-hidden bg-[color:var(--surface-page)]">
       <SnapshotBar pill={false} />
       <div className="flex-1 flex items-start justify-center px-6 pt-[18vh]">
         <div className="w-full max-w-[420px] text-center">
-          <span className="inline-flex w-12 h-12 items-center justify-center rounded-full bg-white border border-[#e5e7eb]">
-            <Link2Off size={20} className="text-[#9ca3af]" />
+          <span className="inline-flex w-12 h-12 items-center justify-center rounded-full bg-[color:var(--surface-default)] border border-[color:var(--border-default)]">
+            <LinkBreak size={20} className="text-[color:var(--icon-secondary)]" />
           </span>
-          <h1 className="mt-4 font-bold text-[18px] text-[#0a2333]">{title}</h1>
-          <p className="mt-2 text-[13px] text-[#586e7d] leading-relaxed">{body}</p>
+          <h1 className="mt-4 font-bold text-[20px] text-[color:var(--text-primary)]">{title}</h1>
+          <p className="mt-2 text-[14px] text-[color:var(--text-secondary)] leading-relaxed">{body}</p>
         </div>
       </div>
     </div>

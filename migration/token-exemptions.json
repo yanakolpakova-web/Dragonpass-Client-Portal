@@ -1,0 +1,49 @@
+{
+  "_note": "Files and paths the stage-5 guard script must not flag for raw colour values. An exemption is a decision, not an oversight: each one says who made it and why. Nothing is added here to silence a value that simply has not been given a role yet - that is the sweep's job, not this file's.",
+  "_source": "Yana, 22 December 2026",
+  "exempt": [
+    {
+      "path": "src/app/components/brand/",
+      "reason": "Brand artwork exported from Figma. A logo is a fixed mark, not a themed surface: its colours cannot change with the theme without it ceasing to be the logo, so they are not tokens and never will be. The wordmark's #0A2333 matches text.primary by coincidence of value, not by role - tokenising it would mean a future change to text.primary silently repaints the logo.",
+      "decided": "Yana, 22 December 2026 - 'ми не будемо токенізувати всі логотипи, що можуть попадатись в продукті'",
+      "values": [
+        "#0A2333",
+        "#FA4A3D",
+        "white"
+      ]
+    },
+    {
+      "path": "src/deck/",
+      "reason": "Slides, not interface. Outside the design system by the same rule that lets it draw at type sizes the scale does not name (CLAUDE.md).",
+      "decided": "standing, predates this file"
+    },
+    {
+      "path": "src/styles/theme-vars.css",
+      "reason": "Generated. This is where the values are supposed to be - it is the output of gen-theme.py, not a usage.",
+      "decided": "standing"
+    },
+    {
+      "path": "src/app/theme/antdTheme.ts",
+      "reason": "Generated, same as above.",
+      "decided": "standing"
+    },
+    {
+      "path": "src/app/components/docs/",
+      "reason": "Dev Docs. Drawn copies of the interface, made to be read and partly out of date; no decisions are spent on them.",
+      "decided": "Yana, 22 December 2026 (D154)"
+    },
+    {
+      "path": "src/theme-check/",
+      "reason": "The stage 1 comparison page. Its job is to draw the old Tailwind version beside Ant's own component, so it holds raw values and bare Ant on purpose. It is not reachable from the product.",
+      "decided": "The page stays - Yana, 14 December 2026. Exempt from the check: confirmed - Yana, 23 December 2026"
+    },
+    {
+      "path": "src/app/components/entitlements/ProductDetailView.tsx",
+      "reason": "The black behind an embedded video. The screen is not in use, and nothing in it is to be changed for now.",
+      "decided": "Yana, 23 December 2026 - 'поки лишаємо, але не будемо там нічого міняти'",
+      "values": [
+        "#000"
+      ]
+    }
+  ]
+}

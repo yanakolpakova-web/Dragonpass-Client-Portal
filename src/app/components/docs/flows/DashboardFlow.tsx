@@ -9,7 +9,7 @@ import { WidgetLibrary } from '../../WidgetLibrary';
 import { DashboardToolbar } from '../../DashboardToolbar';
 import { DashboardCanvas } from '../../DashboardCanvas';
 import { GettingStartedCard } from '../../dashboard/GettingStartedCard';
-import { AlertTriangle, X, GripVertical } from 'lucide-react';
+import { Warning, X, DotsSixVertical } from '@phosphor-icons/react';
 
 function DashboardInner({ setup, children }: { setup?: (dispatch: Function) => void; children?: React.ReactNode }) {
   const { state, dispatch } = useApp();
@@ -19,10 +19,10 @@ function DashboardInner({ setup, children }: { setup?: (dispatch: Function) => v
   }, []);
 
   return (
-    <div className="flex flex-col overflow-hidden bg-[#f9fafb]" style={{ width: 1440, height: 900 }}>
+    <div className="flex flex-col overflow-hidden bg-[color:var(--surface-page)]" style={{ width: 1440, height: 900 }}>
       <TopBar />
       <div className="flex flex-1 overflow-hidden">
-        <IconNav activeView="analytics" onNavigate={() => {}} />
+        <IconNav activeView="dashboards" onNavigate={() => {}} />
         <div className="flex flex-1 overflow-hidden">
           {state.sidebarView === 'navigation' && <Sidebar />}
           {state.sidebarView === 'widget-library' && <WidgetLibrary />}
@@ -54,22 +54,22 @@ function UnsavedChangesDialogStatic() {
     <div className="fixed inset-0 bg-black/30 flex items-center justify-center z-50">
       <div className="bg-white rounded-xl shadow-xl w-[420px] p-6">
         <div className="flex items-start gap-3 mb-4">
-          <div className="w-10 h-10 rounded-full bg-[#fef3c7] flex items-center justify-center">
-            <AlertTriangle size={20} className="text-[#d97706]" />
+          <div className="w-10 h-10 rounded-full bg-[#fef3c6] flex items-center justify-center">
+            <Warning size={20} className="text-[#e17100]" />
           </div>
           <div className="flex-1">
-            <h3 className="font-['Cabin',sans-serif] font-bold text-[16px] text-[#0a2333] mb-1">Unsaved Changes</h3>
-            <p className="font-['Cabin',sans-serif] text-[14px] text-[#62748e]">
+            <h3 className="font-bold text-[16px] text-[color:var(--text-primary)] mb-1">Unsaved Changes</h3>
+            <p className="text-[14px] text-[color:var(--text-tertiary)]">
               You have unsaved changes to your dashboard. Would you like to save before leaving?
             </p>
           </div>
-          <button className="w-6 h-6 rounded flex items-center justify-center hover:bg-gray-100">
-            <X size={16} className="text-[#62748e]" />
+          <button className="w-6 h-6 rounded flex items-center justify-center hover:bg-[color:var(--surface-hover)]">
+            <X size={16} className="text-[color:var(--text-tertiary)]" />
           </button>
         </div>
         <div className="flex justify-end gap-3 mt-6">
-          <button className="h-9 px-4 rounded-lg border border-[#d1d5dc] font-['Cabin',sans-serif] font-medium text-[14px] text-[#0a2333]">Discard</button>
-          <button className="h-9 px-4 rounded-lg bg-[#0a2333] font-['Cabin',sans-serif] font-medium text-[14px] text-white">Save & Continue</button>
+          <button className="h-9 px-4 rounded-lg border border-[color:var(--border-interactive)] font-medium text-[14px] text-[color:var(--text-primary)]">Discard</button>
+          <button className="h-9 px-4 rounded-lg bg-[#0a2333] font-medium text-[14px] text-white">Save & Continue</button>
         </div>
       </div>
     </div>
@@ -81,19 +81,19 @@ function DeleteConfirmDialogStatic() {
     <div className="fixed inset-0 bg-black/30 flex items-center justify-center z-50">
       <div className="bg-white rounded-xl shadow-xl w-[420px] p-6">
         <div className="flex items-start gap-3 mb-4">
-          <div className="w-10 h-10 rounded-full bg-[#fee2e2] flex items-center justify-center">
-            <AlertTriangle size={20} className="text-[#d4183d]" />
+          <div className="w-10 h-10 rounded-full bg-[#ffe2e2] flex items-center justify-center">
+            <Warning size={20} className="text-[#9f0712]" />
           </div>
           <div className="flex-1">
-            <h3 className="font-['Cabin',sans-serif] font-bold text-[16px] text-[#0a2333] mb-1">Delete Dashboard</h3>
-            <p className="font-['Cabin',sans-serif] text-[14px] text-[#62748e]">
+            <h3 className="font-bold text-[16px] text-[color:var(--text-primary)] mb-1">Delete Dashboard</h3>
+            <p className="text-[14px] text-[color:var(--text-tertiary)]">
               Are you sure you want to delete "Program Performance"? This action cannot be undone.
             </p>
           </div>
         </div>
         <div className="flex justify-end gap-3 mt-6">
-          <button className="h-9 px-4 rounded-lg border border-[#d1d5dc] font-['Cabin',sans-serif] font-medium text-[14px] text-[#0a2333]">Cancel</button>
-          <button className="h-9 px-4 rounded-lg bg-[#d4183d] font-['Cabin',sans-serif] font-medium text-[14px] text-white">Delete</button>
+          <button className="h-9 px-4 rounded-lg border border-[color:var(--border-interactive)] font-medium text-[14px] text-[color:var(--text-primary)]">Cancel</button>
+          <button className="h-9 px-4 rounded-lg bg-[#c10007] font-medium text-[14px] text-white">Delete</button>
         </div>
       </div>
     </div>
@@ -103,45 +103,45 @@ function DeleteConfirmDialogStatic() {
 function DragInProgressOverlay() {
   return (
     <div className="absolute inset-0 z-40 pointer-events-none p-6">
-      <div className="mb-4 flex items-center gap-2 text-[#62748e]">
-        <GripVertical size={14} />
-        <span className="font-['Cabin',sans-serif] text-[12px]">
+      <div className="mb-4 flex items-center gap-2 text-[color:var(--text-tertiary)]">
+        <DotsSixVertical size={14} />
+        <span className="text-[12px]">
           Drag widgets to reorder · Drag the corner triangle to resize
         </span>
       </div>
       <div className="grid grid-cols-4 gap-4">
         {/* Row 1: 3 KPIs + green placeholder */}
-        <div className="bg-white rounded-xl border border-[#e2e8f0] p-4 col-span-1">
+        <div className="bg-white rounded-xl border border-[color:var(--border-default)] p-4 col-span-1">
           <div className="flex items-center gap-2 mb-1">
-            <span className="font-['Cabin',sans-serif] text-[13px] text-[#62748e]">Eligible Members</span>
+            <span className="text-[14px] text-[color:var(--text-tertiary)]">Eligible Members</span>
           </div>
-          <span className="font-['Cabin',sans-serif] font-bold text-[28px] text-[#0a2333]">12,340</span>
+          <span className="font-bold text-[28px] text-[color:var(--text-primary)]">12,340</span>
         </div>
-        <div className="col-span-1 rounded-xl bg-[#d1fae5]/50 border-2 border-dashed border-[#34d399]" style={{ minHeight: 140 }} />
-        <div className="bg-white rounded-xl border border-[#e2e8f0] p-4 col-span-1">
+        <div className="col-span-1 rounded-xl bg-[color:var(--surface-drop)] border-2 border-dashed border-[color:var(--brand-accent)]" style={{ minHeight: 140 }} />
+        <div className="bg-white rounded-xl border border-[color:var(--border-default)] p-4 col-span-1">
           <div className="flex items-center gap-2 mb-1">
-            <span className="font-['Cabin',sans-serif] text-[13px] text-[#62748e]">Total Orders</span>
+            <span className="text-[14px] text-[color:var(--text-tertiary)]">Total Orders</span>
           </div>
-          <span className="font-['Cabin',sans-serif] font-bold text-[28px] text-[#0a2333]">1,850</span>
+          <span className="font-bold text-[28px] text-[color:var(--text-primary)]">1,850</span>
         </div>
-        <div className="bg-white rounded-xl border border-[#e2e8f0] p-4 col-span-1">
+        <div className="bg-white rounded-xl border border-[color:var(--border-default)] p-4 col-span-1">
           <div className="flex items-center gap-2 mb-1">
-            <span className="font-['Cabin',sans-serif] text-[13px] text-[#62748e]">GMV</span>
+            <span className="text-[14px] text-[color:var(--text-tertiary)]">GMV</span>
           </div>
-          <span className="font-['Cabin',sans-serif] font-bold text-[28px] text-[#0a2333]">£2.4M</span>
+          <span className="font-bold text-[28px] text-[color:var(--text-primary)]">£2.4M</span>
         </div>
       </div>
       {/* Floating dragged widget */}
       <div
-        className="absolute shadow-lg shadow-black/15 rounded-xl border border-[#e2e8f0] bg-white p-4 ring-2 ring-[#0a2333]/10"
+        className="absolute shadow-lg shadow-black/15 rounded-xl border border-[color:var(--border-default)] bg-white p-4 ring-2 ring-[color:var(--effect-focus-ring)]"
         style={{ width: 220, top: 80, left: 280, transform: 'rotate(-2deg)' }}
       >
         <div className="flex items-center gap-2 mb-1">
-          <GripVertical size={14} className="text-[#cad5e2]" />
-          <span className="font-['Cabin',sans-serif] text-[13px] text-[#62748e]">Active Members</span>
+          <DotsSixVertical size={14} className="text-[#cad5e2]" />
+          <span className="text-[14px] text-[color:var(--text-tertiary)]">Active Members</span>
         </div>
-        <span className="font-['Cabin',sans-serif] font-bold text-[28px] text-[#0a2333]">8,980</span>
-        <p className="font-['Cabin',sans-serif] text-[12px] text-[#62748e]">vs previous period</p>
+        <span className="font-bold text-[28px] text-[color:var(--text-primary)]">8,980</span>
+        <p className="text-[12px] text-[color:var(--text-tertiary)]">vs previous period</p>
       </div>
     </div>
   );
@@ -152,13 +152,13 @@ function ResizeHandleOverlay() {
     <div className="absolute inset-0 z-40 pointer-events-none p-6">
       <div className="grid grid-cols-4 gap-4">
         {/* One KPI card with visible resize handle */}
-        <div className="bg-white rounded-xl border border-[#e2e8f0] p-4 col-span-1 relative" style={{ height: 180 }}>
+        <div className="bg-white rounded-xl border border-[color:var(--border-default)] p-4 col-span-1 relative" style={{ height: 180 }}>
           <div className="flex items-center gap-2 mb-1">
-            <GripVertical size={14} className="text-[#cad5e2]" />
-            <span className="font-['Cabin',sans-serif] text-[13px] text-[#62748e]">Active Members</span>
+            <DotsSixVertical size={14} className="text-[#cad5e2]" />
+            <span className="text-[14px] text-[color:var(--text-tertiary)]">Active Members</span>
           </div>
-          <span className="font-['Cabin',sans-serif] font-bold text-[28px] text-[#0a2333]">8,980</span>
-          <p className="font-['Cabin',sans-serif] text-[12px] text-[#62748e]">vs previous period</p>
+          <span className="font-bold text-[28px] text-[color:var(--text-primary)]">8,980</span>
+          <p className="text-[12px] text-[color:var(--text-tertiary)]">vs previous period</p>
           {/* Resize handle triangle */}
           <div className="absolute bottom-0 right-0 w-6 h-6">
             <svg width="16" height="16" viewBox="0 0 6 6" fill="none" className="absolute bottom-[3px] right-[3px]">
@@ -166,21 +166,21 @@ function ResizeHandleOverlay() {
             </svg>
           </div>
           {/* Annotation arrow */}
-          <div className="absolute -bottom-8 right-2 font-['Cabin',sans-serif] text-[11px] text-[#d97706] font-semibold flex items-center gap-1">
+          <div className="absolute -bottom-8 right-2 text-[12px] text-[#973c00] font-semibold flex items-center gap-1">
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-              <path d="M6 2 L6 8 M3 5 L6 2 L9 5" stroke="#d97706" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M6 2 L6 8 M3 5 L6 2 L9 5" stroke="#e17100" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
             Drag to resize
           </div>
         </div>
         {/* Other cards at normal size for contrast */}
-        <div className="bg-white rounded-xl border border-[#e2e8f0] p-4 col-span-1 opacity-40">
-          <span className="font-['Cabin',sans-serif] text-[13px] text-[#62748e]">Total Orders</span>
-          <div className="font-['Cabin',sans-serif] font-bold text-[28px] text-[#0a2333] mt-1">1,850</div>
+        <div className="bg-white rounded-xl border border-[color:var(--border-default)] p-4 col-span-1 opacity-40">
+          <span className="text-[14px] text-[color:var(--text-tertiary)]">Total Orders</span>
+          <div className="font-bold text-[28px] text-[color:var(--text-primary)] mt-1">1,850</div>
         </div>
-        <div className="bg-white rounded-xl border border-[#e2e8f0] p-4 col-span-1 opacity-40">
-          <span className="font-['Cabin',sans-serif] text-[13px] text-[#62748e]">GMV</span>
-          <div className="font-['Cabin',sans-serif] font-bold text-[28px] text-[#0a2333] mt-1">£2.4M</div>
+        <div className="bg-white rounded-xl border border-[color:var(--border-default)] p-4 col-span-1 opacity-40">
+          <span className="text-[14px] text-[color:var(--text-tertiary)]">GMV</span>
+          <div className="font-bold text-[28px] text-[color:var(--text-primary)] mt-1">£2.4M</div>
         </div>
       </div>
     </div>

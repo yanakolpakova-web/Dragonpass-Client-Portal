@@ -24,18 +24,18 @@ interface TestScopeValue {
 
 const DEFAULT: TestScopeValue = { inTest: false, allows: () => true };
 
-// Analytics (`dashboard`) is where the test happens. Settings opens so its two
+// Analytics is where the test happens. Settings opens so its two
 // in-scope pages can be reached — Plan, because it is where PRO is explained,
 // and Export Management, because an export the participant starts has to have
 // somewhere to land.
 //
-// `analytics:new` and `analytics:edit:<id>` are deliberately absent: building
+// `dashboards:new` and `dashboards:edit:<id>` are deliberately absent: building
 // and editing dashboards is a module of its own, and the + and Edit are two of
 // the controls that have to stay visible but do nothing.
 const ALLOWED = new Set(['settings', 'settings:plan', 'settings:exports']);
 
 function allowsInTest(id: string) {
-  return id === 'dashboard' || id.startsWith('dashboard:') || ALLOWED.has(id);
+  return id === 'analytics' || id.startsWith('analytics:') || ALLOWED.has(id);
 }
 
 const TestScopeContext = createContext<TestScopeValue>(DEFAULT);

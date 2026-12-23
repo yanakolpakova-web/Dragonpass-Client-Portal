@@ -1,0 +1,40 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as SkeletonStories from './Skeleton.stories';
+
+<Meta of={SkeletonStories} />
+
+# TableSkeleton
+
+What a table shows while its rows are on the way.
+
+<Canvas of={SkeletonStories.Default} />
+
+## The columns are the point
+
+A table skeleton has to read as a **table**: the same number of cells in every
+row, lining up into columns, so the shape of what is coming is readable before
+the data lands.
+
+It was a flex row of randomly sized bars. That stayed hidden while a bug made
+every bar the same width, and showed the moment the widths started arriving —
+ragged, with no columns to see.
+
+A grid of `cols` equal tracks fixes the columns. The bar varies **inside** its
+own cell, so a row still reads as data rather than as a ruler.
+
+## Rules
+
+**Do**
+
+- match `cols` to the real table. A seven-column table that loads into a
+  four-column skeleton shifts the whole page when it lands
+- match `rows` to roughly a page of data
+
+**Don't**
+
+- randomise the widths per render. They come from a fixed list, so the skeleton
+  does not flicker into a different shape on re-render
+
+## Props
+
+<Controls />

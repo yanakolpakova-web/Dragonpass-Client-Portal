@@ -1,0 +1,546 @@
+/* The few things the Ant theme cannot express as tokens.
+ *
+ * Everything here must earn its place: a token first, this file only when Ant
+ * offers no token for it. Each rule says which decision it serves.
+ *
+ * It sits in the `antd` layer deliberately, so it keeps Ant's place in the
+ * cascade - above Tailwind's preflight, below Tailwind's utilities - instead of
+ * jumping over everything as an unlayered stylesheet would.
+ *
+ * It lives here, next to index.css and imported by it, rather than beside the
+ * theme in app/theme/. A CSS file imported from a .tsx is injected when that
+ * module evaluates, which can come before index.css is parsed - and then this
+ * file's own `@layer antd` block is the first mention of the layer, which fixes
+ * its order at the bottom and breaks every Ant control. */
+@layer antd {
+  /* D85 - a card given a height by its parent passes it through. Two panels on
+   * the entitlement detail page are flex columns that fill their row, and the
+   * body Ant puts between the card and its contents would otherwise stop at
+   * the content's own height, leaving the chart short of the card's bottom.
+   *
+   * Keyed on the card being asked to be a flex container, so a card nobody
+   * sized is untouched: the rule is the card getting out of the way of the
+   * layout it was given, not an opinion about what is inside it. */
+  .ant-card.flex > .ant-card-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* D80 - a card is a surface, not a text context. Ant's Card sets its own
+   * font-size and line-height (14/22), and a plain `div` card inherits the
+   * page's (16/24). Both are inherited as lengths, so the same table drawn in
+   * one and then the other differs by 86px over nine rows - which is what
+   * moving the hand-rolled cards onto `Card` would otherwise have done to
+   * every list in the product.
+   *
+   * The card takes neither side: it passes through whatever the page gives
+   * it, and the content keeps saying its own size, as it already does
+   * everywhere (`text-[13px]` on a cell, `text-[12px]` on a label).
+   *
+   * Doubled for the usual reason: Ant's own rule has the same specificity and
+   * is injected later in this layer. */
+  .ant-card.ant-card {
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  /* D20 - the chevron turns over when the menu is open. The prototype's own
+   * Select and DropdownButton already do this (`transition-transform` plus
+   * `rotate-180`); Ant leaves its arrow still, which reads as a static
+   * decoration rather than a control that is currently open.
+   *
+   * The arrow is `.ant-select-suffix` in Ant 6, not the `.ant-select-arrow`
+   * that older versions and most of the writing about this use.
+   *
+   * The class is doubled to outweigh Ant's own `transition` on the same
+   * element, which is written later in this layer and would otherwise drop
+   * `transform` and leave the turn instant. Ant's own two transitions are
+   * repeated so they are not lost. */
+  .ant-select .ant-select-suffix.ant-select-suffix {
+    transition: transform 0.2s ease, opacity 0.2s, color 0.2s;
+  }
+  .ant-select-open .ant-select-suffix {
+    transform: rotate(180deg);
+  }
+
+  /* D79 - the chevron carries no colour of its own, here as on every other
+   * trigger. Ant draws its arrow in colorTextQuaternary, which left Select's
+   * chevron a fixed slate-400 while DropdownButton's travelled with the label
+   * through rest, hover, press and open.
+   *
+   * The class is doubled for the same reason the rule above doubles it: Ant's
+   * own rule has the same specificity and is injected later in this layer, so
+   * equal weight loses on source order. */
+  .ant-select .ant-select-suffix.ant-select-suffix {
+    color: inherit;
+  }
+
+  /* D22 - the card keeps its border and loses the rule across its middle.
+   * Ant draws both from colorBorderSecondary, so this cannot be a token:
+   * clearing it took the card's own outline away too.
+   *
+   * The padding sets inner against outer. 16px from the card's edge to its
+   * contents, 4px between the title and what it names - so the title reads as
+   * belonging to the number under it rather than floating above it. Ant's own
+   * head height and body padding would put roughly equal space in both places,
+   * which is what made the title look detached.
+   *
+   * Classes doubled for the same reason as the chevron above: Ant's own rules
+   * match at equal weight and are written later in this layer. */
+  .ant-card .ant-card-head.ant-card-head {
+    border-bottom: none;
+    min-height: 0;
+    padding: 16px 16px 0;
+  }
+  /* Scoped to a body that follows a head. A card with no head - the three
+   * item cards in Settings - must keep the theme's own bodyPadding, or its
+   * contents would sit 4px from the top edge with nothing above them. */
+  .ant-card .ant-card-head + .ant-card-body.ant-card-body {
+    padding: 4px 16px 16px;
+  }
+
+  /* D25 - the sentence under a modal title is supporting text, not body. Ant
+   * gives the modal body colorText, so it came out the same navy as the title
+   * and read as a second heading.
+   *
+   * This is a default, not a rule: anything inside a modal that should be navy
+   * says so itself, the way every modal in the prototype already does. What is
+   * left to the default is the loose sentence, which is exactly the case this
+   * is for. */
+  .ant-modal .ant-modal-body.ant-modal-body {
+    color: var(--text-secondary);
+  }
+
+  /* A banner Alert closes with a rule in its own tone's border, the line a
+     boxed one wears all the way round (D184). It is a shadow, not a border:
+     every border property on a banner Alert computes to 0 here, inline or from
+     this file, with no rule matching it in the cascade - while outline on the
+     same element applies. Whatever zeroes them is Ant's own, and a 1px line is
+     not worth unpicking it. */
+  .ant-alert.ant-alert-banner.ant-alert-banner {
+    box-shadow: inset 0 -1px 0 var(--dp-banner-line);
+  }
+
+  /* D184 - the toast is as wide as its sentence, up to Ant's 384. Ant gives
+     every notification the full 384, which leaves `Copied` on a surface four
+     times its length. */
+  .ant-notification .ant-notification-notice.ant-notification-notice {
+    width: max-content;
+    max-width: min(384px, calc(100vw - 48px));
+    border: 1px solid transparent;
+  }
+  .ant-notification .ant-notification-notice-success.ant-notification-notice-success {
+    border-color: var(--status-success-border-default);
+  }
+  .ant-notification .ant-notification-notice-error.ant-notification-notice-error {
+    border-color: var(--status-error-border-default);
+  }
+  .ant-notification .ant-notification-notice-info.ant-notification-notice-info {
+    border-color: var(--status-info-border-default);
+  }
+  /* The cross goes to the corner. Ant insets it by the same 24px it keeps the
+     words clear of, so at the sentence's own width it touched the last one. */
+  .ant-notification .ant-notification-notice-close.ant-notification-notice-close {
+    inset-inline-end: 12px;
+  }
+  /* A 16px glyph beside a 21px line of text: down to the middle of it. */
+  .ant-notification .ant-notification-notice-icon.ant-notification-notice-icon {
+    margin-top: 2.5px;
+  }
+
+  /* D184 - the page numbers. Ant sets the digits in the item and the arrows
+     in a block, so a Phosphor glyph sits on the text baseline; the weight is
+     type.control for every page, not only the one you are on. */
+  .ant-pagination .ant-pagination-item.ant-pagination-item {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .ant-pagination .ant-pagination-item-link.ant-pagination-item-link.ant-pagination-item-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* A segment's label is a <label>, which comes out at the browser's own 16px
+     rather than inheriting the control's size, so the theme's fontSize never
+     reaches it. The size is the token, not a number repeated here. */
+  /* D49 - the text button's focus ring needs room. Every variant takes the
+     same 2px navy outline at a 1px offset (D20), which is right everywhere
+     except here: a text button carries no horizontal padding, so its box ends
+     at the glyphs and the ring comes out hugging the word. The colour and the
+     width stay as they are - only the gap grows, so it still reads as the
+     same ring.
+
+     Ant's own rule is `:where(...).ant-btn:not(:disabled):focus-visible`, which
+     scores (0,3,0) - the `:where()` counts for nothing but the two pseudo
+     classes do. A single class plus `:focus-visible` ties it and loses on
+     source order, which is why the class is doubled and `:not(:disabled)`
+     repeated here. */
+  /* D61 - the bordered destructive icon button keeps the NEUTRAL border and
+     carries the red in the glyph alone (Yana, 15 Dec, reversing D60). Four
+     bordered squares sit in one row - Share, Export, Edit, Delete - and a red
+     border made one of them a different kind of object at rest. The border is
+     the shape the row shares; the glyph is what this one does.
+
+     So the button is Ant's plain `default`, not `danger`: every border state
+     comes from the outlined tokens untouched, and only `color` is re-pointed
+     at the error scale, which the glyph follows as `currentColor`.
+
+     Doubled class and `:not(:disabled)` for specificity: Ant's own hover rule
+     is (0,3,0), and `:not(:disabled)` keeps the disabled grey winning. */
+  .ant-btn-variant-outlined.ant-btn-variant-outlined.icon-destructive:not(:disabled) {
+    color: var(--ant-color-error);
+  }
+  .ant-btn-variant-outlined.ant-btn-variant-outlined.icon-destructive:not(:disabled):hover {
+    color: var(--ant-color-error-hover);
+  }
+  .ant-btn-variant-outlined.ant-btn-variant-outlined.icon-destructive:not(:disabled):active {
+    color: var(--ant-color-error-active);
+  }
+
+  /* D65 - a pressed segment takes navy-800, the press colour every other
+     control uses. Ant hands `:hover` and `:active` the same `itemHoverColor`
+     and offers no token for the second, so the press is separated here.
+
+     Specificity: Ant's own rule is (0,5,0) once its three `:not()`s and
+     `:hover` are counted, hence the repeated class. */
+  .ant-segmented
+    .ant-segmented-item.ant-segmented-item:not(.ant-segmented-item-selected):not(.ant-segmented-item-disabled):active {
+    color: var(--ant-color-primary-active);
+  }
+
+  .ant-btn-variant-link.ant-btn-variant-link:not(:disabled):focus-visible {
+    outline-offset: 3px;
+  }
+
+  .ant-segmented .ant-segmented-item.ant-segmented-item {
+    font-size: var(--control-font-size);
+  }
+
+  /* D42, then D44 - there is ONE close button, and a dialog and a side panel
+     wear the same one (Yana, 14 Dec). It sits 16px from the top-right corner,
+     as it did in the prototype.
+
+     Neither offset is a token. Ant derives the dialog's from the heading-5
+     line box, its own padding and controlHeight, and our 36px control height
+     pulls the result to 9; the drawer's it does not place in a corner at all.
+     Those tokens are right where they are, so the corner is set here. */
+  .ant-modal .ant-modal-close.ant-modal-close,
+  .ant-drawer .ant-drawer-close.ant-drawer-close {
+    top: 16px;
+    inset-inline-end: 16px;
+    width: var(--control-height);
+    height: var(--control-height);
+    border-radius: var(--control-radius-sm);
+  }
+
+  /* The rest is the drawer catching up with the dialog. Ant builds the two
+     differently: the dialog's close is a 36px control pinned to the corner,
+     the drawer's a 24px glyph sitting in the header's flow, so it needs
+     taking out of that flow and given the dialog's hover.
+
+     Out of the flow it no longer pushes the title aside, so the header
+     reserves the width on its end - see its padding below. */
+  .ant-drawer .ant-drawer-close.ant-drawer-close {
+    position: absolute;
+    margin: 0;
+  }
+  .ant-drawer .ant-drawer-close.ant-drawer-close:hover {
+    background-color: var(--ant-color-bg-text-hover);
+  }
+  .ant-drawer .ant-drawer-close.ant-drawer-close:active {
+    background-color: var(--ant-color-bg-text-active);
+  }
+
+  /* D43 - the drawer lays out its own padding, as the sheets it replaces did:
+     20px on every side of the header, and nothing around the body, since each
+     drawer's content brings its own.
+
+     Neither is a Drawer token. Ant takes the header's from the global
+     `padding` and `paddingLG` and the body's from `paddingLG`, which every
+     other component reads too, so moving them in the theme would be a change
+     to the whole product for the sake of two panels. */
+  .ant-drawer .ant-drawer-header.ant-drawer-header {
+    position: relative;
+    /* 20 on three sides; on the end, 16 of corner + a 36px button + 8 of gap,
+       since the close button is out of the flow and no longer makes room for
+       itself (D44). */
+    padding: 20px 60px 20px 20px;
+  }
+  .ant-drawer .ant-drawer-body.ant-drawer-body {
+    padding: 0;
+  }
+}
+
+/* A step's title breaks between words, never inside one. Ant ships
+   `word-break: break-word` on it, so the moment a step is narrower than its
+   longest word the label splits mid-word — `Validating users` came out as
+   `Validati / ng users` (Yana, 18 Dec). `min-content` holds the box at least
+   as wide as its longest word, and the rail beside it gives up the space
+   instead, which is what the rail is for. */
+.dp-steps .ant-steps-item-title {
+  word-break: normal;
+  min-width: min-content;
+}
+
+/* The marker sits against the middle of the whole title, not against its
+   first line. Ant aligns the icon to the top of the section, which reads
+   fine while every label is one line and crooked the moment one wraps — the
+   case that started this (Yana, 18 Dec). */
+.dp-steps .ant-steps-item-wrapper {
+  align-items: center;
+}
+
+/* ---------------------------------------------------------------------------
+   A menu is at most eight rows and a bit, and then it scrolls (D106).
+
+   Ant leaves a dropdown as tall as its contents and only clips it against the
+   viewport, so the Orders status filter - twenty-three rows - opened 640px
+   tall and covered most of the table it was meant to filter. The height of a
+   menu should be a decision, not a function of how many rows the data happens
+   to have.
+
+   320px is 8 full rows of 36 - the control height, which is what a menu row
+   is - plus two thirds of a ninth and the menu's own 4px of padding. The cut
+   row is the point: a cap that landed on a row boundary would look like the
+   list ends there, with nothing to say it scrolls.
+
+   One rule, every menu. `.ant-dropdown-menu` covers DropdownButton and every
+   `Dropdown`; `.ant-select-dropdown` covers `Select`, whose own virtual list
+   Ant caps at its `listHeight` - `Select.tsx` passes MENU_LIST_HEIGHT so the
+   two agree. Keep --dp-menu-max-h and MENU_MAX_HEIGHT in step.
+   --------------------------------------------------------------------------- */
+:root {
+  --dp-menu-max-h: 320px;
+}
+
+.ant-dropdown-menu,
+.ant-select-dropdown .rc-virtual-list-holder {
+  max-height: var(--dp-menu-max-h);
+  overflow-y: auto;
+}
+
+/* D191 - the calendar. Ant draws the weekday names as day numbers, the days of
+   the next month in the disabled grey although they can be chosen, and the
+   field's glyph in that same grey although the field is live. */
+.ant-picker-dropdown .ant-picker-content.ant-picker-content th {
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+.ant-picker-dropdown .ant-picker-cell.ant-picker-cell:not(.ant-picker-cell-in-view, .ant-picker-cell-disabled) {
+  color: var(--text-tertiary);
+}
+.ant-picker .ant-picker-suffix.ant-picker-suffix,
+.ant-picker .ant-picker-clear.ant-picker-clear {
+  color: var(--icon-secondary);
+}
+.ant-picker .ant-picker-clear.ant-picker-clear:hover {
+  color: var(--icon-primary);
+}
+.ant-picker.ant-picker-disabled .ant-picker-suffix.ant-picker-suffix {
+  color: var(--icon-disabled);
+}
+
+/* D190 - a destructive row hovers like any other row. Ant fills it solid red
+   under the cursor, and a menu row never does that here: the surface moves,
+   the red stays in the words. */
+.ant-dropdown-menu .ant-dropdown-menu-item.ant-dropdown-menu-item-danger:hover,
+.ant-dropdown-menu .ant-dropdown-menu-item.ant-dropdown-menu-item-danger.ant-dropdown-menu-item-active {
+  color: var(--status-error-action-default);
+  background-color: var(--surface-hover);
+}
+
+/* D180 - the box sits on the label's first line. Ant centres it against the
+   whole label, which puts it between the lines as soon as a label wraps or
+   carries a second one. 2px is the box centred in a 22px line, so a one-line
+   label looks exactly as it did. */
+.ant-checkbox-wrapper.ant-checkbox-wrapper .ant-checkbox {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+/* D182, D183 - some but not all: a white bar on the same fill a ticked box
+   has, so the two differ by the glyph alone. Ant leaves the box white and puts
+   an 8px navy square in it, which reads as a radio button's dot. A switched-off
+   one keeps Ant's own disabled fill. */
+.ant-checkbox-wrapper.ant-checkbox-wrapper .ant-checkbox-indeterminate::after {
+  width: 10px;
+  height: 2px;
+  border-radius: 1px;
+}
+
+.ant-checkbox-wrapper.ant-checkbox-wrapper .ant-checkbox-indeterminate:not(.ant-checkbox-disabled) {
+  background-color: var(--primary-default);
+  border-color: var(--primary-default);
+}
+
+.ant-checkbox-wrapper.ant-checkbox-wrapper .ant-checkbox-indeterminate:not(.ant-checkbox-disabled)::after {
+  background-color: var(--surface-default);
+}
+
+.ant-checkbox-wrapper.ant-checkbox-wrapper:hover .ant-checkbox-indeterminate:not(.ant-checkbox-disabled) {
+  background-color: var(--primary-hover);
+  border-color: transparent;
+}
+
+/* A switched-off switch wears surface.disabled, on and off alike (D141).
+   Ant draws a disabled switch by putting 65% opacity over its live colours,
+   so an off one stayed slate-400 and an on one stayed navy - the only thing
+   saying "you cannot touch this" was a wash. A disabled checkbox goes
+   slate-100 and the tick goes grey, and a switch beside it should say the
+   same thing the same way. Opacity back to 1, because a flat fill does not
+   need to be faded to look inert. */
+.ant-switch.ant-switch-disabled,
+.ant-switch.ant-switch-disabled.ant-switch-checked {
+  opacity: 1;
+  background: var(--surface-disabled);
+}
+
+.ant-switch.ant-switch-disabled .ant-switch-handle::before {
+  background: var(--surface-default);
+  box-shadow: 0 0 0 1px var(--border-default);
+}
+
+/* The file drop area (D145). Ant's Dragger brings the file picker, the drag
+   handling and the accept filter; what it does not bring is our line. The
+   border goes default -> interactive under the cursor and pressed while
+   something is over it, which is the gradation the hand-rolled zone drew. */
+.ant-upload-wrapper .ant-upload-drag {
+  background: var(--surface-page);
+  border: 2px dashed var(--border-default);
+  border-radius: var(--dp-radius-lg);
+  transition: border-color 0.15s;
+}
+
+.ant-upload-wrapper .ant-upload-drag:not(.ant-upload-disabled):hover {
+  border-color: var(--border-interactive);
+}
+
+.ant-upload-wrapper .ant-upload-drag.ant-upload-drag-hover {
+  border-color: var(--border-pressed);
+}
+
+.ant-upload-wrapper .ant-upload-drag .ant-upload-btn {
+  padding: 40px 24px;
+}
+
+@layer antd {
+/* D193 - a table's header is `type.tableHeader`, which is a caption's size with
+   a weight, capitals and tracking of its own, and Ant has a token for none of
+   it. One line always: a column is never narrower than its own name. */
+.dp-table .ant-table-thead > tr > th.ant-table-cell.ant-table-cell {
+  padding-block: 15px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.dp-table .ant-table-small .ant-table-thead > tr > th.ant-table-cell.ant-table-cell {
+  padding-block: 10px;
+}
+
+/* The gap between two columns is part of the column's width (D110), so a cell
+   carries none of its own (the theme's cellPaddingInline): 16px at either end
+   of the row, and on both sides of a pinned cell's divider (D109). */
+.dp-table .ant-table-cell.ant-table-cell {
+  line-height: 1.5;
+}
+
+.dp-table .ant-table-cell.ant-table-cell.ant-table-cell:first-child,
+.dp-table .ant-table-cell.ant-table-cell.ant-table-cell-fix-start,
+.dp-table .ant-table-cell-fix-start + .ant-table-cell.ant-table-cell.ant-table-cell {
+  padding-inline-start: 16px;
+}
+
+.dp-table .ant-table-cell.ant-table-cell.ant-table-cell:last-child,
+.dp-table .ant-table-cell.ant-table-cell.ant-table-cell-fix-start {
+  padding-inline-end: 16px;
+}
+
+/* 16px after the divider as well, 1px of which is the divider. */
+.dp-table .ant-table-cell.ant-table-cell.ant-table-cell-fix-end {
+  padding-inline-start: 17px;
+}
+
+/* A lone chevron sits 16px from the edge, whatever the cell is wide. */
+.dp-table .ant-table-cell-fix-end > svg {
+  margin-inline-start: auto;
+}
+
+/* The least a row is: a 24px line, 14px above and below it, and the rule. */
+.dp-table .ant-table:not(.ant-table-small) .ant-table-row > .ant-table-cell {
+  height: 53px;
+}
+
+/* D187 - a pinned column is told apart by a divider, and only while there is
+   something under it. Ant draws a shadow there instead, on the cell and on the
+   container's edges. */
+.dp-table .ant-table-cell-fix.ant-table-cell-fix::after,
+.dp-table .ant-table-container.ant-table-container::before,
+.dp-table .ant-table-container.ant-table-container::after {
+  display: none;
+}
+
+.dp-table-overflowing .ant-table-cell-fix-start {
+  box-shadow: inset -1px 0 0 var(--border-default);
+}
+
+.dp-table-overflowing .ant-table-cell-fix-end {
+  box-shadow: inset 1px 0 0 var(--border-default);
+}
+
+/* The surface's own edge closes the list, unless a footer comes after it. */
+.dp-table .ant-table-container:last-child .ant-table-tbody > .ant-table-row:last-child > .ant-table-cell.ant-table-cell,
+.dp-table .ant-table-container .ant-table-placeholder > .ant-table-cell.ant-table-cell {
+  border-bottom: 0;
+}
+
+/* Keyboard focus, drawn on the cells: a pinned one would cover an outline on
+   the row. */
+.dp-table .ant-table-row:focus-visible {
+  outline: none;
+}
+
+.dp-table .ant-table-row:focus-visible > .ant-table-cell {
+  box-shadow: inset 0 2px 0 var(--border-pressed), inset 0 -2px 0 var(--border-pressed);
+}
+
+.dp-table .ant-table-row:focus-visible > .ant-table-cell:first-child {
+  box-shadow: inset 0 2px 0 var(--border-pressed), inset 0 -2px 0 var(--border-pressed), inset 2px 0 0 var(--border-pressed);
+}
+
+.dp-table .ant-table-row:focus-visible > .ant-table-cell:last-child {
+  box-shadow: inset 0 2px 0 var(--border-pressed), inset 0 -2px 0 var(--border-pressed), inset -2px 0 0 var(--border-pressed);
+}
+
+/* Ant greys "nothing here" as if it were switched off. It is read, so it is
+   text (D167). */
+.dp-table .ant-table-tbody > tr.ant-table-placeholder.ant-table-placeholder {
+  color: var(--text-tertiary);
+}
+
+/* Ant makes the message as wide as the surface, so padding at the sides would
+   push the table past it and set it scrolling. */
+.dp-table .ant-table-placeholder > .ant-table-cell.ant-table-cell.ant-table-cell.ant-table-cell {
+  padding: 48px 0;
+}
+
+.dp-table .ant-table-footer.ant-table-footer {
+  padding: 12px 16px;
+}
+
+/* A table inside a card: the card is the surface. */
+.dp-table-bare .ant-table.ant-table,
+.dp-table-bare .ant-table-thead > tr > th.ant-table-cell.ant-table-cell {
+  background: transparent;
+}
+
+.dp-table-bare .ant-table-cell.ant-table-cell.ant-table-cell.ant-table-cell {
+  padding-inline: 12px;
+}
+}

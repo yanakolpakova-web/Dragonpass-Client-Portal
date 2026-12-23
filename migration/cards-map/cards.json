@@ -1,0 +1,436 @@
+{
+  "analytics": [
+    {
+      "kind": "handrolled",
+      "x": 240,
+      "y": 264,
+      "w": 381,
+      "h": 133,
+      "text": "Eligible Members"
+    },
+    {
+      "kind": "handrolled",
+      "x": 637,
+      "y": 264,
+      "w": 381,
+      "h": 133,
+      "text": "Active Members"
+    },
+    {
+      "kind": "handrolled",
+      "x": 1035,
+      "y": 264,
+      "w": 381,
+      "h": 133,
+      "text": "Engagement Rate"
+    },
+    {
+      "kind": "handrolled",
+      "x": 240,
+      "y": 413,
+      "w": 381,
+      "h": 115,
+      "text": "GMV"
+    },
+    {
+      "kind": "handrolled",
+      "x": 637,
+      "y": 413,
+      "w": 381,
+      "h": 115,
+      "text": "Total Orders"
+    },
+    {
+      "kind": "handrolled",
+      "x": 1035,
+      "y": 413,
+      "w": 381,
+      "h": 115,
+      "text": "Entitlement Utilization"
+    },
+    {
+      "kind": "handrolled",
+      "x": 240,
+      "y": 543,
+      "w": 1176,
+      "h": 582,
+      "text": "Monthly Activity Summary"
+    }
+  ],
+  "orders": [
+    {
+      "kind": "handrolled",
+      "x": 240,
+      "y": 215,
+      "w": 1176,
+      "h": 571,
+      "text": "ORDER REF"
+    }
+  ],
+  "benefits-usage": [
+    {
+      "kind": "card-click",
+      "x": 240,
+      "y": 223,
+      "w": 1176,
+      "h": 114,
+      "text": "All Entitlements"
+    },
+    {
+      "kind": "card-click",
+      "x": 240,
+      "y": 369,
+      "w": 381,
+      "h": 178,
+      "text": "Airport Lounge"
+    },
+    {
+      "kind": "card-click",
+      "x": 637,
+      "y": 369,
+      "w": 381,
+      "h": 178,
+      "text": "Airport Fast Track"
+    },
+    {
+      "kind": "card-click",
+      "x": 1035,
+      "y": 369,
+      "w": 381,
+      "h": 178,
+      "text": "Swappable Entitlement"
+    },
+    {
+      "kind": "card-click",
+      "x": 240,
+      "y": 563,
+      "w": 381,
+      "h": 178,
+      "text": "Airport Transfer"
+    },
+    {
+      "kind": "card-click",
+      "x": 637,
+      "y": 563,
+      "w": 381,
+      "h": 178,
+      "text": "Flights"
+    },
+    {
+      "kind": "card-click",
+      "x": 1035,
+      "y": 563,
+      "w": 381,
+      "h": 178,
+      "text": "eSIMs"
+    },
+    {
+      "kind": "card",
+      "x": 240,
+      "y": 757,
+      "w": 381,
+      "h": 178,
+      "text": "Hotels"
+    },
+    {
+      "kind": "card",
+      "x": 637,
+      "y": 757,
+      "w": 381,
+      "h": 178,
+      "text": "Airport Dining"
+    },
+    {
+      "kind": "card",
+      "x": 1035,
+      "y": 757,
+      "w": 381,
+      "h": 178,
+      "text": "Health & Wellness"
+    }
+  ],
+  "entitlement-detail": [
+    {
+      "kind": "card",
+      "x": 240,
+      "y": 206,
+      "w": 282,
+      "h": 85,
+      "text": "Allocation"
+    },
+    {
+      "kind": "card",
+      "x": 538,
+      "y": 206,
+      "w": 282,
+      "h": 85,
+      "text": "Used"
+    },
+    {
+      "kind": "card",
+      "x": 836,
+      "y": 206,
+      "w": 282,
+      "h": 85,
+      "text": "Remaining"
+    },
+    {
+      "kind": "card",
+      "x": 1134,
+      "y": 206,
+      "w": 282,
+      "h": 85,
+      "text": "Usage Rate"
+    },
+    {
+      "kind": "card",
+      "x": 240,
+      "y": 354,
+      "w": 580,
+      "h": 448,
+      "text": "Alert at"
+    },
+    {
+      "kind": "card",
+      "x": 836,
+      "y": 354,
+      "w": 580,
+      "h": 448,
+      "text": "Last 7 Days"
+    }
+  ],
+  "settings-general": [
+    {
+      "kind": "card",
+      "x": 240,
+      "y": 157,
+      "w": 1176,
+      "h": 374,
+      "text": "Organization Name"
+    }
+  ],
+  "settings-plan": [
+    {
+      "kind": "card",
+      "x": 240,
+      "y": 157,
+      "w": 1176,
+      "h": 193,
+      "text": "Current plan"
+    }
+  ],
+  "settings-team": [
+    {
+      "kind": "card",
+      "x": 240,
+      "y": 157,
+      "w": 381,
+      "h": 107,
+      "text": "Team members"
+    },
+    {
+      "kind": "card",
+      "x": 637,
+      "y": 157,
+      "w": 381,
+      "h": 107,
+      "text": "Admins"
+    },
+    {
+      "kind": "card",
+      "x": 1035,
+      "y": 157,
+      "w": 381,
+      "h": 107,
+      "text": "Invite rights"
+    },
+    {
+      "kind": "handrolled",
+      "x": 240,
+      "y": 336,
+      "w": 1176,
+      "h": 497,
+      "text": "MEMBER"
+    }
+  ],
+  "settings-roles": [
+    {
+      "kind": "handrolled",
+      "x": 240,
+      "y": 205,
+      "w": 1176,
+      "h": 226,
+      "text": "ROLE"
+    }
+  ],
+  "settings-channels": [
+    {
+      "kind": "card",
+      "x": 240,
+      "y": 157,
+      "w": 580,
+      "h": 88,
+      "text": "Dragonpass App"
+    },
+    {
+      "kind": "card",
+      "x": 836,
+      "y": 157,
+      "w": 580,
+      "h": 88,
+      "text": "H5"
+    },
+    {
+      "kind": "card",
+      "x": 240,
+      "y": 261,
+      "w": 580,
+      "h": 88,
+      "text": "Generic API"
+    },
+    {
+      "kind": "card",
+      "x": 836,
+      "y": 261,
+      "w": 580,
+      "h": 88,
+      "text": "Eleva Beyond"
+    }
+  ],
+  "settings-modules": [
+    {
+      "kind": "card",
+      "x": 240,
+      "y": 157,
+      "w": 381,
+      "h": 70,
+      "text": "Flights"
+    },
+    {
+      "kind": "card",
+      "x": 637,
+      "y": 157,
+      "w": 381,
+      "h": 70,
+      "text": "Hotels"
+    },
+    {
+      "kind": "card",
+      "x": 1035,
+      "y": 157,
+      "w": 381,
+      "h": 70,
+      "text": "Airport Lounge"
+    },
+    {
+      "kind": "card",
+      "x": 240,
+      "y": 243,
+      "w": 381,
+      "h": 70,
+      "text": "Airport Transfer"
+    },
+    {
+      "kind": "card",
+      "x": 637,
+      "y": 243,
+      "w": 381,
+      "h": 70,
+      "text": "Airport Dining"
+    },
+    {
+      "kind": "card",
+      "x": 1035,
+      "y": 243,
+      "w": 381,
+      "h": 70,
+      "text": "Airport Fast Track"
+    },
+    {
+      "kind": "card",
+      "x": 240,
+      "y": 329,
+      "w": 381,
+      "h": 70,
+      "text": "eSIMs"
+    },
+    {
+      "kind": "card",
+      "x": 637,
+      "y": 329,
+      "w": 381,
+      "h": 70,
+      "text": "Tickets"
+    },
+    {
+      "kind": "card",
+      "x": 1035,
+      "y": 329,
+      "w": 381,
+      "h": 70,
+      "text": "Health & Wellness"
+    }
+  ],
+  "settings-developers": [
+    {
+      "kind": "card",
+      "x": 240,
+      "y": 173,
+      "w": 1176,
+      "h": 86,
+      "text": "API Documentation"
+    },
+    {
+      "kind": "handrolled",
+      "x": 240,
+      "y": 353,
+      "w": 1176,
+      "h": 129,
+      "text": "NAME"
+    }
+  ],
+  "settings-exports": [
+    {
+      "kind": "handrolled",
+      "x": 240,
+      "y": 205,
+      "w": 1176,
+      "h": 418,
+      "text": "TASK NAME"
+    }
+  ],
+  "test-mode": [
+    {
+      "kind": "card",
+      "x": 240,
+      "y": 197,
+      "w": 1176,
+      "h": 408,
+      "text": "Getting Started with Dragonpass API"
+    },
+    {
+      "kind": "handrolled",
+      "x": 240,
+      "y": 754,
+      "w": 381,
+      "h": 133,
+      "text": "Eligible Members"
+    },
+    {
+      "kind": "handrolled",
+      "x": 637,
+      "y": 754,
+      "w": 381,
+      "h": 133,
+      "text": "Active Members"
+    },
+    {
+      "kind": "handrolled",
+      "x": 1035,
+      "y": 754,
+      "w": 381,
+      "h": 133,
+      "text": "Engagement Rate"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as OtpStories from './OtpInput.stories';
+
+<Meta of={OtpStories} />
+
+# OtpInput
+
+A one-time code, one box per character.
+
+<Canvas of={OtpStories.Default} />
+
+Six boxes, the length of the code the product sends; `length` changes it where
+some other system sends a different one. Each box is 36px tall — the height
+every control in the product is — on the same border, with the same radius.
+
+Paste fills every box at once and the caret lands wherever it has to. That is
+Ant's behaviour and we keep it: a code is almost always pasted, rarely typed.
+
+## It is not a password
+
+There is no eye. A code is read off another screen and typed once, so there is
+nothing to hide, and a field that hides what it is being given would only make
+it harder to check against the message it came from.
+
+## States
+
+<Canvas of={OtpStories.States} />
+
+The helper line is the whole point here: a code is either accepted or it is
+not, and the field has no other way of saying which. `error` turns the boxes
+red as well, because the code has to be typed again.
+
+## Rules
+
+**Do**
+
+- say where the code came from in the helper — "Sent to the address on the
+  account" saves the user going to look
+- use `onComplete` to check the code as the last box is filled, rather than
+  making them press a button that can only do one thing
+
+**Don't**
+
+- use it for anything that is not a short code. A field the user composes is
+  an `Input`
+
+<Controls of={OtpStories.Playground} />

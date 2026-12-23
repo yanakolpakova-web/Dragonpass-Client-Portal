@@ -3,7 +3,6 @@ import { TopBar } from '../TopBar';
 import { IconNav } from '../IconNav';
 import { TestModeBanner } from './TestModeBanner';
 import { AppTrialBanner } from '../paid/AppTrialBanner';
-import { Toast } from '../Toast';
 
 interface PageShellProps {
   activeView: string;
@@ -13,7 +12,7 @@ interface PageShellProps {
 
 export function PageShell({ activeView, onNavigate, children }: PageShellProps) {
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden bg-[#f9fafb]">
+    <div className="flex flex-col h-screen w-screen overflow-hidden bg-[color:var(--surface-page)]">
       <TopBar />
       <TestModeBanner />
       {/* Tenant scope: full window width, under the top bar and above the rail.
@@ -28,7 +27,6 @@ export function PageShell({ activeView, onNavigate, children }: PageShellProps) 
           </div>
         </main>
       </div>
-      <Toast />
     </div>
   );
 }

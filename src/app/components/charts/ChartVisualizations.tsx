@@ -13,6 +13,7 @@ import {
   transactionRevenueSeries,
 } from '../../timeSeries';
 import { ALL_WIDGETS } from '../../data';
+import { BODY_STRONG } from '../shared/typeStyles';
 
 /** The dashboard-wide range and grain every time-based chart is built from. */
 function useDateRange() {
@@ -35,8 +36,8 @@ export function OrderBreakdownChart() {
       data={orderBreakdownSeries(range, grain)}
       xKey="label"
       bars={[
-        { dataKey: 'entitlement', name: 'Entitlement Orders', fill: CHART_COLORS.teal, stackId: 'a' },
-        { dataKey: 'purchased', name: 'Purchased Orders', fill: CHART_COLORS.navy, stackId: 'a' },
+        { dataKey: 'entitlement', name: 'Entitlement Orders', fill: CHART_COLORS.series2, stackId: 'a' },
+        { dataKey: 'purchased', name: 'Purchased Orders', fill: CHART_COLORS.series1, stackId: 'a' },
       ]}
     />
   );
@@ -51,9 +52,9 @@ export function ProgramReachChart() {
       data={programReachSeries(range, grain)}
       xKey="label"
       lines={[
-        { dataKey: 'eligible', name: 'Eligible', stroke: CHART_COLORS.gray },
-        { dataKey: 'active', name: 'Active', stroke: CHART_COLORS.navy },
-        { dataKey: 'new', name: 'New', stroke: CHART_COLORS.teal },
+        { dataKey: 'eligible', name: 'Eligible', stroke: CHART_COLORS.baseline },
+        { dataKey: 'active', name: 'Active', stroke: CHART_COLORS.series1 },
+        { dataKey: 'new', name: 'New', stroke: CHART_COLORS.series2 },
       ]}
     />
   );
@@ -70,8 +71,8 @@ export function UserActivityChart() {
       barSize={16}
       barGap={4}
       bars={[
-        { dataKey: 'newUsers', name: 'New Members', fill: CHART_COLORS.teal },
-        { dataKey: 'activeUsers', name: 'Active Members', fill: CHART_COLORS.navy },
+        { dataKey: 'newUsers', name: 'New Members', fill: CHART_COLORS.series2 },
+        { dataKey: 'activeUsers', name: 'Active Members', fill: CHART_COLORS.series1 },
       ]}
     />
   );
@@ -80,10 +81,10 @@ export function UserActivityChart() {
 // ── User Engagement Funnel ───────────────────────────────
 // Each stage steps clearly lighter, so neighbouring bands stay apart.
 const funnelData = [
-  { name: 'Eligible Users', value: 100, fill: CHART_COLORS.navy },
-  { name: 'Active Users', value: 42, fill: CHART_COLORS.deepTeal },
-  { name: 'With Orders', value: 28, fill: CHART_COLORS.teal },
-  { name: 'Repeat Users', value: 15, fill: CHART_COLORS.tealLight },
+  { name: 'Eligible Users', value: 100, fill: CHART_COLORS.series1 },
+  { name: 'Active Users', value: 42, fill: CHART_COLORS.series4 },
+  { name: 'With Orders', value: 28, fill: CHART_COLORS.series2 },
+  { name: 'Repeat Users', value: 15, fill: CHART_COLORS.series3 },
 ];
 
 export function EngagementFunnelChart() {
@@ -93,8 +94,8 @@ export function EngagementFunnelChart() {
         <ResponsiveContainer width="100%" height="100%">
           <FunnelChart>
             <Tooltip {...TOOLTIP_STYLE} />
-            <Funnel dataKey="value" data={funnelData} isAnimationActive>
-              <LabelList position="right" fill="#62748e" stroke="none" style={{ fontFamily: "'Cabin', sans-serif", fontSize: 11 }} />
+            <Funnel dataKey="value" data={funnelData} stroke="var(--surface-default)" isAnimationActive>
+              <LabelList position="right" fill={CHART_COLORS.axis} stroke="none" style={{ fontSize: 12 }} />
             </Funnel>
           </FunnelChart>
         </ResponsiveContainer>
@@ -104,8 +105,8 @@ export function EngagementFunnelChart() {
         {funnelData.map(d => (
           <div key={d.name} className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: d.fill }} />
-            <span className="font-['Cabin',sans-serif] font-bold text-[13px] text-[#0a2333]">{d.value}%</span>
-            <span className="font-['Cabin',sans-serif] text-[12px] text-[#62748e]">{d.name}</span>
+            <span className={BODY_STRONG}>{d.value}%</span>
+            <span className="text-[12px] text-[color:var(--text-tertiary)]">{d.name}</span>
           </div>
         ))}
       </div>
@@ -131,8 +132,8 @@ export function BudgetVsActualChart() {
       barSize={20}
       barGap={4}
       bars={[
-        { dataKey: 'forecast', name: 'Forecast', fill: CHART_COLORS.tealLight },
-        { dataKey: 'actual', name: 'Actual', fill: CHART_COLORS.navy },
+        { dataKey: 'forecast', name: 'Forecast', fill: CHART_COLORS.series3 },
+        { dataKey: 'actual', name: 'Actual', fill: CHART_COLORS.series1 },
       ]}
       yFormatter={v => `$${(v / 1000).toFixed(1)}k`}
       valueFormatter={v => `$${v.toLocaleString()}`}
@@ -142,10 +143,10 @@ export function BudgetVsActualChart() {
 
 // ── Channel Distribution (Donut) ─────────────────────────
 const channelData = [
-  { name: 'WhatsApp', value: 45, color: CHART_COLORS.navy },
-  { name: 'Phone', value: 25, color: CHART_COLORS.teal },
-  { name: 'Email', value: 20, color: CHART_COLORS.tealLight },
-  { name: 'Chat', value: 10, color: '#3b82f6' },
+  { name: 'WhatsApp', value: 45, color: CHART_COLORS.series1 },
+  { name: 'Phone', value: 25, color: CHART_COLORS.series2 },
+  { name: 'Email', value: 20, color: CHART_COLORS.series3 },
+  { name: 'Chat', value: 10, color: CHART_COLORS.series4 },
 ];
 
 export function ChannelDistributionChart() {
@@ -165,14 +166,14 @@ export function OrdersGMVChart() {
   return (
     <ResponsiveContainer width="100%" height={200}>
       <ComposedChart data={categoryData}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
+        <CartesianGrid strokeDasharray="3 3" stroke={CHART_COLORS.grid} vertical={false} />
         <XAxis dataKey="category" tick={CHART_FONT} axisLine={false} tickLine={false} />
         <YAxis yAxisId="left" tick={CHART_FONT} axisLine={false} tickLine={false} />
         <YAxis yAxisId="right" orientation="right" tick={CHART_FONT} axisLine={false} tickLine={false} tickFormatter={v => `$${(v / 1000).toFixed(0)}k`} />
         <Tooltip {...TOOLTIP_STYLE} />
         <Legend {...LEGEND_STYLE} />
-        <Bar yAxisId="left" dataKey="orders" name="Orders" fill={CHART_COLORS.navy} radius={[4, 4, 0, 0]} barSize={32} />
-        <Line yAxisId="right" type="monotone" dataKey="gmv" name="GMV" stroke={CHART_COLORS.teal} strokeWidth={2} dot={{ r: 4, fill: '#fff', stroke: CHART_COLORS.teal, strokeWidth: 2 }} />
+        <Bar yAxisId="left" dataKey="orders" name="Orders" fill={CHART_COLORS.series1} radius={[4, 4, 0, 0]} barSize={32} />
+        <Line yAxisId="right" type="monotone" dataKey="gmv" name="GMV" stroke={CHART_COLORS.series2} strokeWidth={2} dot={{ r: 4, fill: 'var(--surface-default)', stroke: CHART_COLORS.series2, strokeWidth: 2 }} />
       </ComposedChart>
     </ResponsiveContainer>
   );
@@ -180,13 +181,13 @@ export function OrdersGMVChart() {
 
 // ── Entitlement Utilization (Horizontal Bars) ────────────
 const utilizationData = [
-  { name: 'Fitness', value: 7.7, color: CHART_COLORS.teal },
-  { name: 'Esim', value: 0, color: CHART_COLORS.teal },
-  { name: 'Hotel', value: 0, color: CHART_COLORS.teal },
-  { name: 'Limo', value: 0, color: CHART_COLORS.teal },
-  { name: 'Local Offer', value: 0, color: CHART_COLORS.teal },
-  { name: 'Lounge', value: 0, color: CHART_COLORS.teal },
-  { name: 'Unknown', value: 0, color: CHART_COLORS.teal },
+  { name: 'Fitness', value: 7.7, color: CHART_COLORS.series2 },
+  { name: 'Esim', value: 0, color: CHART_COLORS.series2 },
+  { name: 'Hotel', value: 0, color: CHART_COLORS.series2 },
+  { name: 'Limo', value: 0, color: CHART_COLORS.series2 },
+  { name: 'Local Offer', value: 0, color: CHART_COLORS.series2 },
+  { name: 'Lounge', value: 0, color: CHART_COLORS.series2 },
+  { name: 'Unknown', value: 0, color: CHART_COLORS.series2 },
 ];
 
 export function EntitlementUtilizationChart() {
@@ -199,8 +200,8 @@ export function EntitlementValueChart() {
   const total = 2700;
   const pct = ((used / total) * 100).toFixed(1);
   const gaugeData = [
-    { name: 'Used', value: used, color: CHART_COLORS.teal },
-    { name: 'Remaining', value: total - used, color: '#f1f5f9' },
+    { name: 'Used', value: used, color: CHART_COLORS.series2 },
+    { name: 'Remaining', value: total - used, color: CHART_COLORS.rest },
   ];
 
   return (
@@ -210,7 +211,7 @@ export function EntitlementValueChart() {
       outerRadius={72}
       showLegend={false}
       centerLabel={
-        <span className="font-['Cabin',sans-serif] font-bold text-[28px] text-[#34d399]">{pct}%</span>
+        <span className="font-bold text-[28px] text-[color:var(--brand-accent)]">{pct}%</span>
       }
     />
   );
@@ -243,7 +244,7 @@ export function DailyActiveUsersChart() {
     <SimpleLineChart
       data={data}
       xKey="label"
-      lines={[{ dataKey: 'value', name: 'DAU', color: CHART_COLORS.navy }]}
+      lines={[{ dataKey: 'value', name: 'DAU', stroke: CHART_COLORS.series1 }]}
       showLegend
     />
   );
@@ -259,8 +260,8 @@ export function TransactionRevenueChart() {
       data={transactionRevenueSeries(range, grain)}
       xKey="label"
       bars={[
-        { dataKey: 'entitlement', name: 'Entitlement Redemptions', fill: CHART_COLORS.teal, stackId: 'revenue' },
-        { dataKey: 'purchased', name: 'Purchased Orders', fill: CHART_COLORS.navy, stackId: 'revenue' },
+        { dataKey: 'entitlement', name: 'Entitlement Redemptions', fill: CHART_COLORS.series2, stackId: 'revenue' },
+        { dataKey: 'purchased', name: 'Purchased Orders', fill: CHART_COLORS.series1, stackId: 'revenue' },
       ]}
       height={260}
       yFormatter={money}
@@ -315,18 +316,18 @@ const ORIGIN_CITIES = [
 ];
 
 const CATEGORY_MIX = [
-  { name: 'Airport Lounge', orders: 1240, spend: 486_000, color: CHART_COLORS.navy },
-  { name: 'Airport Transfer', orders: 860, spend: 312_400, color: CHART_COLORS.deepTeal },
-  { name: 'Fast Track', orders: 540, spend: 168_900, color: CHART_COLORS.teal },
-  { name: 'Dining', orders: 410, spend: 96_200, color: CHART_COLORS.mint },
-  { name: 'eSIM', orders: 280, spend: 42_800, color: CHART_COLORS.tealLight },
+  { name: 'Airport Lounge', orders: 1240, spend: 486_000, color: CHART_COLORS.series1 },
+  { name: 'Airport Transfer', orders: 860, spend: 312_400, color: CHART_COLORS.series4 },
+  { name: 'Fast Track', orders: 540, spend: 168_900, color: CHART_COLORS.series2 },
+  { name: 'Dining', orders: 410, spend: 96_200, color: CHART_COLORS.series5 },
+  { name: 'eSIM', orders: 280, spend: 42_800, color: CHART_COLORS.series3 },
 ];
 
 export function TopDestinationsChart() {
   const max = Math.max(...TOP_DESTINATIONS.map(d => d.value));
   return (
     <HorizontalBars
-      data={TOP_DESTINATIONS.map(d => ({ ...d, color: CHART_COLORS.teal }))}
+      data={TOP_DESTINATIONS.map(d => ({ ...d, color: CHART_COLORS.series2 }))}
       max={max}
       format={money}
       valueWidth={64}
@@ -338,7 +339,7 @@ export function TopSuppliersChart() {
   const max = Math.max(...TOP_SUPPLIERS.map(d => d.value));
   return (
     <HorizontalBars
-      data={TOP_SUPPLIERS.map(d => ({ name: d.name, value: d.value, color: CHART_COLORS.teal }))}
+      data={TOP_SUPPLIERS.map(d => ({ name: d.name, value: d.value, color: CHART_COLORS.series2 }))}
       max={max}
       format={money}
       labelWidth={150}
@@ -351,7 +352,7 @@ export function OriginCitiesChart() {
   const max = Math.max(...ORIGIN_CITIES.map(d => d.value));
   return (
     <HorizontalBars
-      data={ORIGIN_CITIES.map(d => ({ ...d, color: CHART_COLORS.teal }))}
+      data={ORIGIN_CITIES.map(d => ({ ...d, color: CHART_COLORS.series2 }))}
       max={max}
       format={v => String(v)}
       valueWidth={48}
@@ -381,7 +382,7 @@ export function ChannelComparisonChart() {
   return (
     <ResponsiveContainer width="100%" height={230}>
       <ComposedChart data={CHANNEL_PERFORMANCE}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
+        <CartesianGrid strokeDasharray="3 3" stroke={CHART_COLORS.grid} vertical={false} />
         {/* interval 0 keeps every channel labelled; the slight angle stops the
             four names colliding in a half-width widget. */}
         <XAxis
@@ -398,8 +399,8 @@ export function ChannelComparisonChart() {
         <YAxis yAxisId="sla" orientation="right" domain={[0, 100]} unit="%" tick={CHART_FONT} axisLine={false} tickLine={false} />
         <Tooltip {...TOOLTIP_STYLE} />
         <Legend {...LEGEND_STYLE} />
-        <Bar yAxisId="volume" dataKey="volume" name="Volume" fill={CHART_COLORS.navy} barSize={24} radius={[4, 4, 0, 0]} />
-        <Bar yAxisId="sla" dataKey="sla" name="SLA %" fill={CHART_COLORS.teal} barSize={24} radius={[4, 4, 0, 0]} />
+        <Bar yAxisId="volume" dataKey="volume" name="Volume" fill={CHART_COLORS.series1} barSize={24} radius={[4, 4, 0, 0]} />
+        <Bar yAxisId="sla" dataKey="sla" name="SLA %" fill={CHART_COLORS.series2} barSize={24} radius={[4, 4, 0, 0]} />
       </ComposedChart>
     </ResponsiveContainer>
   );
@@ -411,7 +412,7 @@ export function SlaByChannelChart() {
       data={CHANNEL_PERFORMANCE.map(c => ({
         name: c.channel,
         value: c.sla,
-        color: c.sla >= 95 ? CHART_COLORS.teal : c.sla >= 85 ? '#f59e0b' : '#d4183d',
+        color: c.sla >= 95 ? CHART_COLORS.series2 : c.sla >= 85 ? 'var(--status-warning-accent)' : 'var(--status-error-accent)',
       }))}
     />
   );

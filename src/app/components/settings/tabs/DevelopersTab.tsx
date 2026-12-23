@@ -7,8 +7,8 @@ export function DevelopersTab() {
   return (
     <div className="py-6 space-y-8">
       <div>
-        <h2 className="font-['Cabin',sans-serif] font-bold text-[22px] text-[#0a2333]">Developers</h2>
-        <p className="font-['Cabin',sans-serif] text-[13px] text-[#6a7282]">
+        <h2 className="font-bold text-[24px] text-[color:var(--text-primary)]">Developers</h2>
+        <p className="text-[14px] text-[color:var(--text-tertiary)]">
           API keys, documentation and webhooks for your integration.
         </p>
       </div>

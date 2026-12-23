@@ -1,0 +1,46 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { RadiusScale } from './Blocks';
+
+<Meta title="Foundations/Radius" />
+
+# Radius
+
+Five steps, measured in the running prototype rather than read off a
+specification.
+
+<RadiusScale />
+
+## Reading it
+
+The radius says what kind of thing something is, so the step follows the role
+rather than the size:
+
+- **`md` 8px is the control radius** — every button, field, select and
+  dropdown trigger, which is why they sit in a row without anyone noticing the
+  corners.
+- **`lg` 12px is a surface** — a card, a modal, the frame around a table.
+- **`full` is a badge or a pill**, never a control: a 36px control with fully
+  round ends reads as a tag, not something you press.
+
+## Where the names come from
+
+They are the product's, taken from UAT on 22 December (D148). The values did
+not move — 4, 6, 8, 12 — only what each one is called.
+
+Before that the names were Tailwind's: `sm` 4, `md` 6, `lg` 8, `xl` 12. Correct
+for the framework, and shifted one step against the product, so `radius.md`
+meant 6px here and 8px there. One name for two numbers in a set we hand over is
+worth more than being tidy with the framework.
+
+UAT carries a sixth step, `xl` 14px. It is not here: 14 belongs to no scale,
+and the card it was drawn for is 12.
+
+## A thing to know while Tailwind is still in the prototype
+
+`rounded-lg` in a className is **not** this `lg`. It is Tailwind's own name for
+8px, compiled straight into the stylesheet as a literal — it reads no variable
+and nothing here can move it. The two sets sit side by side on purpose, which
+is why ours carry a prefix: `--dp-radius-xs` … `--dp-radius-full`.
+
+Tailwind goes out when the prototype does. `--dp-radius-*` is what the product
+sees.

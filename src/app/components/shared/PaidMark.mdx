@@ -1,0 +1,87 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as PaidMarkStories from './PaidMark.stories';
+import { Token } from '../foundations/Token';
+
+<Meta of={PaidMarkStories} />
+
+# PaidMark
+
+The commercial mark. One violet, everywhere — gated controls, Settings → Plan,
+the trial banner.
+
+<Canvas of={PaidMarkStories.Pro} />
+
+## Why violet, and only violet
+
+Every other hue in the badge vocabulary already names a record's **state**. A
+commercial mark borrowing one would read as a fact about the data instead of a
+fact about the account.
+
+The mark is <Token name="commercial.pro.bg" /> behind
+<Token name="commercial.pro.text" />. The crown is `currentColor`, so it follows
+the word.
+
+So violet is reserved for this, and there is never a second PRO treatment for
+emphasis.
+
+## Two forms, and no third
+
+| | What it is | Where |
+|---|---|---|
+| `PaidMark` | crown, then the word | wherever there is room for a label |
+| `PaidCornerMark` | the crown alone, in a 17px circle | top-right corner of an icon-only control, **inside** the button |
+
+The corner mark goes inside the button so the mark is part of what the click
+hits.
+
+<Canvas of={PaidMarkStories.CornerMark} />
+
+**ADD-ON keeps the word alone.** It is a separate tier, not a louder PRO, and a
+second crown would make the two hard to tell apart at 10px.
+
+## There is no lock, in any state
+
+The crown is the **tier's** mark, not the state's. An expired tenant wears the
+same badge a never-entitled one does, and the paywall's words carry the
+difference.
+
+`markFor` returns `'badge' | 'none'` and nothing else.
+
+## It annotates; it never disables
+
+<Canvas of={PaidMarkStories.GatedControl} />
+
+`PaidControl` wraps a gated control and places the mark. There is deliberately
+**no `disabled` prop**. §4.2 lists the forbidden alternatives by name:
+
+- a disabled state
+- opacity below 1
+- hiding the control
+- a tooltip as the only explanation
+
+An unentitled tenant clicks the control and gets the paywall. That click is the
+whole mechanism.
+
+## In modals
+
+The PRO badge goes **after the title**, where the modal says PRO is needed —
+every paywall variant: the offer, the confirming step, both expired bodies, the
+seat paywall. It is the same `PaidMark` the control wore, carried into the
+modal that control opened.
+
+Two modals carry none:
+
+- the **failed trial start** — red `AlertCircle` inline with the title and
+  nothing else. It is about a trial that did not start, not about the tier
+- the **pre-expiry popup** — no mark, no header glyph. It is telling the tenant
+  a date; its Stops list already crowns the lines that are paid
+
+## Props
+
+<Controls />
+
+## Decisions behind this
+
+- **Yasin, 10 Dec** — two forms, crown-and-word or crown-alone; the corner mark
+  sits inside the button
+- **§4.2** — annotate, never disable
