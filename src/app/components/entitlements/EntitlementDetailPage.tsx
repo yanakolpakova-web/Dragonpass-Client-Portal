@@ -118,14 +118,20 @@ function formatMoment(d: Date | null) {
   return `${date}, ${time}`;
 }
 
+// The product's own format: SL, the day the order was made, seven characters.
+function orderNumber(made: Date, code: string) {
+  const day = [made.getFullYear(), made.getMonth() + 1, made.getDate()].map(n => String(n).padStart(2, '0')).join('');
+  return `SL${day}${code}`;
+}
+
 const ACTIVITY_ROWS = [
-  { orderId: 'ORD-2026-0047', customer: 'J. Harrison', status: 'Used' as const, created: daysAgo(0, 9, 14), redeemed: daysAgo(0, 11, 2) },
-  { orderId: 'ORD-2026-0046', customer: 'S. Mitchell', status: 'Used' as const, created: daysAgo(0, 14, 20), redeemed: daysAgo(0, 18, 45) },
-  { orderId: 'ORD-2026-0045', customer: 'D. Chen', status: 'Pending' as const, created: daysAgo(1, 8, 5), redeemed: null },
-  { orderId: 'ORD-2026-0044', customer: 'A. Patel', status: 'Used' as const, created: daysAgo(3, 16, 32), redeemed: daysAgo(2, 7, 10) },
-  { orderId: 'ORD-2026-0043', customer: 'L. Kim', status: 'Used' as const, created: daysAgo(5, 11, 48), redeemed: daysAgo(5, 13, 26) },
-  { orderId: 'ORD-2026-0042', customer: 'M. Torres', status: 'Cancelled' as const, created: daysAgo(9, 10, 2), redeemed: null },
-  { orderId: 'ORD-2026-0041', customer: 'R. Singh', status: 'Used' as const, created: daysAgo(12, 19, 15), redeemed: daysAgo(12, 20, 40) },
+  { orderId: orderNumber(daysAgo(0, 9, 14), 'BHKRW3T'), customer: 'J. Harrison', status: 'Used' as const, created: daysAgo(0, 9, 14), redeemed: daysAgo(0, 11, 2) },
+  { orderId: orderNumber(daysAgo(0, 14, 20), 'BHNQX7D'), customer: 'S. Mitchell', status: 'Used' as const, created: daysAgo(0, 14, 20), redeemed: daysAgo(0, 18, 45) },
+  { orderId: orderNumber(daysAgo(1, 8, 5), 'BHTGV5M'), customer: 'D. Chen', status: 'Pending' as const, created: daysAgo(1, 8, 5), redeemed: null },
+  { orderId: orderNumber(daysAgo(3, 16, 32), 'BHWPL2C'), customer: 'A. Patel', status: 'Used' as const, created: daysAgo(3, 16, 32), redeemed: daysAgo(2, 7, 10) },
+  { orderId: orderNumber(daysAgo(5, 11, 48), 'BHRJF8Y'), customer: 'L. Kim', status: 'Used' as const, created: daysAgo(5, 11, 48), redeemed: daysAgo(5, 13, 26) },
+  { orderId: orderNumber(daysAgo(9, 10, 2), 'BHXDN4K'), customer: 'M. Torres', status: 'Cancelled' as const, created: daysAgo(9, 10, 2), redeemed: null },
+  { orderId: orderNumber(daysAgo(12, 19, 15), 'BHMVC9Q'), customer: 'R. Singh', status: 'Used' as const, created: daysAgo(12, 19, 15), redeemed: daysAgo(12, 20, 40) },
 ];
 
 // Swappable Entitlements Detail. Eligible Products holds pills that wrap, so it
@@ -171,12 +177,13 @@ type ActivityRow = (typeof ACTIVITY_ROWS)[number] & { module: string; moduleSlug
 
 // Measured from the longest thing each column holds, plus 16 (D95):
 //
-//   ORD-2026-0044 111 | Airport Fast Track + 14px glyph + 8 123 | CUSTOMER 68
+//   an order number, up to 146 as its date changes
+//   Airport Fast Track + 14px glyph + 8 123 | CUSTOMER 68
 //   the Cancelled badge 68 | 20 Dec 2026, 08:05 125 | REDEMPTION TIME 113
 const ACTIVITY_COLUMNS: Column<ActivityRow>[] = [
   {
     title: 'Order ID',
-    width: 144,
+    width: 179,
     pinned: 'left',
     cell: row => <span className={BODY_STRONG}>{row.orderId}</span>,
   },

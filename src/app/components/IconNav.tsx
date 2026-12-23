@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Dropdown } from 'antd';
 import { TEAM, CURRENT_USER_ID, CURRENT_ROLE } from './settings/mockTeam';
 import { SETTINGS_SECTIONS } from './settings/settingsSections';
 import { useTestScope } from '../contexts/TestScopeContext';
@@ -85,40 +86,71 @@ interface NavButtonProps {
   onClick: () => void;
   /** Omitted on a leaf item; a boolean renders the disclosure chevron. */
   open?: boolean;
+  /** A group's pages, listed beside the icon while the rail is collapsed. */
+  pages?: { label: string; active: boolean; onClick: () => void }[];
 }
 
-function NavButton({ icon: Icon, label, active, expanded, onClick, open }: NavButtonProps) {
+function NavButton({ icon: Icon, label, active, expanded, onClick, open, pages }: NavButtonProps) {
+  const [pagesOpen, setPagesOpen] = useState(false);
+
+  const button = (
+    <button
+      onClick={() => {
+        setPagesOpen(false);
+        onClick();
+      }}
+      aria-label={expanded ? undefined : label}
+      className={`cursor-pointer h-10 rounded-md flex items-center transition-colors ${
+        expanded ? 'w-full gap-3 px-4 justify-start' : 'w-[52px] justify-center'
+      } ${active ? 'bg-[color:var(--surface-selected)]' : 'hover:bg-[color:var(--surface-hover)]'}`}
+    >
+      <Icon size={16} className={`shrink-0 ${active ? 'text-[color:var(--text-primary)]' : 'text-[color:var(--icon-primary)]'}`} />
+      {expanded && (
+        <span
+          className={`text-[14px] whitespace-nowrap text-[color:var(--text-primary)] ${
+            active ? 'font-semibold' : 'font-medium'
+          }`}
+        >
+          {label}
+        </span>
+      )}
+      {expanded && open !== undefined && (
+        <>
+          <span className="flex-1" />
+          <CaretDown
+            size={14}
+            className={`shrink-0 text-[color:var(--text-secondary)] transition-transform ${open ? '' : '-rotate-90'}`}
+          />
+        </>
+      )}
+    </button>
+  );
+
+  // The collapsed rail hides the labels, so hovering an item names it.
+  if (!pages) {
+    return (
+      <Tooltip content={expanded ? undefined : label} placement="right">
+        {button}
+      </Tooltip>
+    );
+  }
+
+  // A group lists its pages instead: their names already say what it is.
+  // The Dropdown stays mounted in the open rail too, so a click that opens the
+  // rail does not replace the button and drop the keyboard's focus.
   return (
-    // The collapsed rail hides the labels, so hovering an item names it.
-    <Tooltip content={expanded ? undefined : label} placement="right">
-      <button
-        onClick={onClick}
-        aria-label={expanded ? undefined : label}
-        className={`cursor-pointer h-10 rounded-md flex items-center transition-colors ${
-          expanded ? 'w-full gap-3 px-4 justify-start' : 'w-[52px] justify-center'
-        } ${active ? 'bg-[color:var(--surface-selected)]' : 'hover:bg-[color:var(--surface-hover)]'}`}
-      >
-        <Icon size={16} className={`shrink-0 ${active ? 'text-[color:var(--text-primary)]' : 'text-[color:var(--icon-primary)]'}`} />
-        {expanded && (
-          <span
-            className={`text-[14px] whitespace-nowrap text-[color:var(--text-primary)] ${
-              active ? 'font-semibold' : 'font-medium'
-            }`}
-          >
-            {label}
-          </span>
-        )}
-        {expanded && open !== undefined && (
-          <>
-            <span className="flex-1" />
-            <CaretDown
-              size={14}
-              className={`shrink-0 text-[color:var(--text-secondary)] transition-transform ${open ? '' : '-rotate-90'}`}
-            />
-          </>
-        )}
-      </button>
-    </Tooltip>
+    <Dropdown
+      trigger={['hover']}
+      open={!expanded && pagesOpen}
+      onOpenChange={setPagesOpen}
+      align={{ points: ['tl', 'tr'], offset: [12, 0], overflow: { adjustY: true, shiftY: true } }}
+      menu={{
+        selectedKeys: pages.filter(page => page.active).map(page => page.label),
+        items: pages.map(page => ({ key: page.label, label: page.label, onClick: page.onClick })),
+      }}
+    >
+      {button}
+    </Dropdown>
   );
 }
 
@@ -265,8 +297,8 @@ export function IconNav({ activeView = 'analytics', onNavigate }: IconNavProps) 
           area, so the list scrolls under it and reserves its height below. */}
       <div className={`${groupClass} gap-0.5 flex-1 min-h-0 overflow-y-auto pt-3 pb-16`}>
         {visible(primaryNav).map(item => {
-          // A collapsed rail has no room for sub-items, so a group opens the
-          // rail first and lists them there.
+          // A collapsed rail has no room for sub-items: hovering a group lists
+          // them in a menu, and a click opens the rail with the group unfolded.
           const asGroup = expanded && !!item.children;
           const open = !!openGroups[item.id];
           const inGroup = !!item.children?.some(c => c.active(activeView));
@@ -280,6 +312,15 @@ export function IconNav({ activeView = 'analytics', onNavigate }: IconNavProps) 
                 active={item.children ? (!asGroup || !open) && inGroup : isActive(item.id)}
                 expanded={expanded}
                 open={asGroup ? open : undefined}
+                pages={
+                  allows(item.id)
+                    ? item.children?.map(child => ({
+                        label: child.label,
+                        active: child.active(activeView),
+                        onClick: () => handleClick(child.view),
+                      }))
+                    : undefined
+                }
                 onClick={() => {
                   if (!item.children) {
                     handleClick(item.id);

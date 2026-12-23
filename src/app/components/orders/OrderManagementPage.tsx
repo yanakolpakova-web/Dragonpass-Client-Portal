@@ -75,7 +75,7 @@ function fmt(amount: number | null) {
 const COLUMNS: Column<Order>[] = [
   {
     title: 'Order ref',
-    width: 117,
+    width: 179,
     pinned: 'left',
     cell: order => (
       <>

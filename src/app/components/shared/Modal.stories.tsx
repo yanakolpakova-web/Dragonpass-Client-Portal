@@ -137,7 +137,7 @@ export const RecordDetail: Story = {
             </div>
             <div className="px-5 py-4 overflow-y-auto">
               {[
-                ['Order ID', 'BK-FL-001'],
+                ['Order ID', 'SL20240310BHKRW3T'],
                 ['Service Date', '15 Mar 2024'],
                 ['Total Price', '£2,190.00'],
               ].map(([k, v]) => (

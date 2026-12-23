@@ -318,6 +318,9 @@ Every full-page view follows this structure:
 - The rail's collapse toggle is a circular button positioned absolutely on the
   rail's right edge near the top (`absolute top-5 -right-[13px]`), half overlapping
   the content area — the rail must stay `relative` for this
+- **Collapsed, a group lists its pages in a menu on hover** (D197), beside its
+  icon, with the current page on `surface.selected`; an item without pages keeps
+  its tooltip. A click, or Enter, opens the rail with the group unfolded
 - `TopBar` is always shared and unchanged across views
 - `IconNav` is always shared — pass `activeView` + `onNavigate` from `App.tsx`
 - Main content area: `flex-1 flex flex-col overflow-hidden`

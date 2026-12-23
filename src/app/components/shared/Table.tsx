@@ -22,7 +22,7 @@ interface TableProps<T> {
   rowKey: (row: T) => string;
   /** The row opens something: a click, Enter or Space. */
   onOpen?: (row: T) => void;
-  /** What opening it is called, for a screen reader: `Open order ORD-…`. */
+  /** What opening it is called, for a screen reader: `Open order SL…`. */
   openLabel?: (row: T) => string;
   /** What stands in the rows' place when there are none. */
   empty?: ReactNode;

@@ -53,5 +53,10 @@ agrees with the page on screen.
 
 The toggle is a circular button on the rail's right edge near the top
 (`absolute top-5 -right-[13px]`), half overlapping the content area — so the
-rail must stay `relative`. Collapsed, the rail is icons only and hovering one
-names it.
+rail must stay `relative`.
+
+Collapsed, the rail is icons only. Hovering an item without sub-pages names it
+in a tooltip. Hovering a group lists its pages in a menu beside the icon, so a
+page is one click away; the page you are on is marked with
+<Token name="surface.selected" />. A click on the group's icon, or Enter from
+the keyboard, still opens the rail with that group unfolded.

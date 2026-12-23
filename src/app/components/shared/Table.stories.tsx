@@ -17,9 +17,9 @@ interface Order {
 }
 
 const ORDERS: Order[] = [
-  { id: 'ORD-0047', customer: 'j.harrison@example.com', product: 'Airport Lounge', created: '20 Dec 2026, 09:14', total: '£45.00', status: 'Completed' },
-  { id: 'ORD-0046', customer: 's.mitchell@example.com', product: 'Fast Track', created: '19 Dec 2026, 14:20', total: '£25.00', status: 'Pending' },
-  { id: 'ORD-0045', customer: 'd.chen@example.com', product: 'Hotel', created: '18 Dec 2026, 08:05', total: null, status: 'Cancelled' },
+  { id: 'SL20261220BHKRW3T', customer: 'j.harrison@example.com', product: 'Airport Lounge', created: '20 Dec 2026, 09:14', total: '£45.00', status: 'Completed' },
+  { id: 'SL20261219BHNQX7D', customer: 's.mitchell@example.com', product: 'Fast Track', created: '19 Dec 2026, 14:20', total: '£25.00', status: 'Pending' },
+  { id: 'SL20261218BHTGV5M', customer: 'd.chen@example.com', product: 'Hotel', created: '18 Dec 2026, 08:05', total: null, status: 'Cancelled' },
 ];
 
 const TONE = { Completed: 'success', Pending: 'warning', Cancelled: 'error' } as const;
