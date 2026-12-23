@@ -60,7 +60,7 @@ export const Grain: Story = {
 /**
  * A segment may carry a count, as plain text after the label — never a badge.
  * A pill with its own padding does not fit a 30px segment, and a count is a
- * number, not a state (Yana, 14 Dec).
+ * number, not a state (14 Dec).
  */
 export const WithCounts: Story = {
   render: () => {

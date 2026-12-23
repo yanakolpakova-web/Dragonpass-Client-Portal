@@ -21,7 +21,7 @@ interface IconBoxProps {
    * vanished. Filling it two steps darker fixed that and cost more than it was
    * worth: the tile started reading as a filled chip. The outline does the same
    * job with the lighter fill, because it is the *edge* that was missing, not
-   * the weight (Yana, 18 Dec).
+   * the weight (18 Dec).
    *
    * **One tile, one glyph** (D122). It was `size="sm" | "md"` with a usage free
    * to add `w-12 h-12 rounded-xl` on top, and each passing its own glyph at 16,

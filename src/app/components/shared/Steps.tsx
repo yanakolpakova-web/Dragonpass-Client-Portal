@@ -26,7 +26,7 @@ interface StepsProps {
   /**
    * At least two — one step is not a sequence. There is no upper bound, but
    * prefer three or more: two steps say little that a single line of status
-   * would not say better. Not a rule, a recommendation (Yana, 18 Dec).
+   * would not say better. Not a rule, a recommendation (18 Dec).
    */
   items: StepItem[];
   /**
@@ -51,7 +51,7 @@ const ANT_STATUS = {
 // A 24px disc in the status pair the badges already use. `h-6 w-6` with
 // `shrink-0` and `aspect-square`: as a flex child next to a long title the
 // disc was being squeezed into an oval, and a circle that is only sometimes
-// round is worse than no circle (Yana, 18 Dec).
+// round is worse than no circle (18 Dec).
 const DISC = 'flex h-6 w-6 shrink-0 aspect-square items-center justify-center rounded-full';
 
 const TONE: Record<StepState, string> = {
@@ -64,7 +64,7 @@ const TONE: Record<StepState, string> = {
 /**
  * A step with nothing to report still says which step it is. An empty disc
  * reads as a thing that failed to load; the number reads as "fourth of five,
- * not yet" (Yana, 18 Dec). Nothing here is clickable — the number is a label.
+ * not yet" (18 Dec). Nothing here is clickable — the number is a label.
  *
  * `text.secondary` slate-700 rather than the `icon.light` slate-400 a switched-off
  * glyph takes: a number is text, and slate-400 on the disc's slate-100 is

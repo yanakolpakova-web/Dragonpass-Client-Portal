@@ -1,6 +1,6 @@
 {
-  "_source": "Palette supplied by Yana, 9 Dec 2026. Transcribed from her images. Revised the same day: Yellow replaced by Amber, at her instruction, because the whole warning family in both the prototype and the product is amber.",
-  "_white": "white added 9 Dec 2026 at Yana's instruction. It was missing: 265 uses in the prototype \u2014 190 bg-white, 54 text-white, 15 border-white, 6 written out \u2014 and it never appeared in the 68-colour inventory, because that counted hex literals and Tailwind spells this one as a keyword. Black added the same day, same instruction: 31 uses as rgba(0,0,0,a) across the rail borders, every shadow level and the modal backdrop. Shadows and scrims reference it at alpha rather than writing black out each time.",
+  "_source": "Palette supplied 9 Dec 2026 and transcribed from images. Revised the same day: Yellow replaced by Amber, because the whole warning family in both the prototype and the product is amber.",
+  "_white": "white added 9 Dec 2026. It was missing: 265 uses in the prototype \u2014 190 bg-white, 54 text-white, 15 border-white, 6 written out \u2014 and it never appeared in the 68-colour inventory, because that counted hex literals and Tailwind spells this one as a keyword. Black added the same day: 31 uses as rgba(0,0,0,a) across the rail borders, every shadow level and the modal backdrop. Shadows and scrims reference it at alpha rather than writing black out each time.",
   "_note": "Slate, Teal, Green, Amber, Red, Blue and Violet match Tailwind v4's own scales exactly. EMERALD IS THE ONE EXCEPTION: it is Tailwind v3, added 9 Dec 2026 per decision D12, because the prototype's brand accent #34d399 is v3's emerald-400 exactly and nothing in v4 is nearer than 6.3 \u2014 a useful cross-check on the transcription. Navy is custom, built so that 950 is the brand navy #0a2333.",
   "base": {
     "white": "#ffffff",
@@ -110,5 +110,5 @@
     "900": "#4d179a",
     "950": "#2f0d68"
   },
-  "_emerald": "Removed 15 Dec at Yana's instruction. It was never on her palette: the 9 Dec images carry navy, slate, teal, green, amber, red, blue and violet, and emerald was carried in from the Figma export. Its five used values moved to the same step of teal (D72)."
+  "_emerald": "Removed 15 Dec. It was never on the palette: the 9 Dec images carry navy, slate, teal, green, amber, red, blue and violet, and emerald was carried in from the Figma export. Its five used values moved to the same step of teal (D72)."
 }

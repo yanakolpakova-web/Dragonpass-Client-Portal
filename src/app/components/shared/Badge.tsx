@@ -4,7 +4,7 @@ import { Tag } from 'antd';
 /**
  * A badge says what state a record is in, and there are five such states.
  *
- * Yana, 11 Dec: the thirteen ad-hoc pairs this replaces named the same state
+ * 11 Dec: the thirteen ad-hoc pairs this replaces named the same state
  * more than once - Confirmed and Active were both success in two different
  * greens, Pending, Low and Requested were three names for warning. A badge's
  * colour now comes from what it means, so two records in the same state cannot
@@ -51,7 +51,7 @@ export function Badge({ tone, children, className = '' }: BadgeProps) {
       // 1px transparent border so filled and outlined line up, which took 2px
       // of the pill as invisible border box, and block layout then dropped the
       // line box to the top. Both go in `style`, since `.ant-tag` is a single
-      // class too and a utility would resolve by stylesheet order (Yana, 16 Dec).
+      // class too and a utility would resolve by stylesheet order (16 Dec).
       style={{ background: bg, color: text, textTransform: 'uppercase', border: 'none', display: 'inline-flex', alignItems: 'center', height: 18 }}
       className={`font-semibold ${className}`}
     >

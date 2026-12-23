@@ -25,11 +25,16 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - run: npm ci
       - run: npx vite build
+
+      # Storybook, served at /storybook/. Built through npm so the token check
+      # runs first, and before the older checkout below for the same reason
+      # that one waits: Tailwind scans the whole folder.
+      - run: npm run build-storybook -- --output-dir dist/storybook --disable-telemetry
 
       # The prototype as it stood before the move to Ant Design, served beside
       # the current one at /before/ for comparison. Checked out after the main

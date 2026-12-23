@@ -171,7 +171,7 @@ export const ManySteps: Story = {
 /**
  * The title that prompted this component: `Generating activation info` wraps
  * onto two lines, and the marker stays centred against the whole title rather
- * than against its first line (Yana, 18 Dec).
+ * than against its first line (18 Dec).
  */
 export const WrappingTitle: Story = {
   tags: ['!dev'],

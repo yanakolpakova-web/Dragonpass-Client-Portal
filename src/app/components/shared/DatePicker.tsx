@@ -34,7 +34,7 @@ interface DatePickerProps {
 
 /**
  * One day. Ant's calendar in the product's colours, type and icons, so a date
- * is chosen the same way in every browser (Yana, 23 Dec, D191). Never
+ * is chosen the same way in every browser (23 Dec, D191). Never
  * `<input type="date">`: that calendar is the browser's own and takes none of
  * our styles.
  *

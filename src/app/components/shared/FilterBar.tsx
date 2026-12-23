@@ -22,7 +22,7 @@ const GAP = 8;
  * together** and the top line keeps the search on the left and the action on
  * the right - rather than shedding one filter at a time, which is what plain
  * `flex-wrap` did and why a lone `Redemption time` sat under the search with
- * Export stranded beside it (Yana, 21 Dec).
+ * Export stranded beside it (21 Dec).
  *
  * No CSS does this on its own. A single flex container lays its items out in
  * one order, and this needs two: the filters before the action on one line,
