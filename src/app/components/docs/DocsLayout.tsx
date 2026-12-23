@@ -2,36 +2,35 @@ import { useState } from 'react';
 import { ArrowLeft, Package, Key, ToggleLeft, SquaresFour, Tag } from '@phosphor-icons/react';
 import type { FlowTab } from './types';
 import { FlowViewer } from './FlowViewer';
-import { CONTROL_BASE } from '../shared/fieldStyles';
+import { IconButton } from '../shared/IconButton';
+import { Tabs } from '../shared/Tabs';
 import { benefitsFrames } from './flows/BenefitsFlow';
 import { apiKeysFrames } from './flows/ApiKeysFlow';
 import { environmentFrames } from './flows/EnvironmentFlow';
 import { dashboardFrames } from './flows/DashboardFlow';
 import { paidMarksFrames } from './flows/PaidMarksFlow';
 
+// The four hidden ones were drawn before the move to Ant Design and no longer
+// show the product (D200). The prototype itself and Storybook cover them.
 export const docTabs: FlowTab[] = [
-  { id: 'benefits', label: 'Benefits', icon: Package, frames: benefitsFrames },
-  { id: 'api-keys', label: 'API Keys', icon: Key, frames: apiKeysFrames },
-  { id: 'environment', label: 'Environment', icon: ToggleLeft, frames: environmentFrames },
-  { id: 'dashboard', label: 'Dashboard Builder', icon: SquaresFour, frames: dashboardFrames },
+  { id: 'benefits', label: 'Benefits', icon: Package, frames: benefitsFrames, hidden: true },
+  { id: 'api-keys', label: 'API Keys', icon: Key, frames: apiKeysFrames, hidden: true },
+  { id: 'environment', label: 'Environment', icon: ToggleLeft, frames: environmentFrames, hidden: true },
+  { id: 'dashboard', label: 'Dashboard Builder', icon: SquaresFour, frames: dashboardFrames, hidden: true },
   { id: 'paid-marks', label: 'Paid & Free', icon: Tag, frames: paidMarksFrames },
 ];
 
+const visibleTabs = docTabs.filter(t => !t.hidden);
+
 export function DocsLayout({ onBack }: { onBack: () => void }) {
-  const [activeTabId, setActiveTabId] = useState('benefits');
-  const activeTab = docTabs.find(t => t.id === activeTabId) ?? docTabs[0];
+  const [activeTabId, setActiveTabId] = useState(visibleTabs[0].id);
+  const activeTab = visibleTabs.find(t => t.id === activeTabId) ?? visibleTabs[0];
 
   return (
     <div className="flex flex-col h-screen w-screen overflow-hidden bg-[color:var(--surface-page)]">
-      {/* Header */}
-      <div className="shrink-0 bg-white border-b border-[color:var(--border-default)]">
+      <div className="shrink-0 bg-[color:var(--surface-default)]">
         <div className="px-6 py-4 flex items-center gap-4">
-          <button
-            onClick={onBack}
-            className={`${CONTROL_BASE} cursor-pointer w-8 h-8 flex items-center justify-center rounded-lg`}
-          >
-            <ArrowLeft size={14} className="text-[color:var(--text-primary)]" />
-          </button>
+          <IconButton icon={ArrowLeft} onClick={onBack} aria-label="Back to the prototype" title="Back to the prototype" />
           <div>
             <h1 className="font-bold text-[20px] text-[color:var(--text-primary)]">
               Dragonpass — Design Handoff
@@ -41,34 +40,14 @@ export function DocsLayout({ onBack }: { onBack: () => void }) {
             </p>
           </div>
         </div>
-
-        {/* Tabs */}
-        <div className="px-6 flex gap-0">
-          {docTabs.map(tab => {
-            const Icon = tab.icon;
-            const isActive = tab.id === activeTabId;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTabId(tab.id)}
-                className={`cursor-pointer flex items-center gap-1.5 px-4 py-2.5 border-b-2 transition-colors text-[14px] ${
-                  isActive
-                    ? 'border-[#0a2333] text-[color:var(--text-primary)] font-semibold'
-                    : 'border-transparent text-[color:var(--text-tertiary)] hover:text-[color:var(--text-primary)]'
-                }`}
-              >
-                <Icon size={14} />
-                {tab.label}
-                <span className={`ml-1 text-[10px] tabular-nums ${isActive ? 'text-[#0a2333]/50' : 'text-[color:var(--text-disabled)]'}`}>
-                  {tab.frames.length}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+        <Tabs
+          tabs={visibleTabs.map(t => ({ id: t.id, label: t.label }))}
+          value={activeTab.id}
+          onChange={setActiveTabId}
+          className="px-6"
+        />
       </div>
 
-      {/* Content */}
       <FlowViewer frames={activeTab.frames} />
     </div>
   );

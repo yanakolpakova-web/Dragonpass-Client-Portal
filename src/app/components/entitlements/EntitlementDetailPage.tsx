@@ -11,6 +11,7 @@ import { ArrowLeft, Warning, CaretRight, Plus, XCircle } from '@phosphor-icons/r
 import { productIcon, productIconForSlug } from './productIcons';
 import { ExportIcon } from '../shared/actionIcons';
 import { PaidControl, PaidMark } from '../shared/PaidMark';
+import { markFor } from '../shared/paidState';
 import { usePaid } from '../../contexts/PaidContext';
 import { useExports } from '../../contexts/ExportsContext';
 import type { Entitlement } from '../../types/portalTypes';
@@ -569,7 +570,7 @@ export function EntitlementDetailPage({ entitlement, categoryState, usageRate, a
                     than one. */}
                 <h3 className="font-bold text-[16px] text-[color:var(--text-primary)] mb-3 flex items-center gap-2">
                   Usage alerts
-                  <PaidMark />
+                  {markFor(paidState) !== 'none' && <PaidMark />}
                 </h3>
                 <Card className="flex flex-col lg:flex-1 lg:min-h-0">
                   <div className="p-5 flex flex-col flex-1 min-h-0">

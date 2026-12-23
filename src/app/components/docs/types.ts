@@ -14,4 +14,6 @@ export interface FlowTab {
   label: string;
   icon: PhosphorIcon;
   frames: Frame[];
+  /** Kept in the code, left out of the tab strip: out of date, or not for the handoff. */
+  hidden?: boolean;
 }

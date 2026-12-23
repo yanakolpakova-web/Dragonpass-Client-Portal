@@ -1,4 +1,4 @@
-import { CircleNotch, WarningCircle, Check, Crown } from '@phosphor-icons/react';
+import { WarningCircle, Check, Crown } from '@phosphor-icons/react';
 import { Modal, MODAL_SM } from '../shared/Modal';
 import { Button } from '../shared/Button';
 import { UpgradeCta, UPGRADE_CTA_LABEL } from '../shared/UpgradeCta';
@@ -187,15 +187,8 @@ export function PaywallBody({
           // contact link is a fallback, not its equal.
           <>
             <UpgradeCta variant="secondary" onClick={onContact} className="shrink-0" />
-            <Button onClick={onStartTrial} disabled={confirming} className="flex-1">
-              {confirming ? (
-                <>
-                  <CircleNotch size={14} className="animate-spin" />
-                  Starting your trial…
-                </>
-              ) : (
-                copy.CTA_TRIAL
-              )}
+            <Button onClick={onStartTrial} loading={confirming} disabled={confirming} className="flex-1 opacity-100">
+              {confirming ? 'Starting your trial…' : copy.CTA_TRIAL}
             </Button>
           </>
         ) : (

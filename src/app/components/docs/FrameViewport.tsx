@@ -25,7 +25,7 @@ export function FrameViewport({ children }: FrameViewportProps) {
   }, []);
 
   return (
-    <div ref={containerRef} className="flex-1 overflow-hidden bg-[#f1f5f9] relative">
+    <div ref={containerRef} className="flex-1 overflow-hidden bg-[color:var(--surface-tile)] relative">
       <div
         className="absolute top-0 left-0"
         style={{

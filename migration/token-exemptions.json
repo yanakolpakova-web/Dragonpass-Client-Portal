@@ -28,8 +28,23 @@
       "decided": "standing"
     },
     {
-      "path": "src/app/components/docs/",
-      "reason": "Dev Docs. Drawn copies of the interface, made to be read and partly out of date; no decisions are spent on them.",
+      "path": "src/app/components/docs/flows/BenefitsFlow.tsx",
+      "reason": "A Dev Docs tab that is hidden: drawn copies of the interface from before the move to Ant Design. The Paid & Free tab and the shell around it are checked like the product (D200).",
+      "decided": "Yana, 22 December 2026 (D154)"
+    },
+    {
+      "path": "src/app/components/docs/flows/ApiKeysFlow.tsx",
+      "reason": "A Dev Docs tab that is hidden: drawn copies of the interface from before the move to Ant Design. The Paid & Free tab and the shell around it are checked like the product (D200).",
+      "decided": "Yana, 22 December 2026 (D154)"
+    },
+    {
+      "path": "src/app/components/docs/flows/EnvironmentFlow.tsx",
+      "reason": "A Dev Docs tab that is hidden: drawn copies of the interface from before the move to Ant Design. The Paid & Free tab and the shell around it are checked like the product (D200).",
+      "decided": "Yana, 22 December 2026 (D154)"
+    },
+    {
+      "path": "src/app/components/docs/flows/DashboardFlow.tsx",
+      "reason": "A Dev Docs tab that is hidden: drawn copies of the interface from before the move to Ant Design. The Paid & Free tab and the shell around it are checked like the product (D200).",
       "decided": "Yana, 22 December 2026 (D154)"
     },
     {

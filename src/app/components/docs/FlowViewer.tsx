@@ -2,7 +2,8 @@ import { useState, useEffect, useCallback } from 'react';
 import { CaretLeft, CaretRight } from '@phosphor-icons/react';
 import type { Frame } from './types';
 import { FrameViewport } from './FrameViewport';
-import { CONTROL_BASE } from '../shared/fieldStyles';
+import { IconButton } from '../shared/IconButton';
+import { BODY_STRONG, CAPTION } from '../shared/typeStyles';
 
 interface FlowViewerProps {
   frames: Frame[];
@@ -19,6 +20,8 @@ export function FlowViewer({ frames }: FlowViewerProps) {
 
   useEffect(() => {
     function handleKey(e: KeyboardEvent) {
+      // The frames hold live controls, and an arrow belongs to the one in focus.
+      if (e.target instanceof Element && e.target.closest('input, textarea, [role="radiogroup"], [role="dialog"], .ant-segmented')) return;
       if (e.key === 'ArrowLeft') goPrev();
       if (e.key === 'ArrowRight') goNext();
     }
@@ -43,7 +46,7 @@ export function FlowViewer({ frames }: FlowViewerProps) {
   return (
     <div className="flex flex-1 overflow-hidden">
       {/* Sidebar */}
-      <div className="w-[280px] shrink-0 border-r border-[color:var(--border-default)] bg-white flex flex-col overflow-hidden">
+      <div className="w-[280px] shrink-0 border-r border-[color:var(--border-default)] bg-[color:var(--surface-default)] flex flex-col overflow-hidden">
         <div className="px-4 py-3 border-b border-[color:var(--border-default)] shrink-0">
           <span className="text-[12px] text-[color:var(--text-tertiary)] uppercase tracking-wider font-semibold">
             {frames.length} frames
@@ -54,7 +57,7 @@ export function FlowViewer({ frames }: FlowViewerProps) {
             <div key={ci}>
               {cat.label && (
                 <div className="px-4 pt-3 pb-1">
-                  <span className="text-[10px] text-[color:var(--text-disabled)] uppercase tracking-wider font-semibold">
+                  <span className="text-[10px] text-[color:var(--text-tertiary)] uppercase tracking-wider font-bold">
                     {cat.label}
                   </span>
                 </div>
@@ -63,20 +66,17 @@ export function FlowViewer({ frames }: FlowViewerProps) {
                 <button
                   key={frame.id}
                   onClick={() => setActiveIndex(globalIndex)}
-                  className={`cursor-pointer w-full text-left px-4 py-2 flex items-start gap-2.5 transition-colors ${
+                  aria-current={globalIndex === activeIndex ? 'true' : undefined}
+                  className={`cursor-pointer w-full text-left px-4 py-2 flex items-start gap-2.5 text-[color:var(--text-primary)] transition-colors ${
                     globalIndex === activeIndex
-                      ? 'bg-[#0a2333] text-white'
-                      : 'text-[color:var(--text-primary)] hover:bg-[color:var(--surface-hover)]'
+                      ? 'bg-[color:var(--surface-selected)]'
+                      : 'hover:bg-[color:var(--surface-hover)]'
                   }`}
                 >
-                  <span
-                    className={`text-[12px] font-semibold mt-0.5 w-5 shrink-0 text-right ${
-                      globalIndex === activeIndex ? 'text-white/60' : 'text-[color:var(--text-disabled)]'
-                    }`}
-                  >
+                  <span className="w-5 shrink-0 text-right text-[12px] leading-tight tabular-nums text-[color:var(--text-tertiary)]">
                     {globalIndex + 1}
                   </span>
-                  <span className="text-[12px] font-medium leading-tight">
+                  <span className={`text-[12px] leading-tight ${globalIndex === activeIndex ? 'font-semibold' : ''}`}>
                     {frame.title}
                   </span>
                 </button>
@@ -94,33 +94,21 @@ export function FlowViewer({ frames }: FlowViewerProps) {
         </FrameViewport>
 
         {/* Footer: info + nav */}
-        <div className="shrink-0 border-t border-[color:var(--border-default)] bg-white px-6 py-3 flex items-center justify-between gap-4">
+        <div className="shrink-0 border-t border-[color:var(--border-default)] bg-[color:var(--surface-default)] px-6 py-3 flex items-center justify-between gap-4">
           <div className="flex-1 min-w-0">
-            <h3 className="font-bold text-[14px] text-[color:var(--text-primary)] truncate">
+            <h3 className={`${BODY_STRONG} truncate`}>
               {active.title}
             </h3>
-            <p className="text-[12px] text-[color:var(--text-tertiary)] mt-0.5 line-clamp-2">
+            <p className={`${CAPTION} mt-0.5 line-clamp-2`}>
               {active.description}
             </p>
           </div>
           <div className="flex items-center gap-3 shrink-0">
-            <button
-              onClick={goPrev}
-              disabled={activeIndex === 0}
-              className={`${CONTROL_BASE} cursor-pointer w-8 h-8 flex items-center justify-center rounded-lg disabled:opacity-50`}
-            >
-              <CaretLeft size={14} />
-            </button>
+            <IconButton icon={CaretLeft} onClick={goPrev} disabled={activeIndex === 0} aria-label="Previous frame" />
             <span className="text-[12px] text-[color:var(--text-tertiary)] tabular-nums w-12 text-center">
               {activeIndex + 1} / {frames.length}
             </span>
-            <button
-              onClick={goNext}
-              disabled={activeIndex === frames.length - 1}
-              className={`${CONTROL_BASE} cursor-pointer w-8 h-8 flex items-center justify-center rounded-lg disabled:opacity-50`}
-            >
-              <CaretRight size={14} />
-            </button>
+            <IconButton icon={CaretRight} onClick={goNext} disabled={activeIndex === frames.length - 1} aria-label="Next frame" />
           </div>
         </div>
       </div>
