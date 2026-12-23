@@ -13,7 +13,7 @@ import {
   transactionRevenueSeries,
 } from '../../timeSeries';
 import { ALL_WIDGETS } from '../../data';
-import { BODY_STRONG } from '../shared/typeStyles';
+import { BODY_STRONG, CAPTION } from '../shared/typeStyles';
 
 /** The dashboard-wide range and grain every time-based chart is built from. */
 function useDateRange() {
@@ -104,9 +104,9 @@ export function EngagementFunnelChart() {
         {/* The stage colour sits in a swatch: the greens fail contrast as text. */}
         {funnelData.map(d => (
           <div key={d.name} className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: d.fill }} />
+            <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: d.fill }} />
             <span className={BODY_STRONG}>{d.value}%</span>
-            <span className="text-[12px] text-[color:var(--text-tertiary)]">{d.name}</span>
+            <span className={CAPTION}>{d.name}</span>
           </div>
         ))}
       </div>

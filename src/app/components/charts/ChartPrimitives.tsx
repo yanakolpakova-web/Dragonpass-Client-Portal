@@ -3,6 +3,7 @@ import {
   XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
   PieChart, Pie, Cell,
 } from 'recharts';
+import { CAPTION } from '../shared/typeStyles';
 
 // ── Shared constants ────────────────────────────────────────
 /**
@@ -229,8 +230,10 @@ export function DonutChart({
   data, height = 200, innerRadius = 50, outerRadius = 80, showLegend = true, centerLabel,
 }: DonutChartProps) {
   return (
-    <div className="flex items-center gap-4" style={{ height }}>
-      <div className="flex-1 h-full relative">
+    // The chart is as wide as its ring, so the legend stands beside it and the
+    // two are centred together, however wide the card is.
+    <div className="flex items-center justify-center gap-8" style={{ height }}>
+      <div className="h-full shrink-0 relative" style={{ width: outerRadius * 2 }}>
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie data={data} cx="50%" cy="50%" innerRadius={innerRadius} outerRadius={outerRadius} paddingAngle={2} dataKey="value" stroke="none">
@@ -248,11 +251,11 @@ export function DonutChart({
         )}
       </div>
       {showLegend && (
-        <div className="flex flex-col gap-3 shrink-0 pr-2">
+        <div className="flex flex-col gap-3 shrink-0">
           {data.map(d => (
             <div key={d.name} className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: d.color }} />
-              <span className="text-[12px] text-[color:var(--text-primary)]">{d.name}</span>
+              <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: d.color }} />
+              <span className={CAPTION}>{d.name}</span>
             </div>
           ))}
         </div>
