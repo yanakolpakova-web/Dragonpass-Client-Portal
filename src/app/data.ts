@@ -24,9 +24,9 @@ export const ALL_WIDGETS: Widget[] = [
   { id: 'w-revenue', name: 'Revenue', description: 'Total revenue from all sources', type: 'KPI', category: 'financial', mockValue: '£1.8M', mockSubtext: 'Total revenue', mockTrend: 6.5 },
   { id: 'w-arpu', name: 'ARPU', description: 'Average revenue per user per month', type: 'KPI', category: 'financial', mockValue: '£24.50', mockSubtext: 'Avg revenue per user', mockTrend: 3.1 },
   { id: 'w-ltv', name: 'LTV', description: 'Customer lifetime value estimate', type: 'KPI', category: 'financial', mockValue: '£340', mockSubtext: 'Lifetime value', mockTrend: 4.7 },
-  { id: 'w-cac', name: 'CAC', description: 'Customer acquisition cost', type: 'KPI', category: 'financial', mockValue: '£18.20', mockSubtext: 'Acquisition cost', mockTrend: -2.1 },
+  { id: 'w-cac', name: 'CAC', description: 'Customer acquisition cost', type: 'KPI', category: 'financial', mockValue: '£18.20', mockSubtext: 'Acquisition cost', mockTrend: -2.1, lowerIsBetter: true },
   { id: 'w-margin', name: 'Margin', description: 'Gross profit margin percentage', type: 'KPI', category: 'financial', mockValue: '34.2%', mockSubtext: 'Gross margin', mockTrend: 1.8 },
-  { id: 'w-refund-rate', name: 'Refund Rate', description: 'Percentage of orders refunded', type: 'KPI', category: 'financial', mockValue: '2.1%', mockSubtext: 'Refund rate', mockTrend: -0.3 },
+  { id: 'w-refund-rate', name: 'Refund Rate', description: 'Percentage of orders refunded', type: 'KPI', category: 'financial', mockValue: '2.1%', mockSubtext: 'Refund rate', mockTrend: -0.3, lowerIsBetter: true },
   // ── Financial tab ────────────────────────────────────────
   { id: 'w-transaction-revenue', name: 'Transaction Revenue', description: 'Total revenue generated from transactions', type: 'KPI', category: 'financial', mockValue: '£1.82M', mockSubtext: 'Total revenue generated from transactions', mockTrend: 6.4 },
   { id: 'w-revenue-mix', name: 'Revenue Mix', description: 'Share of revenue from entitlement redemptions', type: 'KPI', category: 'financial', mockValue: '62.4%', mockSubtext: 'Share of revenue from entitlement redemptions', mockTrend: 1.8 },
@@ -42,7 +42,7 @@ export const ALL_WIDGETS: Widget[] = [
   { id: 'w-engagement-rate', name: 'Engagement Rate', description: 'Percentage of eligible members who are actively using the program', type: 'KPI', category: 'member-engagement', mockValue: '71.6%', mockSubtext: 'Percentage of eligible members who are actively using the program', mockTrend: 2.4 },
   { id: 'w-session-duration', name: 'Avg Session Duration', description: 'Average time users spend per session', type: 'KPI', category: 'member-engagement', mockValue: '8m 42s', mockSubtext: 'Avg session time', mockTrend: 1.1 },
   { id: 'w-retention', name: 'Retention Rate', description: '30-day user retention rate', type: 'KPI', category: 'member-engagement', mockValue: '68.4%', mockSubtext: '30-day retention', mockTrend: 0.7 },
-  { id: 'w-churn', name: 'Churn Rate', description: 'Monthly user churn percentage', type: 'KPI', category: 'member-engagement', mockValue: '4.2%', mockSubtext: 'Monthly churn', mockTrend: -0.5 },
+  { id: 'w-churn', name: 'Churn Rate', description: 'Monthly user churn percentage', type: 'KPI', category: 'member-engagement', mockValue: '4.2%', mockSubtext: 'Monthly churn', mockTrend: -0.5, lowerIsBetter: true },
   { id: 'w-nps', name: 'NPS Score', description: 'Net Promoter Score', type: 'KPI', category: 'member-engagement', mockValue: '72', mockSubtext: 'Net promoter score', mockTrend: 3.0 },
   { id: 'w-entitlement-util', name: 'Entitlement Utilization', description: 'Percentage of allocated entitlements that have been used', type: 'KPI', category: 'member-engagement', mockValue: '67.3%', mockSubtext: 'Percentage of allocated entitlements that have been used', mockTrend: 1.9 },
   { id: 'w-satisfaction', name: 'Customer Satisfaction', description: 'Average satisfaction score', type: 'KPI', category: 'member-engagement', mockValue: '4.5/5', mockSubtext: 'Average satisfaction score', mockTrend: 0.2 },
@@ -58,7 +58,7 @@ export const ALL_WIDGETS: Widget[] = [
   // ── Program Performance tab ──────────────────────────────
   { id: 'w-order-confirmation', name: 'Order Confirmation (%)', description: 'Percentage of orders that were successfully confirmed', type: 'KPI', category: 'program-performance', mockValue: '1.84%', mockSubtext: 'Percentage of orders that were successfully confirmed', mockTrend: 0.4 },
   { id: 'w-automation-rate', name: 'Automation Rate (%)', description: 'Percentage of orders processed automatically without manual intervention', type: 'KPI', category: 'program-performance', mockValue: '19.52%', mockSubtext: 'Percentage of orders processed automatically without manual intervention', mockTrend: 3.1 },
-  { id: 'w-response-time', name: 'Response Time (min)', description: 'Average time to respond to customer inquiries (in minutes)', type: 'KPI', category: 'program-performance', mockValue: '2 min', mockSubtext: 'Average time to respond to customer inquiries (in minutes)', mockTrend: -0.6 },
+  { id: 'w-response-time', name: 'Response Time (min)', description: 'Average time to respond to customer inquiries (in minutes)', type: 'KPI', category: 'program-performance', mockValue: '2 min', mockSubtext: 'Average time to respond to customer inquiries (in minutes)', mockTrend: -0.6, lowerIsBetter: true },
   { id: 'w-channel-comparison', name: 'Channel Comparison', description: 'Volume vs Quality metrics', type: 'CHART', category: 'program-performance' },
   { id: 'w-sla-by-channel', name: 'SLA Performance by Channel', description: 'Service level compliance', type: 'CHART', category: 'program-performance' },
   { id: 'w-channel-performance', name: 'Channel Performance Summary', description: 'Volume, service level and response time by channel', type: 'TABLE', category: 'program-performance', colSpan: 12 },
@@ -74,7 +74,7 @@ export const ALL_WIDGETS: Widget[] = [
   { id: 'w-partner-performance', name: 'Partner Performance', description: 'Performance metrics by partner', type: 'TABLE', category: 'program-performance' },
   { id: 'w-conversion-rate', name: 'Conversion Rate', description: 'Program signup conversion rate', type: 'KPI', category: 'program-performance', mockValue: '19.5%', mockSubtext: 'Conversion rate', mockTrend: 1.8 },
   { id: 'w-points-balance', name: 'Points Balance', description: 'Total outstanding points liability', type: 'KPI', category: 'program-performance', mockValue: '£890K', mockSubtext: 'Points liability', mockTrend: 5.4 },
-  { id: 'w-program-cost', name: 'Program Cost', description: 'Total program operational cost', type: 'KPI', category: 'program-performance', mockValue: '£125K', mockSubtext: 'Operational cost', mockTrend: -1.2 },
+  { id: 'w-program-cost', name: 'Program Cost', description: 'Total program operational cost', type: 'KPI', category: 'program-performance', mockValue: '£125K', mockSubtext: 'Operational cost', mockTrend: -1.2, lowerIsBetter: true },
   { id: 'w-benefit-usage', name: 'Entitlement Utilization by Benefit Type', description: 'Distribution of benefit usage', type: 'CHART', category: 'program-performance' },
 
   // Supply

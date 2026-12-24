@@ -81,7 +81,7 @@ export function SettingsGeneralTab() {
     <div className="py-6">
       <div className="flex items-start justify-between gap-4 mb-4">
         <div>
-          <h2 className="font-bold text-[24px] text-[color:var(--text-primary)]">General Settings</h2>
+          <h1 className="font-bold text-[24px] text-[color:var(--text-primary)]">General Settings</h1>
           <p className="text-[14px] text-[color:var(--text-tertiary)]">
             Customize your branding and client account profile.
           </p>

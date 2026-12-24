@@ -113,7 +113,7 @@ function Half({
         {items.map(item => (
           <li key={item.label} className="flex items-start gap-2">
             {locked ? (
-              <Crown size={13} strokeWidth={2.5} aria-hidden className="mt-[3px] shrink-0 text-[color:var(--commercial-pro-text)]" />
+              <Crown size={14} strokeWidth={2.5} aria-hidden className="mt-[3px] shrink-0 text-[color:var(--commercial-pro-text)]" />
             ) : (
               <Check size={14} aria-hidden className="mt-[2px] shrink-0 text-[color:var(--text-primary)]" />
             )}

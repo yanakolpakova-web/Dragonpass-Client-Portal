@@ -78,7 +78,7 @@ const Demo = ({ count = 5, action = true }: { count?: number; action?: boolean }
       action={
         action ? (
           <Button variant="outlined">
-            <ExportIcon size={13} />
+            <ExportIcon size={14} />
             <span>Export</span>
           </Button>
         ) : undefined

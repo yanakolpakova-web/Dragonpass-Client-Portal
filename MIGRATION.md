@@ -152,12 +152,14 @@ out to be unwanted they come out in one commit; the harness regenerates them.
 ## Stage 0 is closed. Stage 1 can start.
 
 The style set is settled across **D6-D14** in `decisions.md`, and the result is
-`migration/tokens.json` — **45 tokens drawn from 31 primitives**, every value
-checked to resolve against `primitives.json`. That file is what the Ant theme is
+`migration/tokens.json`, every value checked to resolve against
+`primitives.json`. It began as 45 tokens and has grown since: the file is the
+current list. That file is what the Ant theme is
 built from.
 
-**Type:** seven steps, 10/12/14/16/20/24/28. **Controls:** 40px, button and field
-always equal. **Colour:** 68 values become 45 tokens, named after the product.
+**Type:** seven steps, 10/12/14/16/20/24/28. **Controls:** 36px, button and field
+always equal (this line said 40px until D202). **Colour:** tokens named after the
+product.
 **Palette:** nine scales, eight Tailwind v4 plus Emerald v3 for the brand accent.
 
 ### Deferred on 9 Dec, all three since closed

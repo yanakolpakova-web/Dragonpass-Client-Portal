@@ -107,7 +107,7 @@ function SortDropdown({ value, onChange }: { value: SortOption; onChange: (v: So
         variant="outlined"
         className={cn('whitespace-nowrap font-medium', open && CONTROL_OPEN)}
       >
-        <ArrowsDownUp size={13} />
+        <ArrowsDownUp size={14} />
         Sort: {current.label}
         <CaretDown
           size={14}

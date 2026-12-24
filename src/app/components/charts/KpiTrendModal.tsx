@@ -1,4 +1,5 @@
 import { ArrowUpRight, ArrowDownRight } from '@phosphor-icons/react';
+import { trendTone } from './trendTone';
 import { Modal, MODAL_LG } from '../shared/Modal';
 import { SimpleAreaChart } from './ChartPrimitives';
 import { KpiIcon } from '../DashboardCanvas';
@@ -48,7 +49,7 @@ export function KpiTrendModal({ widget, onClose }: KpiTrendModalProps) {
             {trend !== undefined && (
               <span
                 className={`flex items-center gap-0.5 text-[14px] ${
-                  trend >= 0 ? 'text-[color:var(--status-success-text)]' : 'text-[color:var(--status-error-text)]'
+                  trendTone(widget)
                 }`}
               >
                 {trend >= 0 ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}

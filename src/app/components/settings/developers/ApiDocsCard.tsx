@@ -22,7 +22,7 @@ export function ApiDocsCard() {
         className="inline-flex items-center gap-1.5 shrink-0 font-medium text-[14px] text-[color:var(--text-primary)] hover:text-[color:var(--interactive-hover)] transition-colors"
       >
         View Documentation
-        <ArrowSquareOut size={13} />
+        <ArrowSquareOut size={14} />
       </button>
       </div>
     </Card>

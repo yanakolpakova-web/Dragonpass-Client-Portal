@@ -247,7 +247,7 @@ export function OrderManagementPage({ activeView, onNavigate }: OrderManagementP
              
             >
               <PaidControl state={paidState}>
-                <ExportIcon size={13} />
+                <ExportIcon size={14} />
                 <span>Export</span>
               </PaidControl>
             </Button>

@@ -154,10 +154,10 @@ function EnvironmentToggle() {
   const { environment, setEnvironment } = useEnvironment();
 
   return (
-    <div className="flex items-center h-[var(--control-height)] rounded-lg border border-[color:var(--border-default)] overflow-hidden">
+    <div className="flex items-center h-[var(--control-height)] rounded-lg border border-[color:var(--border-default)]">
       <button
         onClick={() => setEnvironment('production')}
-        className={`cursor-pointer h-full px-3 font-normal text-[12px] transition-colors ${
+        className={`cursor-pointer h-full px-3 rounded-l-md font-normal text-[12px] transition-colors relative focus-visible:z-10 ${
           environment === 'production'
             ? 'bg-[color:var(--primary-default)] text-[color:var(--text-inverse)]'
             : 'bg-[color:var(--surface-default)] text-[color:var(--text-tertiary)] hover:bg-[color:var(--surface-hover)]'
@@ -167,7 +167,7 @@ function EnvironmentToggle() {
       </button>
       <button
         onClick={() => setEnvironment('test')}
-        className={`cursor-pointer h-full px-3 font-normal text-[12px] transition-colors ${
+        className={`cursor-pointer h-full px-3 rounded-r-md font-normal text-[12px] transition-colors relative focus-visible:z-10 ${
           environment === 'test'
             ? 'bg-[color:var(--status-warning-bg-default)] text-[color:var(--status-warning-action-hover)] border-l border-[color:var(--border-default)]'
             : 'bg-[color:var(--surface-default)] text-[color:var(--text-tertiary)] hover:bg-[color:var(--surface-hover)] border-l border-[color:var(--border-default)]'

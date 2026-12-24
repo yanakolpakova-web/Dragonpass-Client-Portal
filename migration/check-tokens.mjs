@@ -49,11 +49,31 @@ const RULES = [
     say: 'тінь повз токен. Потрібно: shadow-[var(--effect-shadow-…)]' },
   { id: 'radius', re: /(?<![\w-])rounded(?:-[a-z]{1,2})?-\[(?!var\(--|inherit)[^\]]*\]/g,
     say: 'кут записаний числом. Є rounded-sm, md, lg, xl, full' },
+  { id: 'control-height', re: /(?<![\w-])h-\[([\d.]+)px\]/g, when: m => +m[1] >= 28 && +m[1] <= 44,
+    say: 'висота елемента керування числом. Є h-9 (36px), h-[var(--control-height)], у меню збоку h-10' },
   { id: 'typeface', re: /(?<![\w-])font-\['[^\]]*\]/g, say: 'шрифт записаний на компоненті. Він уже заданий на сторінці' },
   { id: 'disabled-opacity', re: /(?<![\w-])disabled:opacity-[\w[\].%]+/g, say: 'вимкнений стан прозорістю. Потрібен токен .disabled' },
   { id: 'hand-made-overlay', re: /(?<![\w-])inset-0(?![\w-])/g, when: m => /(?<![\w-])fixed(?![\w-])/.test(m.input), say: 'вікно, намальоване руками. Є Modal і Drawer' },
   { id: 'hand-made-menu', re: /(?<![\w-])(?:top|bottom)-full(?![\w-])/g, when: m => /(?<![\w-])absolute(?![\w-])/.test(m.input), say: 'меню, намальоване руками. Є ActionMenu, DropdownButton, Tooltip' },
 ];
+
+// Every colour CSS knows by name.
+const CSS_COLOURS = new Set((
+  'aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood ' +
+  'cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod ' +
+  'darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon ' +
+  'darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray ' +
+  'dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green ' +
+  'greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon ' +
+  'lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon ' +
+  'lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen ' +
+  'magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue ' +
+  'mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy ' +
+  'oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip ' +
+  'peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown ' +
+  'seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal ' +
+  'thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen '
+).trim().split(/\s+/));
 
 // Ant's own, where there is no wrapper of ours around them.
 const ANT_DIRECT = new Set(['Dropdown', 'Upload', 'ConfigProvider']);
@@ -104,7 +124,7 @@ function checkCode(file, src) {
         nodeAt(node, 'type-size', `${name} ${literal}`, `розмір поза шкалою. Шкала: ${SIZES.join(', ')}`);
       if (name === 'fontFamily' && literal !== null && !/^(inherit|var\()/.test(literal))
         nodeAt(node, 'typeface', literal, 'шрифт записаний на компоненті. Він уже заданий на сторінці');
-      if (/^(color|background|backgroundColor|border(Top|Right|Bottom|Left)?Color|fill|stroke|stopColor)$/.test(name) && literal && /^(white|black|red|green|blue|gray|grey|orange|yellow|purple|teal|navy|silver)$/i.test(literal))
+      if (/^(color|background|backgroundColor|border(Top|Right|Bottom|Left)?Color|fill|stroke|stopColor)$/.test(name) && literal && CSS_COLOURS.has(literal.toLowerCase()))
         nodeAt(node, 'raw-colour', `${name} ${literal}`, 'колір записаний назвою. Потрібен токен: var(--…)');
       if (name === 'type' && literal === 'date' && ts.isJsxAttribute(node))
         nodeAt(node, 'native-control', 'type="date"', 'календар браузера. Є DatePicker');

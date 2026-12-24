@@ -74,8 +74,8 @@ const TONE: Record<StepState, string> = {
 function Marker({ state, index }: { state: StepState; index: number }) {
   return (
     <span className={cn(DISC, TONE[state])}>
-      {state === 'done' && <Check size={13} className="text-[color:var(--status-success-text)]" />}
-      {state === 'active' && <CircleNotch size={13} className="animate-spin text-[color:var(--status-info-text)]" />}
+      {state === 'done' && <Check size={14} className="text-[color:var(--status-success-text)]" />}
+      {state === 'active' && <CircleNotch size={14} className="animate-spin text-[color:var(--status-info-text)]" />}
       {state === 'failed' && <Warning size={12} className="text-[color:var(--status-error-text)]" />}
       {state === 'pending' && (
         <span className="text-[12px] font-semibold tabular-nums text-[color:var(--text-secondary)]">{index + 1}</span>

@@ -78,7 +78,7 @@ function RulesTooltip() {
       }
     >
       <span className="inline-flex">
-        <Question size={13} className="text-[color:var(--icon-secondary)] cursor-help" />
+        <Question size={14} className="text-[color:var(--icon-secondary)] cursor-help" />
       </span>
     </Tooltip>
   );

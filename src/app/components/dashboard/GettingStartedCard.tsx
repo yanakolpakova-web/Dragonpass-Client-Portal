@@ -112,7 +112,7 @@ export function GettingStartedCard({ onNavigate }: GettingStartedCardProps) {
                   {step.linkLabel}
                 </span>
                 {step.linkTo === 'external-docs' ? (
-                  <ArrowSquareOut size={12} className="text-[color:var(--text-tertiary)]" />
+                  <ArrowSquareOut size={14} className="text-[color:var(--text-tertiary)]" />
                 ) : (
                   <CaretRight size={14} className="text-[color:var(--text-tertiary)]" />
                 )}

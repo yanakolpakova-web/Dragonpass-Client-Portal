@@ -345,7 +345,11 @@ Every full-page view follows this structure:
   composition, the way the dashboard widget does: a title, an action, the
   table, a pagination bar. A drawer's own surface is not a card either
 - A clickable card is a `div` with `role="button"`, never a `<button>` — a
-  card often holds its own buttons, and a button cannot contain one
+  card often holds its own buttons, and a button cannot contain one. A dashboard
+  figure, which does hold one, puts a button over the whole card beside the
+  export button, not around it (D202)
+- **A trend is coloured by whether it is good, not by its sign** (D202):
+  `trendTone`, with `lowerIsBetter` on the figures where a fall is good news
 - Hand-rolled, for the ones not yet moved across: `bg-[color:var(--surface-default)] rounded-xl border border-[color:var(--border-default)]`
 - Page header block: `bg-[color:var(--surface-default)] border-b border-[color:var(--border-default)] px-8 py-5`
 - A table is `Table` from `shared/Table.tsx`, on Ant's (D193), never a grid of
@@ -576,6 +580,10 @@ Every full-page view follows this structure:
 - Any icon on a button is passed as the Phosphor **component** (`icon={Trash}`),
   never as an element with a colour class on it: the glyph is `currentColor`
   and has to follow the label through every state
+- **Keyboard focus is drawn once**, in `theme.css`: a 2px `border.pressed` outline,
+  1px off the edge, on every `button`, link and `role="button"` (D202). Never
+  `outline-none` on a control, and a control that shows on hover shows on
+  `focus-visible` too
 - A bordered control never hovers on its background — it darkens its border to
   `border.hover`, the same as the field beside it. A hover on
   `surface.hover` is for menu
@@ -832,7 +840,9 @@ Every full-page view follows this structure:
   a `MagnifyingGlass`, a bin is `Trash`. The whole mapping, and why each pair
   was chosen, is in `migration/icon-map.md`
 - Size: `14` or `16`. The nav rail draws at `16`, and an `IconButton` always does,
-  the top bar's bell included (D179)
+  the top bar's bell included (D179). Never 13. The small marks are the only
+  exceptions (D202): 12 for a trigger's chevron, a trend arrow and the cross in a
+  chip or a toast, 10 or 11 for the crown and a badge's spinner
 - Inactive nav icons: `icon.primary` `#314158`
 - A glyph in a **switched-off** control is `icon.disabled` slate-400 `#90a1b9`,
   the same step the disabled label takes. Nothing has to write it: the icon is

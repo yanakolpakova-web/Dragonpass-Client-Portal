@@ -76,7 +76,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
  * weight by element any more (D119).
  */
 export const tabTrigger = (active: boolean) =>
-  `cursor-pointer flex-none whitespace-nowrap border-b-2 focus-visible:outline-none px-4 py-2.5 text-[14px] transition-colors ${
+  `cursor-pointer flex-none whitespace-nowrap border-b-2 -outline-offset-2 px-4 py-2.5 text-[14px] transition-colors ${
     active
       ? 'border-b-[color:var(--border-pressed)] text-[color:var(--text-primary)] font-semibold'
       : 'border-b-transparent text-[color:var(--text-tertiary)] hover:text-[color:var(--text-primary)] font-medium'

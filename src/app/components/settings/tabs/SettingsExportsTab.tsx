@@ -90,7 +90,7 @@ export function SettingsExportsTab() {
 
   return (
     <div className="py-6">
-      <h2 className="font-bold text-[24px] text-[color:var(--text-primary)]">Export Management</h2>
+      <h1 className="font-bold text-[24px] text-[color:var(--text-primary)]">Export Management</h1>
       <p className="text-[14px] text-[color:var(--text-tertiary)] mb-4">
         Track and download data export tasks generated across the portal.
       </p>

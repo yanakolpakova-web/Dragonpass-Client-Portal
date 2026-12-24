@@ -71,7 +71,7 @@ export function SettingsRolesTab() {
                 variant="outlined"
                 onClick={() => setEditing(role)}
                 // -my-0.5: 36px of button in a row built around 32, so the row keeps its height.
-                className="-my-0.5 opacity-0 group-hover:opacity-100"
+                className="-my-0.5 opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
               >
                 Edit
               </Button>
@@ -82,7 +82,7 @@ export function SettingsRolesTab() {
                   onClick={() => setDeleting(role)}
                   title={`Delete the ${String(role.name)} role`}
                   aria-label={`Delete the ${String(role.name)} role`}
-                  className="-my-0.5 opacity-0 group-hover:opacity-100"
+                  className="-my-0.5 opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
                 />
               )}
             </div>
@@ -95,7 +95,7 @@ export function SettingsRolesTab() {
     <div className="py-6">
       <div className="flex items-start justify-between gap-4 mb-4">
         <div>
-          <h2 className="font-bold text-[24px] text-[color:var(--text-primary)]">Role Management</h2>
+          <h1 className="font-bold text-[24px] text-[color:var(--text-primary)]">Role Management</h1>
           <p className="text-[14px] text-[color:var(--text-tertiary)]">
             Manage roles within your tenant, configure role permissions and access control.
           </p>

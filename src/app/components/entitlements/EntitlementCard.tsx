@@ -178,14 +178,14 @@ function PlaceholderCard({
           <IconBox icon={Icon} disabled={disabled} />
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h3 className={`font-bold text-[16px] leading-tight truncate ${disabled ? 'text-[color:var(--text-disabled)]' : 'text-[color:var(--text-primary)]'}`}>
+              <h3 className={`font-bold text-[16px] leading-tight truncate ${disabled ? 'text-[color:var(--text-tertiary)]' : 'text-[color:var(--text-primary)]'}`}>
                 {product.name}
               </h3>
               {badges.map(b => (
                 <Badge key={b.label} tone={b.tone}>{b.label}</Badge>
               ))}
             </div>
-            <p className={`text-[12px] mt-0.5 truncate ${disabled ? 'text-[color:var(--text-disabled)]' : 'text-[color:var(--text-tertiary)]'}`}>
+            <p className="text-[12px] mt-0.5 truncate text-[color:var(--text-tertiary)]">
               {product.shortDescription}
             </p>
           </div>
@@ -195,7 +195,7 @@ function PlaceholderCard({
       {/* min-h matches the height of the usage block on an active card, so both
           card types come out the same size. */}
       <div className="flex items-center gap-4 pt-6 min-h-[88px]">
-        <p className={`text-[14px] ${disabled ? 'text-[color:var(--text-disabled)]' : 'text-[color:var(--text-tertiary)]'}`}>{note}</p>
+        <p className="text-[14px] text-[color:var(--text-tertiary)]">{note}</p>
       </div>
       </div>
     </Card>

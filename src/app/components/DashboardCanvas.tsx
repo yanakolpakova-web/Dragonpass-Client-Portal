@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useCallback, useLayoutEffect } from 'react
 import { IconButton } from './shared/IconButton';
 import { Pagination } from './shared/Pagination';
 import { SquaresFour, Users, X, ArrowUpRight, ArrowDownRight, Star, CheckCircle, ShoppingCart, Gift, CurrencyDollar, ChartBar, DotsSixVertical, Check, Clock, Percent, ArrowsClockwise, ChartPie, Receipt } from '@phosphor-icons/react';
+import { trendTone } from './charts/trendTone';
 import { useApp } from '../store';
 import { DropZone, DropPlaceholder } from './shared/DropZone';
 import { ALL_WIDGETS } from '../data';
@@ -147,15 +148,11 @@ function KpiCard({
 }) {
   return (
     <div
-      onClick={onOpenTrend}
-      onKeyDown={onOpenTrend ? e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpenTrend(); } } : undefined}
-      role={onOpenTrend ? 'button' : undefined}
-      tabIndex={onOpenTrend ? 0 : undefined}
       className={`bg-[color:var(--surface-default)] rounded-xl border border-[color:var(--border-default)] relative group min-w-0 h-full select-none transition-[box-shadow,background-color,border-color] duration-200 ${
         isDragging ? 'shadow-[var(--effect-shadow-overlay)] scale-[1.02] z-50 ring-2 ring-[color:var(--effect-focus-ring)]' : ''
       } ${
         onOpenTrend
-          ? 'cursor-pointer hover:border-[color:var(--border-pressed)]/30 hover:bg-[color:var(--surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--border-pressed)]'
+          ? 'hover:border-[color:var(--border-pressed)]/30 hover:bg-[color:var(--surface-hover)]'
           : ''
       }`}
       style={{ height: extraHeight ? `calc(100% + ${extraHeight}px)` : undefined }}
@@ -164,6 +161,17 @@ function KpiCard({
         <div className="absolute top-2 left-2 text-[color:var(--text-tertiary)] cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity z-10">
           <DotsSixVertical size={14} />
         </div>
+      )}
+
+      {/* A button over the whole card, beside the export one and not around it:
+          a button inside a button is one a screen reader cannot reach. */}
+      {onOpenTrend && (
+        <button
+          type="button"
+          onClick={onOpenTrend}
+          aria-label={`Open ${widget.name}`}
+          className="absolute -inset-px z-[1] cursor-pointer rounded-xl"
+        />
       )}
 
       {exportable && <WidgetExport widget={widget} />}
@@ -183,7 +191,7 @@ function KpiCard({
             {widget.mockValue ?? '—'}
           </span>
           {widget.mockTrend !== undefined && (
-            <span className={`flex items-center gap-0.5 text-[12px] ${widget.mockTrend >= 0 ? 'text-[color:var(--status-success-text)]' : 'text-[color:var(--status-error-text)]'}`}>
+            <span className={`flex items-center gap-0.5 text-[12px] ${trendTone(widget)}`}>
               {widget.mockTrend >= 0 ? <ArrowUpRight size={12} /> : <ArrowDownRight size={12} />}
               {Math.abs(widget.mockTrend)}%
             </span>

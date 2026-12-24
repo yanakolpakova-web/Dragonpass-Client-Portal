@@ -14,6 +14,8 @@ export interface Widget {
   mockValue?: string;
   mockSubtext?: string;
   mockTrend?: number; // percentage, positive = up, negative = down
+  /** A cost, a wait or a loss: a fall is good news and reads green. */
+  lowerIsBetter?: boolean;
   /** Columns the widget occupies on the 12-column canvas; defaults by type */
   colSpan?: 3 | 4 | 6 | 12;
 }

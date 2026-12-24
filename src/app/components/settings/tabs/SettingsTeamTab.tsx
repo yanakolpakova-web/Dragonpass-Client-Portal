@@ -146,7 +146,7 @@ export function SettingsTeamTab() {
     <div className="py-6">
       <div className="flex items-start justify-between gap-4 mb-4">
         <div>
-          <h2 className="font-bold text-[24px] text-[color:var(--text-primary)]">Team Management</h2>
+          <h1 className="font-bold text-[24px] text-[color:var(--text-primary)]">Team Management</h1>
           <p className="text-[14px] text-[color:var(--text-tertiary)]">
             Control who can access the platform, manage roles, and invite new team members.
           </p>

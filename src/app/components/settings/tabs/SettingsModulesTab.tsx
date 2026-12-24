@@ -31,7 +31,7 @@ const STATUS: Record<string, { label: string; tone: BadgeTone }> = {
 export function SettingsModulesTab() {
   return (
     <div className="py-6">
-      <h2 className="font-bold text-[24px] text-[color:var(--text-primary)]">Product Modules</h2>
+      <h1 className="font-bold text-[24px] text-[color:var(--text-primary)]">Product Modules</h1>
       <p className="text-[14px] text-[color:var(--text-tertiary)] mb-4">
         Product modules activated under your contract.
       </p>

@@ -25,7 +25,7 @@ export function SettingsPlanTab() {
 
   return (
     <div className="py-6">
-      <h2 className="font-bold text-[24px] text-[color:var(--text-primary)]">Plan</h2>
+      <h1 className="font-bold text-[24px] text-[color:var(--text-primary)]">Plan</h1>
       <p className="text-[14px] text-[color:var(--text-tertiary)] mb-4">
         Your plan is set by your account manager. Changes are made offline.
       </p>

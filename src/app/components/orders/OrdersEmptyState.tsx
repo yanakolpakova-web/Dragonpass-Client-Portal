@@ -13,11 +13,11 @@ export function OrdersEmptyState() {
         <div className="flex flex-col items-center gap-3">
           <Button variant="primary" onClick={() => window.open('https://docs.dragonpass.com', '_blank')}>
             View API Documentation
-            <ArrowSquareOut size={13} />
+            <ArrowSquareOut size={14} />
           </Button>
           <Button variant="text" onClick={() => window.open('https://docs.dragonpass.com/orders/create', '_blank')}>
             See example request
-            <ArrowSquareOut size={11} />
+            <ArrowSquareOut size={14} />
           </Button>
         </div>
       </EmptyState>

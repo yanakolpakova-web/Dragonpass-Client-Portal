@@ -108,7 +108,7 @@ export function MarkedExport({ state }: { state: PaidState }) {
   return (
     <Button variant="outlined">
       <PaidControl state={state}>
-        <ExportIcon size={13} />
+        <ExportIcon size={14} />
         <span>Export</span>
       </PaidControl>
     </Button>

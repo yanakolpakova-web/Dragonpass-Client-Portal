@@ -67,8 +67,8 @@ export function Pagination({
           showLessItems
           responsive={false}
           hideOnSinglePage
-          prevIcon={<Arrow><CaretLeft size={16} /></Arrow>}
-          nextIcon={<Arrow><CaretRight size={16} /></Arrow>}
+          prevIcon={<Arrow label="Previous page"><CaretLeft size={16} /></Arrow>}
+          nextIcon={<Arrow label="Next page"><CaretRight size={16} /></Arrow>}
         />
       </div>
     </div>
@@ -77,9 +77,9 @@ export function Pagination({
 
 // Ant's list item takes the click and the focus, so this is not a second tab
 // stop: the button inside it is the shape its styles are written for.
-function Arrow({ children }: { children: ReactNode }) {
+function Arrow({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <button type="button" tabIndex={-1} className="ant-pagination-item-link">
+    <button type="button" tabIndex={-1} aria-label={label} className="ant-pagination-item-link">
       {children}
     </button>
   );

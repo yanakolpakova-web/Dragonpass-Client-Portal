@@ -82,6 +82,14 @@
     outline: none;
   }
 
+  /* Keyboard focus on a button drawn by hand: the same 2px outline, 1px off the
+     edge, that Ant's own buttons and the cards wear. A field has its ring from
+     the theme, and Ant's controls answer for themselves. */
+  :where(button, a[href], [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid var(--border-pressed);
+    outline-offset: 1px;
+  }
+
   body {
     @apply bg-background text-foreground;
   }

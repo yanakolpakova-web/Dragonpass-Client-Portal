@@ -20,7 +20,7 @@ const channelTone: Record<string, BadgeTone> = {
 export function SettingsChannelsTab() {
   return (
     <div className="py-6">
-      <h2 className="font-bold text-[24px] text-[color:var(--text-primary)]">Channels</h2>
+      <h1 className="font-bold text-[24px] text-[color:var(--text-primary)]">Channels</h1>
       <p className="text-[14px] text-[color:var(--text-tertiary)] mb-4">
         Commercial channels enabled for your organization.
       </p>

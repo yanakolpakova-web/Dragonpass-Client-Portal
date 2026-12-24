@@ -73,7 +73,7 @@ function PlanSettings() {
   return (
     <PageShell activeView="settings:plan" onNavigate={noop}>
       <div className="flex-1 overflow-auto px-6 py-6">
-        <h2 className="font-bold text-[24px] text-[color:var(--text-primary)]">Plan</h2>
+        <h1 className="font-bold text-[24px] text-[color:var(--text-primary)]">Plan</h1>
         <p className="mb-4 text-[14px] text-[color:var(--text-tertiary)]">
           Your plan is set by your account manager. Changes are made offline.
         </p>

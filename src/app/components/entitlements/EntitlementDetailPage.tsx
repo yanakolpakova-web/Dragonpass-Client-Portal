@@ -458,7 +458,7 @@ export function EntitlementDetailPage({ entitlement, categoryState, usageRate, a
             onClick={onBack}
             className="cursor-pointer inline-flex items-center gap-1.5 text-[12px] text-[color:var(--text-tertiary)] hover:text-[color:var(--text-primary)] transition-colors mb-3"
           >
-            <ArrowLeft size={13} />
+            <ArrowLeft size={14} />
             Back to Benefits
           </button>
 
@@ -745,7 +745,7 @@ export function EntitlementDetailPage({ entitlement, categoryState, usageRate, a
                 </h3>
                 <Button variant="outlined" onClick={() => runPaid('benefit', exportMemberships)}>
                   <PaidControl state={paidState}>
-                    <ExportIcon size={13} />
+                    <ExportIcon size={14} />
                     <span>Export</span>
                   </PaidControl>
                 </Button>
@@ -816,7 +816,7 @@ export function EntitlementDetailPage({ entitlement, categoryState, usageRate, a
                  
                 >
                   <PaidControl state={paidState}>
-                    <ExportIcon size={13} />
+                    <ExportIcon size={14} />
                     <span>Export</span>
                   </PaidControl>
                 </Button>
